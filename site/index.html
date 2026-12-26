@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кейн или Мбаппе: «Золотой мяч» 2026 по открытой модели</title>
+  <meta name="description" content="Модель на 100 баллов по критериям France Football: все матчи сезона 2025/26, веса можно менять.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>Кейн или Мбаппе</h1>
+    <p class="lede">«Золотой мяч» 2026 достался Кейну: <span data-fill="votes"></span> очков.
+      Я перевёл три критерия France Football в формулу на 100 баллов, посчитал обоих по всем матчам сезона
+      и проверил, насколько ответ зависит от того, что считать важным.</p>
+
+    <div class="scoreboard" aria-live="polite">
+      <div class="side kane">
+        <span class="name">Кейн</span>
+        <span class="score" id="score-kane"></span>
+        <div class="stack" id="stack-kane"></div>
+      </div>
+      <div class="side mbappe">
+        <span class="name">Мбаппе</span>
+        <span class="score" id="score-mbappe"></span>
+        <div class="stack" id="stack-mbappe"></div>
+      </div>
+    </div>
+
+    <div class="balance">
+      <p class="verdict" id="verdict"></p>
+      <div class="beam" id="beam">
+        <span class="beam-zero"></span>
+        <span class="beam-noise" id="beam-noise"></span>
+        <span class="beam-mark" id="beam-mark"></span>
+      </div>
+      <div class="beam-ends"><span>перевес Кейна</span><span>поровну</span><span>перевес Мбаппе</span></div>
+      <p class="beam-note" id="beam-note">Бледная полоса показывает, где перевес мог бы оказаться из-за случайности сезона.
+        Подробнее <a href="#noise-title">ниже</a>.</p>
+    </div>
+
+    <section class="weights" aria-labelledby="weights-title">
+      <h2 id="weights-title">Что для вас важнее?</h2>
+      <p>Подвигайте веса, и счёт пересчитается. Значения приводятся к сумме 100.</p>
+      <div class="presets" id="presets"></div>
+      <div class="sliders" id="sliders"></div>
+    </section>
+  </header>
+
+  <section aria-labelledby="blocks-title">
+    <h2 id="blocks-title">Кто в чём сильнее</h2>
+    <p>Каждый блок оценён от 0 до 100. Это место игрока среди <span data-fill="pool"></span> нападающих
+      пяти сильнейших лиг, сыгравших в чемпионате не меньше <span data-fill="poolMinutes"></span> минут:
+      100 значит лучше всех. Трофеи считаются иначе, там лучший из номинантов получает 100.</p>
+    <div class="legend"><span class="key kane">Кейн</span><span class="key mbappe">Мбаппе</span></div>
+    <div class="dots" id="dots"></div>
+
+    <h3>Цифры сезона</h3>
+    <p>Чемпионат, еврокубки и чемпионат мира вместе.</p>
+    <div class="table-wrap"><table id="numbers"></table></div>
+
+    <h3>За что начислены очки за трофеи</h3>
+    <div class="honours" id="honours"></div>
+  </section>
+
+  <section aria-labelledby="doubt-title">
+    <h2 id="doubt-title">Победа Кейна держится на трофеях</h2>
+    <p>По одной статистике впереди Мбаппе: <span data-fill="statsMbappe"></span> против
+      <span data-fill="statsKane"></span>. Кейна выводят вперёд чемпионство и кубок с «Баварией»
+      и «Золотая бутса». Достаточно переложить <span data-fill="flipAmount"></span> пунктов веса
+      из блоков <span data-fill="flipFrom"></span> в <span data-fill="flipTo"></span>, и победитель меняется.</p>
+    <p>Если перебрать все возможные наборы весов, Мбаппе впереди в <span data-fill="space"></span> случаев.
+      Если оставить только те, где статистика весит не меньше трофеев, а трофеи не меньше фейр-плея
+      (в таком порядке критерии называет France Football), то в <span data-fill="spaceOrdered"></span>.</p>
+
+    <h3>Что будет при других допущениях</h3>
+    <p>Перевес в баллах. Полоса влево значит, что впереди Кейн, вправо, что Мбаппе.</p>
+    <div class="scenarios" id="scenarios"></div>
+
+    <h3>Веса внутри статистики</h3>
+    <p>По строкам вес голов и передач, по столбцам вес создания моментов. Остаток забирает оборона,
+      трофеи и фейр-плей не меняются. Пустые клетки означают, что обороне досталось бы меньше 0 или больше 15.
+      Клетка в рамке соответствует весам модели.</p>
+    <div class="table-wrap"><div class="heat" id="heat"></div></div>
+  </section>
+
+  <section aria-labelledby="noise-title">
+    <h2 id="noise-title">Сколько здесь случайности</h2>
+    <p>Сезон мог сложиться чуть иначе. Я <span data-fill="noiseSamples"></span> раз пересобрал его из
+      случайных матчей каждого игрока (матчи могут повторяться) и каждый раз пересчитывал баллы.
+      Мбаппе оказался впереди в <span data-fill="noiseSecond"></span> прогонов. В девяти прогонах из десяти
+      итог лежал между <span data-fill="noiseRange"></span>.</p>
+    <div class="hist" id="hist" role="img" aria-label="Распределение перевеса по прогонам"></div>
+    <div class="hist-ends"><span>перевес Кейна, баллы</span><span>перевес Мбаппе</span></div>
+  </section>
+
+  <section aria-labelledby="others-title">
+    <h2 id="others-title">Остальные претенденты</h2>
+    <p>Нападающие из первой десятки голосования с теми же весами, что выставлены наверху. Месси здесь нет:
+      матчей его клуба в данных нет.</p>
+    <div class="nominees" id="nominees"></div>
+  </section>
+
+  <section aria-labelledby="past-title">
+    <h2 id="past-title">Угадывает ли модель голосование</h2>
+    <p>Я так же посчитал нападающих из первой десятки за четыре прошлых сезона. Данные там беднее,
+      только чемпионаты. Для каждой пары игроков проверил, совпал ли порядок модели с порядком
+      голосования. Всего таких пар <span data-fill="pairs"></span>.</p>
+    <div class="rankings" id="rankings"></div>
+    <p>Статистика без трофеев угадывает не лучше монетки. Модель чуть обгоняет простой подсчёт титулов,
+      но на таком числе пар это преимущество может быть случайным.</p>
+    <details>
+      <summary>Все игроки по сезонам</summary>
+      <div class="table-wrap"><table id="past"></table></div>
+    </details>
+  </section>
+
+  <section aria-labelledby="shots-title">
+    <h2 id="shots-title">Откуда они били</h2>
+    <p>Все удары за сезон. Чем больше круг, тем опаснее момент по модели xG. Удары совсем издалека прижаты к нижнему краю.</p>
+    <div class="pitches" id="pitches"></div>
+  </section>
+
+  <section class="method" aria-labelledby="method-title">
+    <h2 id="method-title">Как считается</h2>
+    <p>Итог равен средневзвешенному семи блоков. Базовые веса: статистика 50, трофеи и награды 30,
+      фейр-плей 20. Порядок взят из критериев France Football, а сами числа выбрал я.</p>
+    <div class="table-wrap"><table id="method-blocks"></table></div>
+    <p>Голы считаются без пенальти, «на 90 минут» значит в пересчёте на полный матч. Реализация складывается
+      из конверсии ударов и разницы между голами и npxG (ожидаемыми голами без пенальти). Жёлтая карточка
+      приравнена к трём фолам, удаление к девяти.</p>
+    <p>Нападающим считается тот, кто не меньше половины матчей в стартовом составе играл на острие или на
+      фланге атаки. Позицию я брал из составов, а не из анкеты игрока.</p>
+    <p>За титулы дают очки: чемпионство, Лига чемпионов, чемпионат мира и континентальный турнир сборных по 3,
+      кубок страны и Лига Европы по 2. За личные призы: «Золотая бутса» и лучший бомбардир турнира по 3,
+      лучший бомбардир лиги 2.</p>
+
+    <h3>Откуда данные</h3>
+    <ul>
+      <li>Матчи 2025/26, <span data-fill="matches"></span> штук с <span data-fill="firstDate"></span> по
+        <span data-fill="lastDate"></span>: пять лиг, три еврокубка и чемпионат мира из
+        <a href="https://pitchapi.dev">PitchAPI</a>.</li>
+      <li>Прошлые сезоны: статистика FBref по пяти лигам из
+        <a href="https://www.kaggle.com/datasets/emrey3lmaz/top-5-league-football-player-stats-2017-2025">открытого набора на Kaggle</a>.</li>
+      <li>Трофеи и итоги голосований: заполнены вручную, у каждой строки есть ссылка в репозитории.</li>
+    </ul>
+
+    <h3>Чего модель не учитывает</h3>
+    <ul>
+      <li>Матчи на кубки стран и суперкубки: их нет в источнике. Сами трофеи учтены.</li>
+      <li>Силу соперников. Гол в Бундеслиге и гол в Лиге чемпионов весят одинаково.</li>
+      <li>Расхождение поставщиков xG. Для Кейна в Бундеслиге PitchAPI даёт npxG 18,2, а Understat 21,2.</li>
+      <li>Оборону нападающего всерьёз. Отборы, перехваты и подборы ничего не говорят о прессинге.</li>
+      <li>Отрыв лидеров: у самой верхушки место в пуле почти не различается. Поэтому среди допущений
+        есть расчёт по величине показателя.</li>
+      <li>То, как на самом деле голосуют журналисты. Этого не знает никто.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p><a href="https://github.com/7t33nth/Ballon-d-or">Код и данные на GitHub</a>. Проект учебный и
+      некоммерческий, с France Football не связан.</p>
+  </footer>
+</main>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<noscript><p class="noscript">Без JavaScript цифры и графики не отрисуются.</p></noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

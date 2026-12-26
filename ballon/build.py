@@ -45,6 +45,16 @@ HONOUR_TITLES = {
     "super_cup": "Обладатель Суперкубка",
     "player_of_season": "Приз лучшему игроку сезона",
 }
+COMPETITION_TITLES = {
+    "2025–26 Bundesliga": "Бундеслига",
+    "2025–26 La Liga": "Ла Лига",
+    "2025–26 DFB-Pokal": "Кубок Германии",
+    "2025–26 European Golden Shoe": "по всем чемпионатам Европы",
+    "2025–26 UEFA Champions League": "Лига чемпионов",
+    "2026 FIFA World Cup": "чемпионат мира 2026",
+    "2025 Franz Beckenbauer Supercup": "Суперкубок Германии",
+    "German Footballer of the Year 2026": "футболист года в Германии",
+}
 BLOCK_TITLES = {
     "Result": ("Голы и передачи", "голы без пенальти и ассисты на 90 минут"),
     "Creation": ("Создание моментов", "xA и ключевые передачи на 90 минут"),
@@ -57,7 +67,7 @@ BLOCK_TITLES = {
 
 
 def clean(value):
-    """Округляет числа и убирает NaN, чтобы JSON получился компактным и честным."""
+    """Округляет числа и убирает NaN, чтобы JSON был компактным и читался браузером."""
     if isinstance(value, dict):
         return {key: clean(item) for key, item in value.items()}
     if isinstance(value, (list, tuple)):
@@ -97,7 +107,7 @@ def player_cards(season: str) -> list[dict]:
             "honours": [
                 {
                     "title": HONOUR_TITLES[row.honour],
-                    "competition": row.competition,
+                    "competition": COMPETITION_TITLES.get(row.competition, row.competition),
                     "points": honours.WEIGHTS[row.honour],
                     "counted": row.tier == "main",
                     "source": row.source,

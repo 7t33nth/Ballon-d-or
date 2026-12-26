@@ -30,10 +30,9 @@ def test_parse_players_basic():
     row = rows[0]
     assert row["player_id"] == "p1"
     assert row["goals"] == 1
-    # pens_taken = min(shots, round(max(xg-npxg,0)/0.79))
-    # xg-npxg = 0.3, /0.79≈0.38, round=0, so pens_taken=0
+    # xg - npxg = 0.3, это меньше половины пенальти (0.79), значит пенальти не было
     assert row["pens_taken"] == 0
-    # missing stats default to 0
+    # чего API не прислал, то ноль
     assert row["assists"] == 0
 
 def test_parse_events_counts():
@@ -49,25 +48,25 @@ def test_parse_events_counts():
     counts = aggregate.parse_events(data)
     assert counts["p1"]["pen_goals"] == 1
     assert counts["p1"]["yellow"] == 1
-    assert "p2" not in counts  # own goal ignored
+    assert "p2" not in counts  # автогол с пенальти не считается
     assert counts["p3"]["red"] == 1
 
 def test_is_forward_spot_various():
     cfg = config
-    # directly beyond front line
+    # на острие
     assert aggregate.is_forward_spot(cfg.FRONT_LINE_X + 0.01, 0.5) is True
-    # on attack line but wide enough
+    # линией ниже, но на фланге
     assert aggregate.is_forward_spot(cfg.ATTACK_LINE_X, cfg.WIDE_OFFSET + 0.01) is True
-    # on attack line but not wide enough -> not forward
+    # линией ниже и по центру: это не нападающий
     assert aggregate.is_forward_spot(cfg.ATTACK_LINE_X, 0.5) is False
 
 def test_parse_lineups_and_forward_ids():
     data = {
         "home": {
             "starters": [
-                {"player_id": "p1", "pitch_x": 0.9, "pitch_y": 0.5},  # forward
-                {"player_id": "p2", "pitch_x": 0.7, "pitch_y": 0.2},  # forward flank
-                {"player_id": "p3", "pitch_x": 0.6, "pitch_y": 0.5},  # not forward
+                {"player_id": "p1", "pitch_x": 0.9, "pitch_y": 0.5},  # остриё
+                {"player_id": "p2", "pitch_x": 0.7, "pitch_y": 0.2},  # фланг
+                {"player_id": "p3", "pitch_x": 0.6, "pitch_y": 0.5},  # полузащита
             ]
         },
         "away": {
@@ -80,7 +79,6 @@ def test_parse_lineups_and_forward_ids():
     starters = aggregate.parse_lineups(data)
     assert ("p1", True) in starters
     assert ("p3", False) in starters
-    # Build roles DataFrame manually
     roles = pd.DataFrame([
         {"player_id": "p1", "starts": 1, "forward_starts": 1},
         {"player_id": "p2", "starts": 2, "forward_starts": 2},
@@ -91,17 +89,14 @@ def test_parse_lineups_and_forward_ids():
     assert fwd == {"p1", "p2", "p4"}
 
 def _full_row(base):
-    """Return a dict containing all columns required by season_totals."""
-    # Start with base values
+    """Строка со всеми колонками, которые суммирует season_totals."""
     row = dict(base)
-    # Ensure all SUMMED columns exist
     for col in aggregate.SUMMED:
         if col not in row:
             row[col] = 0
     return row
 
 def test_season_totals_aggregation():
-    # Build rows with all required columns
     rows = [
         _full_row({
             "player_id": "p1",
@@ -141,11 +136,9 @@ def test_season_totals_aggregation():
     assert row["matches"] == 2
     assert row["minutes"] == 135
     assert row["goals"] == 1
-    # xg rounded to 3 decimals
     assert row["xg"] == pytest.approx(0.7, rel=1e-3)
 
 def test_stored_ids_logic():
-    # totals with two competitions, both are in config.LEAGUES values
     totals = pd.DataFrame([
         {"player_id": "p1", "competition": "Premier League", "team_id": "t1", "minutes": 800},
         {"player_id": "p2", "competition": "Premier League", "team_id": "t1", "minutes": 950},
@@ -156,6 +149,6 @@ def test_stored_ids_logic():
         {"player_id": "p3", "starts": 4, "forward_starts": 2},
     ])
     result = aggregate.stored_ids(totals, roles)
-    # p2 and p3 have enough minutes and are forwards; plus subjects
+    # p2 и p3 играли достаточно и в нападении, Кейн и Мбаппе нужны всегда
     expected = {"p2", "p3", config.KANE, config.MBAPPE}
     assert result == expected
