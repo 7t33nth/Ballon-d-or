@@ -1,0 +1,32 @@
+[project]
+name = "ballon-dor-model"
+version = "1.0.0"
+description = "Открытая модель оценки нападающих по критериям «Золотого мяча»"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "requests>=2.32",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8", "scipy>=1.14"]
+notebook = ["jupyter>=1.1"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["ballon.model.Options", "model.Options", "Options"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]

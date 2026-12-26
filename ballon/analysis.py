@@ -1,0 +1,300 @@
+"""Проверки модели: сценарии, веса, шум и прошлые сезоны."""
+from functools import cache
+from itertools import combinations
+
+import numpy as np
+import pandas as pd
+
+from . import config, data, honours, model
+from .model import Options
+
+SUBJECTS = ["Harry Kane", "Kylian Mbappé"]
+PAST_SEASONS = ["2021-22", "2022-23", "2023-24", "2024-25"]
+ALL_SEASONS = [*PAST_SEASONS, config.CURRENT_SEASON]
+LEAGUE_ONLY = tuple(config.LEAGUES.values())
+CLUB_ONLY = (*config.LEAGUES.values(), *config.EUROPE.values())
+
+
+@cache
+def _table(season: str, competitions: tuple[str, ...] | None) -> pd.DataFrame:
+    if season == config.CURRENT_SEASON:
+        return data.current_players(None if competitions is None else set(competitions))
+    return data.past_players(season)
+
+
+def nominees(season: str) -> list[str]:
+    """Нападающие из первой десятки голосования в порядке мест.
+
+    Игрок без данных (например, из MLS) пропускается.
+    """
+    table = _table(season, None)
+    result = []
+    for name in data.votes(season)["player"]:
+        index = data.find_player(table, name)
+        if index is not None and table.at[index, "forward"]:
+            result.append(name)
+    return result
+
+
+def candidates(season: str) -> list[str]:
+    """Все, кого сравниваем в сезоне: номинанты, а в текущем ещё Кейн и Мбаппе."""
+    names = nominees(season)
+    if season == config.CURRENT_SEASON:
+        names = names + [name for name in SUBJECTS if name not in names]
+    return names
+
+
+def evaluate(season: str, options: Options = Options()) -> pd.DataFrame:
+    """Блоки 0-100 для всех кандидатов сезона (индекс - имя)."""
+    table = _table(season, options.competitions)
+    names = candidates(season)
+    index = [data.find_player(table, name) for name in names]
+    missing = [name for name, found in zip(names, index, strict=True) if found is None]
+    if missing:
+        raise data.DataError(f"{season}: нет матчей у {missing}")
+
+    pool = table[table["forward"] & (table["league_minutes"] >= options.min_minutes)]
+    players = table.loc[index]
+    scores = model.metric_scores(
+        model.metrics(pool, options), model.metrics(players, options), options.by_value
+    )
+
+    points = honours.points(
+        honours.load(), season, players["player"],
+        include_minor=options.minor_honours, individual=options.individual_honours,
+    )
+    reference = points
+    if options.team_share:
+        reference = points[[data.find_player(table, name) for name in SUBJECTS]]
+    team = model.team_scores(points, reference, share=options.team_share)
+
+    blocks = model.block_scores(scores, team)
+    blocks.index = names
+    return blocks
+
+
+def scenarios() -> list[tuple[str, str, str, Options, dict]]:
+    """(код, группа, название, развилки расчёта, веса)."""
+    base, major = model.WEIGHTS, model.major_weights
+    return [
+        ("base", "base", "Основной расчёт", Options(), base),
+        ("expected", "data", "npxG вместо голов, xA вместо передач", Options(expected_goals=True), base),
+        ("league", "data", "Только чемпионат", Options(competitions=LEAGUE_ONLY), base),
+        ("club", "data", "Без чемпионата мира", Options(competitions=CLUB_ONLY), base),
+        ("pool900", "data", "Пул от 900 минут", Options(min_minutes=900), base),
+        ("pool2000", "data", "Пул от 2000 минут", Options(min_minutes=2000), base),
+        ("by_value", "rules", "Шкала по величине, а не по месту", Options(by_value=True), base),
+        ("per_action", "rules", "Фолы на оборонительное действие", Options(discipline_per_action=True), base),
+        ("team_share", "rules", "Трофеи как доля от суммы двух", Options(team_share=True), base),
+        ("minor", "rules", "С Суперкубком и призом лучшему игроку", Options(minor_honours=True), base),
+        ("trophies", "rules", "Без личных наград", Options(individual_honours=False), base),
+        ("stats", "weights", "Только статистика", Options(), major(100, 0, 0)),
+        ("team", "weights", "Только трофеи и награды", Options(), major(0, 100, 0)),
+        ("fairplay", "weights", "Только фейр-плей", Options(), major(0, 0, 100)),
+        ("equal", "weights", "Три критерия поровну", Options(), major(1, 1, 1)),
+        ("no_fairplay", "weights", "Без фейр-плея (55/45/0)", Options(), major(55, 45, 0)),
+        ("no_team", "weights", "Без трофеев (70/0/30)", Options(), major(70, 0, 30)),
+    ]
+
+
+def _totals(blocks: pd.DataFrame, weights: dict) -> tuple[float, float]:
+    total = model.score(blocks, weights)["Total"]
+    return float(total[SUBJECTS[0]]), float(total[SUBJECTS[1]])
+
+
+def run_scenarios() -> pd.DataFrame:
+    rows = []
+    for code, group, title, options, weights in scenarios():
+        kane, mbappe = _totals(evaluate(config.CURRENT_SEASON, options), weights)
+        rows.append({
+            "code": code, "group": group, "scenario": title,
+            "kane": kane, "mbappe": mbappe, "gap": kane - mbappe,
+        })
+    return pd.DataFrame(rows)
+
+
+def grid_major(blocks: pd.DataFrame) -> pd.DataFrame:
+    rows = []
+    for stats in np.arange(40, 60.1, 2.5):
+        for team in np.arange(20, 40.1, 2.5):
+            fairplay = 100 - stats - team
+            kane, mbappe = _totals(blocks, model.major_weights(stats, team, fairplay))
+            rows.append({
+                "stats_w": stats, "team_w": team, "fairplay_w": fairplay,
+                "kane": kane, "mbappe": mbappe, "gap": kane - mbappe,
+            })
+    return pd.DataFrame(rows)
+
+
+def grid_stats(blocks: pd.DataFrame) -> pd.DataFrame:
+    """Веса внутри статистики: Result и Creation меняются, защита берёт остаток."""
+    base = model.WEIGHTS
+    stats_total = sum(base[block] for block in model.STAT_BLOCKS)
+    rows = []
+    for result in np.arange(5, 30.1, 2.5):
+        for creation in np.arange(5, 30.1, 2.5):
+            defence = stats_total - result - creation - base["Finishing"] - base["Volume"]
+            if not 0 <= defence <= 15:
+                continue
+            weights = {**base, "Result": result, "Creation": creation, "Defence": defence}
+            kane, mbappe = _totals(blocks, weights)
+            rows.append({
+                "result_w": result, "creation_w": creation, "defence_w": defence,
+                "kane": kane, "mbappe": mbappe, "gap": kane - mbappe,
+            })
+    return pd.DataFrame(rows)
+
+
+def flip_weights(difference: pd.Series, weights: dict = model.WEIGHTS) -> list[dict] | None:
+    """Какое наименьшее перераспределение весов отдаёт победу второму игроку.
+
+    difference - блоки первого минус блоки второго. Возвращает переносы веса
+    [{from, to, amount}] или None, если второй не выигрывает ни при каких весах.
+    """
+    weights = model.normalize_weights(weights)
+    target = difference.idxmin()
+    if difference[target] >= 0:
+        return None
+    gap = float((weights * difference).sum() / 100)
+    moves = []
+    for source in difference.sort_values(ascending=False).index:
+        if gap <= 1e-9:
+            break
+        step = (difference[source] - difference[target]) / 100
+        if source == target or step <= 0:
+            continue
+        amount = min(float(weights[source]), gap / step)
+        if amount > 0:
+            moves.append({"from": source, "to": target, "amount": amount})
+            gap -= amount * step
+    return moves if gap <= 1e-9 else None
+
+
+def weight_space(difference: pd.Series, samples: int = 200_000, seed: int = 2026) -> dict:
+    """Доля всех возможных весов, при которых впереди второй игрок.
+
+    ordered - только веса в порядке критериев France Football:
+    статистика не меньше трофеев, трофеи не меньше фейр-плея.
+    """
+    rng = np.random.default_rng(seed)
+    weights = rng.dirichlet(np.ones(len(model.BLOCKS)), size=samples)
+    gaps = weights @ difference[model.BLOCKS].to_numpy()
+    stats = weights[:, [model.BLOCKS.index(b) for b in model.STAT_BLOCKS]].sum(axis=1)
+    team = weights[:, model.BLOCKS.index("Team")]
+    fairplay = weights[:, model.BLOCKS.index("FairPlay")]
+    ordered = (stats >= team) & (team >= fairplay)
+    return {
+        "samples": samples,
+        "second_wins": float((gaps < 0).mean()),
+        "ordered_samples": int(ordered.sum()),
+        "second_wins_ordered": float((gaps[ordered] < 0).mean()) if ordered.any() else 0.0,
+    }
+
+
+def bootstrap(samples: int = 5000, seed: int = 2026, weights: dict = model.WEIGHTS) -> dict:
+    """Шум: пересобираем сезон каждого из двух игроков из случайных матчей с повторами.
+
+    Пул и трофеи не меняются.
+    """
+    options = Options()
+    season = config.CURRENT_SEASON
+    table = _table(season, None)
+    pool = model.metrics(
+        table[table["forward"] & (table["league_minutes"] >= options.min_minutes)], options
+    )
+    team = evaluate(season, options)["Team"]
+    matches = data.current_appearances(season)
+    rng = np.random.default_rng(seed)
+
+    totals = {}
+    for name in SUBJECTS:
+        rows = matches.loc[matches["player_id"] == data.find_player(table, name), data.COUNTS]
+        values = rows.to_numpy(dtype=float)
+        picks = rng.integers(0, len(values), size=(samples, len(values)))
+        resampled = pd.DataFrame(values[picks].sum(axis=1), columns=data.COUNTS)
+        scores = model.metric_scores(pool, model.metrics(resampled, options))
+        blocks = model.block_scores(scores, pd.Series(team[name], index=resampled.index))
+        totals[name] = model.score(blocks, weights)["Total"].to_numpy()
+
+    first, second = (totals[name] for name in SUBJECTS)
+    gap = first - second
+    counts, edges = np.histogram(gap, bins=np.arange(np.floor(gap.min()), np.ceil(gap.max()) + 2, 2))
+
+    def interval(values):
+        low, median, high = np.percentile(values, [5, 50, 95])
+        return {"low": float(low), "median": float(median), "high": float(high)}
+
+    return {
+        "samples": samples,
+        "second_wins": float((gap < 0).mean()),
+        "gap": interval(gap),
+        "kane": interval(first),
+        "mbappe": interval(second),
+        "histogram": {"edges": edges.tolist(), "counts": counts.tolist()},
+    }
+
+
+# --- прошлые сезоны ---------------------------------------------------------
+
+RANKINGS = {
+    "model": "Модель",
+    "stats": "Только статистика",
+    "honours": "Только трофеи и награды",
+    "goals_assists": "Голы плюс передачи",
+}
+
+
+def backtest_season(season: str, options: Options = Options()) -> pd.DataFrame:
+    """Номинанты сезона: место в голосовании и оценки разными способами."""
+    names = nominees(season)
+    table = _table(season, options.competitions)
+    players = table.loc[[data.find_player(table, name) for name in names]]
+    blocks = evaluate(season, options).loc[names]
+    goals_assists = (players["goals"] + players["assists"]).to_numpy()
+    return pd.DataFrame({
+        "season": season,
+        "player": names,
+        "vote_place": [
+            int(data.votes(season).set_index("player").at[name, "rank"]) for name in names
+        ],
+        "model": model.score(blocks)["Total"].to_numpy(),
+        "stats": model.score(blocks, model.major_weights(100, 0, 0))["Total"].to_numpy(),
+        "honours": blocks["Team"].to_numpy(),
+        "goals_assists": goals_assists,
+    })
+
+
+def agreement(frame: pd.DataFrame, column: str) -> dict:
+    """Насколько порядок по column совпал с голосованием в одном сезоне."""
+    pairs = correct = 0.0
+    for (place_a, value_a), (place_b, value_b) in combinations(
+        zip(frame["vote_place"], frame[column], strict=True), 2
+    ):
+        pairs += 1
+        if np.isclose(value_a, value_b):
+            correct += 0.5
+        elif (value_a > value_b) == (place_a < place_b):
+            correct += 1
+    winner = frame.loc[frame["vote_place"].idxmin()]
+    return {
+        "pairs": int(pairs),
+        "correct": correct,
+        "winner_hit": bool(np.isclose(winner[column], frame[column].max())),
+    }
+
+
+def backtest() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Строки по игрокам и сводка по сезонам и способам ранжирования."""
+    players, summary = [], []
+    runs = [(season, "", Options()) for season in ALL_SEASONS]
+    # текущий сезон ещё раз на тех же данных, что и прошлые: только чемпионат
+    runs.append((config.CURRENT_SEASON, "league", Options(competitions=LEAGUE_ONLY)))
+    for season, variant, options in runs:
+        frame = backtest_season(season, options)
+        players.append(frame.assign(variant=variant))
+        for column, title in RANKINGS.items():
+            summary.append({
+                "season": season, "variant": variant, "ranking": column, "title": title,
+                **agreement(frame, column),
+            })
+    return pd.concat(players, ignore_index=True), pd.DataFrame(summary)

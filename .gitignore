@@ -3,4 +3,10 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 venv/
-analysis_preview.html
+.pytest_cache/
+.ruff_cache/
+
+# скачанные ответы API и то, что пересобирается командой build
+data/cache/
+data/processed/
+site/data.js

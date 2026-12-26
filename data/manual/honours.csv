@@ -1,0 +1,83 @@
+season,player,honour,competition,tier,source
+2021-22,Karim Benzema,league_title,2021–22 La Liga,main,https://en.wikipedia.org/wiki/2021%E2%80%9322_La_Liga
+2021-22,Karim Benzema,champions_league,2021–22 UEFA Champions League,main,https://en.wikipedia.org/wiki/2021%E2%80%9322_UEFA_Champions_League
+2021-22,Karim Benzema,league_top_scorer,2021–22 La Liga,main,https://en.wikipedia.org/wiki/2021%E2%80%9322_La_Liga
+2021-22,Karim Benzema,tournament_golden_boot,2021–22 UEFA Champions League,main,https://en.wikipedia.org/wiki/2021%E2%80%9322_UEFA_Champions_League
+2021-22,Kylian Mbappé,league_title,2021–22 Ligue 1,main,https://en.wikipedia.org/wiki/2021%E2%80%9322_Ligue_1
+2021-22,Kylian Mbappé,league_top_scorer,2021–22 Ligue 1,main,https://en.wikipedia.org/wiki/2021%E2%80%9322_Ligue_1
+2021-22,Mohamed Salah,domestic_cup,2021–22 FA Cup,main,https://en.wikipedia.org/wiki/2021%E2%80%9322_FA_Cup
+2021-22,Mohamed Salah,league_top_scorer,2021–22 Premier League,main,https://en.wikipedia.org/wiki/2021%E2%80%9322_Premier_League
+2021-22,Robert Lewandowski,league_title,2021–22 Bundesliga,main,https://en.wikipedia.org/wiki/2021%E2%80%9322_Bundesliga
+2021-22,Robert Lewandowski,league_top_scorer,2021–22 Bundesliga,main,https://en.wikipedia.org/wiki/2021%E2%80%9322_Bundesliga
+2021-22,Robert Lewandowski,golden_shoe,2021–22 European Golden Shoe,main,https://en.wikipedia.org/wiki/European_Golden_Shoe
+2021-22,Sadio Mané,domestic_cup,2021–22 FA Cup,main,https://en.wikipedia.org/wiki/2021%E2%80%9322_FA_Cup
+2021-22,Sadio Mané,continental_cup,2021 Africa Cup of Nations,main,https://en.wikipedia.org/wiki/2021_Africa_Cup_of_Nations
+2021-22,Vinicius Júnior,league_title,2021–22 La Liga,main,https://en.wikipedia.org/wiki/2021%E2%80%9322_La_Liga
+2021-22,Vinicius Júnior,champions_league,2021–22 UEFA Champions League,main,https://en.wikipedia.org/wiki/2021%E2%80%9322_UEFA_Champions_League
+2022-23,Erling Haaland,league_title,2022–23 Premier League,main,https://en.wikipedia.org/wiki/2022%E2%80%9323_Premier_League
+2022-23,Erling Haaland,domestic_cup,2022–23 FA Cup,main,https://en.wikipedia.org/wiki/2022%E2%80%9323_FA_Cup
+2022-23,Erling Haaland,champions_league,2022–23 UEFA Champions League,main,https://en.wikipedia.org/wiki/2022%E2%80%9323_UEFA_Champions_League
+2022-23,Erling Haaland,league_top_scorer,2022–23 Premier League,main,https://en.wikipedia.org/wiki/2022%E2%80%9323_Premier_League
+2022-23,Erling Haaland,golden_shoe,2022–23 European Golden Shoe,main,https://en.wikipedia.org/wiki/European_Golden_Shoe
+2022-23,Erling Haaland,tournament_golden_boot,2022–23 UEFA Champions League,main,https://en.wikipedia.org/wiki/2022%E2%80%9323_UEFA_Champions_League
+2022-23,Julián Álvarez,league_title,2022–23 Premier League,main,https://en.wikipedia.org/wiki/2022%E2%80%9323_Premier_League
+2022-23,Julián Álvarez,domestic_cup,2022–23 FA Cup,main,https://en.wikipedia.org/wiki/2022%E2%80%9323_FA_Cup
+2022-23,Julián Álvarez,champions_league,2022–23 UEFA Champions League,main,https://en.wikipedia.org/wiki/2022%E2%80%9323_UEFA_Champions_League
+2022-23,Julián Álvarez,world_cup,2022 FIFA World Cup,main,https://en.wikipedia.org/wiki/2022_FIFA_World_Cup
+2022-23,Kylian Mbappé,league_title,2022–23 Ligue 1,main,https://en.wikipedia.org/wiki/2022%E2%80%9323_Ligue_1
+2022-23,Kylian Mbappé,league_top_scorer,2022–23 Ligue 1,main,https://en.wikipedia.org/wiki/2022%E2%80%9323_Ligue_1
+2022-23,Kylian Mbappé,tournament_golden_boot,2022 FIFA World Cup,main,https://en.wikipedia.org/wiki/2022_FIFA_World_Cup
+2022-23,Lionel Messi,league_title,2022–23 Ligue 1,main,https://en.wikipedia.org/wiki/2022%E2%80%9323_Ligue_1
+2022-23,Lionel Messi,world_cup,2022 FIFA World Cup,main,https://en.wikipedia.org/wiki/2022_FIFA_World_Cup
+2022-23,Victor Osimhen,league_title,2022–23 Serie A,main,https://en.wikipedia.org/wiki/2022%E2%80%9323_Serie_A
+2022-23,Victor Osimhen,league_top_scorer,2022–23 Serie A,main,https://en.wikipedia.org/wiki/2022%E2%80%9323_Serie_A
+2022-23,Vinicius Júnior,domestic_cup,2022–23 Copa del Rey,main,https://en.wikipedia.org/wiki/2022%E2%80%9323_Copa_del_Rey
+2023-24,Erling Haaland,league_title,2023–24 Premier League,main,https://en.wikipedia.org/wiki/2023%E2%80%9324_Premier_League
+2023-24,Erling Haaland,league_top_scorer,2023–24 Premier League,main,https://en.wikipedia.org/wiki/2023%E2%80%9324_Premier_League
+2023-24,Harry Kane,league_top_scorer,2023–24 Bundesliga,main,https://en.wikipedia.org/wiki/2023%E2%80%9324_Bundesliga
+2023-24,Harry Kane,golden_shoe,2023–24 European Golden Shoe,main,https://en.wikipedia.org/wiki/European_Golden_Shoe
+2023-24,Harry Kane,tournament_golden_boot,2023–24 UEFA Champions League,main,https://en.wikipedia.org/wiki/2023%E2%80%9324_UEFA_Champions_League
+2023-24,Harry Kane,tournament_golden_boot,UEFA Euro 2024,main,https://en.wikipedia.org/wiki/UEFA_Euro_2024
+2023-24,Kylian Mbappé,league_title,2023–24 Ligue 1,main,https://en.wikipedia.org/wiki/2023%E2%80%9324_Ligue_1
+2023-24,Kylian Mbappé,domestic_cup,2023–24 Coupe de France,main,https://en.wikipedia.org/wiki/2023%E2%80%9324_Coupe_de_France
+2023-24,Kylian Mbappé,league_top_scorer,2023–24 Ligue 1,main,https://en.wikipedia.org/wiki/2023%E2%80%9324_Ligue_1
+2023-24,Kylian Mbappé,tournament_golden_boot,2023–24 UEFA Champions League,main,https://en.wikipedia.org/wiki/2023%E2%80%9324_UEFA_Champions_League
+2023-24,Lamine Yamal,continental_cup,UEFA Euro 2024,main,https://en.wikipedia.org/wiki/UEFA_Euro_2024
+2023-24,Lautaro Martínez,league_title,2023–24 Serie A,main,https://en.wikipedia.org/wiki/2023%E2%80%9324_Serie_A
+2023-24,Lautaro Martínez,league_top_scorer,2023–24 Serie A,main,https://en.wikipedia.org/wiki/2023%E2%80%9324_Serie_A
+2023-24,Lautaro Martínez,continental_cup,2024 Copa América,main,https://en.wikipedia.org/wiki/2024_Copa_Am%C3%A9rica
+2023-24,Lautaro Martínez,tournament_golden_boot,2024 Copa América,main,https://en.wikipedia.org/wiki/2024_Copa_Am%C3%A9rica
+2023-24,Vinicius Júnior,league_title,2023–24 La Liga,main,https://en.wikipedia.org/wiki/2023%E2%80%9324_La_Liga
+2023-24,Vinicius Júnior,champions_league,2023–24 UEFA Champions League,main,https://en.wikipedia.org/wiki/2023%E2%80%9324_UEFA_Champions_League
+2024-25,Kylian Mbappé,league_top_scorer,2024–25 La Liga,main,https://en.wikipedia.org/wiki/2024%E2%80%9325_La_Liga
+2024-25,Kylian Mbappé,golden_shoe,2024–25 European Golden Shoe,main,https://en.wikipedia.org/wiki/European_Golden_Shoe
+2024-25,Lamine Yamal,league_title,2024–25 La Liga,main,https://en.wikipedia.org/wiki/2024%E2%80%9325_La_Liga
+2024-25,Lamine Yamal,domestic_cup,2024–25 Copa del Rey,main,https://en.wikipedia.org/wiki/2024%E2%80%9325_Copa_del_Rey
+2024-25,Mohamed Salah,league_title,2024–25 Premier League,main,https://en.wikipedia.org/wiki/2024%E2%80%9325_Premier_League
+2024-25,Mohamed Salah,league_top_scorer,2024–25 Premier League,main,https://en.wikipedia.org/wiki/2024%E2%80%9325_Premier_League
+2024-25,Ousmane Dembélé,league_title,2024–25 Ligue 1,main,https://en.wikipedia.org/wiki/2024%E2%80%9325_Ligue_1
+2024-25,Ousmane Dembélé,domestic_cup,2024–25 Coupe de France,main,https://en.wikipedia.org/wiki/2024%E2%80%9325_Coupe_de_France
+2024-25,Ousmane Dembélé,champions_league,2024–25 UEFA Champions League,main,https://en.wikipedia.org/wiki/2024%E2%80%9325_UEFA_Champions_League
+2024-25,Ousmane Dembélé,league_top_scorer,2024–25 Ligue 1,main,https://en.wikipedia.org/wiki/2024%E2%80%9325_Ligue_1
+2024-25,Raphinha,league_title,2024–25 La Liga,main,https://en.wikipedia.org/wiki/2024%E2%80%9325_La_Liga
+2024-25,Raphinha,domestic_cup,2024–25 Copa del Rey,main,https://en.wikipedia.org/wiki/2024%E2%80%9325_Copa_del_Rey
+2024-25,Raphinha,tournament_golden_boot,2024–25 UEFA Champions League,main,https://en.wikipedia.org/wiki/2024%E2%80%9325_UEFA_Champions_League
+2025-26,Erling Haaland,league_top_scorer,2025–26 Premier League,main,https://en.wikipedia.org/wiki/2025%E2%80%9326_Premier_League
+2025-26,Erling Haaland,domestic_cup,2026 FA Cup final,main,https://en.wikipedia.org/wiki/2026_FA_Cup_final
+2025-26,Harry Kane,league_title,2025–26 Bundesliga,main,https://en.wikipedia.org/wiki/2025%E2%80%9326_Bundesliga
+2025-26,Harry Kane,domestic_cup,2025–26 DFB-Pokal,main,https://fcbayern.com/en/matches/profis/dfb-pokal/2025-2026/fc-bayern-muenchen-vfb-stuttgart-23-05-2026/report
+2025-26,Harry Kane,golden_shoe,2025–26 European Golden Shoe,main,https://bulinews.com/harry-kane-crowned-2025/26-european-golden-shoe-winner
+2025-26,Harry Kane,league_top_scorer,2025–26 Bundesliga,main,https://en.wikipedia.org/wiki/2025%E2%80%9326_Bundesliga
+2025-26,Harry Kane,super_cup,2025 Franz Beckenbauer Supercup,minor,https://fcbayern.com/en/matches/profis/supercup/2025-2026/vfb-stuttgart-fc-bayern-muenchen-16-08-2025/report
+2025-26,Harry Kane,player_of_season,German Footballer of the Year 2026,minor,https://www.foxsports.com/articles/soccer/harry-kane-giulia-gwinn-are-germanys-players-of-the-year
+2025-26,Khvicha Kvaratskhelia,league_title,2025–26 Ligue 1,main,https://en.wikipedia.org/wiki/2025%E2%80%9326_Ligue_1
+2025-26,Khvicha Kvaratskhelia,champions_league,2025–26 UEFA Champions League,main,https://en.wikipedia.org/wiki/2025%E2%80%9326_UEFA_Champions_League
+2025-26,Kylian Mbappé,league_top_scorer,2025–26 La Liga,main,https://en.wikipedia.org/wiki/2025%E2%80%9326_La_Liga
+2025-26,Kylian Mbappé,tournament_golden_boot,2025–26 UEFA Champions League,main,https://en.wikipedia.org/wiki/2025%E2%80%9326_UEFA_Champions_League
+2025-26,Kylian Mbappé,tournament_golden_boot,2026 FIFA World Cup,main,https://en.wikipedia.org/wiki/2026_FIFA_World_Cup
+2025-26,Lamine Yamal,league_title,2025–26 La Liga,main,https://en.wikipedia.org/wiki/2025%E2%80%9326_La_Liga
+2025-26,Lamine Yamal,world_cup,2026 FIFA World Cup,main,https://en.wikipedia.org/wiki/2026_FIFA_World_Cup
+2025-26,Michael Olise,league_title,2025–26 Bundesliga,main,https://en.wikipedia.org/wiki/2025%E2%80%9326_Bundesliga
+2025-26,Michael Olise,domestic_cup,2025–26 DFB-Pokal,main,https://fcbayern.com/en/matches/profis/dfb-pokal/2025-2026/fc-bayern-muenchen-vfb-stuttgart-23-05-2026/report
+2025-26,Ousmane Dembélé,league_title,2025–26 Ligue 1,main,https://en.wikipedia.org/wiki/2025%E2%80%9326_Ligue_1
+2025-26,Ousmane Dembélé,champions_league,2025–26 UEFA Champions League,main,https://en.wikipedia.org/wiki/2025%E2%80%9326_UEFA_Champions_League
