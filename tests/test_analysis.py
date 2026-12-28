@@ -2,7 +2,7 @@
 import pandas as pd
 import pytest
 
-from ballon import analysis, config, model
+from ballon import analysis, config, honours, model
 
 
 @pytest.fixture(scope="module")
@@ -71,3 +71,20 @@ def test_claim_model_beats_stats_on_past_votes():
     correct = summary[summary["variant"] == ""].groupby("ranking")["correct"].sum()
     assert correct["model"] > correct["stats"]
     assert correct["model"] >= correct["honours"]
+
+
+def test_claim_stats_are_worst_in_current_season():
+    _, summary = analysis.backtest()
+    stats = summary[(summary["variant"] == "") & (summary["ranking"] == "stats")].set_index("season")
+    share = stats["correct"] / stats["pairs"]
+    assert share.idxmin() == "2025-26"
+    past = stats.drop("2025-26")
+    assert past["correct"].sum() / past["pairs"].sum() > stats["correct"].sum() / stats["pairs"].sum()
+
+
+def test_claim_mbappe_has_no_team_titles():
+    awards = honours.load()
+    own = awards[(awards["season"] == "2025-26") & (awards["tier"] == "main")]
+    team = own[~own["honour"].isin(honours.INDIVIDUAL)]
+    assert set(team[team["player"] == "Harry Kane"]["honour"]) == {"league_title", "domestic_cup"}
+    assert team[team["player"] == "Kylian Mbappé"].empty

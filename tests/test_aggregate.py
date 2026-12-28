@@ -152,3 +152,20 @@ def test_stored_ids_logic():
     # p2 и p3 играли достаточно и в нападении, Кейн и Мбаппе нужны всегда
     expected = {"p2", "p3", config.KANE, config.MBAPPE}
     assert result == expected
+
+
+def test_subject_heatmaps_sums_matches_and_skips_missing():
+    def heatmap(*cells):
+        return {"players": [{"player": {"id": config.KANE}, "cells": [list(c) for c in cells]}]}
+
+    pages = {"matches/m1/heatmaps": heatmap((1, 2, 3)), "matches/m2/heatmaps": heatmap((1, 2, 4), (5, 6, 1))}
+
+    class Api:
+        def get(self, path):
+            if path not in pages:
+                raise aggregate.ApiError(path)
+            return pages[path]
+
+    appearances = pd.DataFrame({"player_id": [config.KANE] * 3, "match_id": ["m1", "m2", "m3"]})
+    result = aggregate.subject_heatmaps(Api(), appearances)
+    assert result[["x", "y", "actions", "matches"]].to_numpy().tolist() == [[1, 2, 7, 2], [5, 6, 1, 2]]

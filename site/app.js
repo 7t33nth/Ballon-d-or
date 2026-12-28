@@ -3,19 +3,58 @@
 // Всё, что показывает страница, берётся из data.js, его собирает ballon/build.py.
 const D = window.DATA;
 const KEYS = ["kane", "mbappe"];
-const SHORT = { kane: "Кейн", mbappe: "Мбаппе" };
+
+// название проекта на обоих языках пишется латиницей
+const NAME = "Sofist";
+
+const saved = (key) => {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+};
+const remember = (key, value) => {
+  try { localStorage.setItem(key, value); return true; } catch (e) { return false; }
+};
+const asked = new URLSearchParams(window.location.search).get("lang");
+const LANG = ["ru", "en"].includes(asked) ? asked
+  : saved("lang") || (/^(ru|uk|be|kk)/i.test(navigator.language) ? "ru" : "en");
+const LOCALE = LANG === "ru" ? "ru-RU" : "en-GB";
+
+// строка на двух языках прямо на месте; имена и подписи из data.js переводит en.js
+const L = (ru, en) => (LANG === "ru" ? ru : en);
+const tr = (text) => (LANG === "ru" ? text : window.EN.data[text] ?? text);
+
+const short = (player) => tr(player.short);
 const subjects = D.players.filter((p) => p.subject);
 const byKey = { kane: subjects[0], mbappe: subjects[1] };
-const blockTitle = Object.fromEntries(D.blocks.map((b) => [b.code, b.title]));
+const SHORT = { kane: short(byKey.kane), mbappe: short(byKey.mbappe) };
+const keyOf = (name) => KEYS.find((key) => byKey[key].short === name) || "";
+const profile = (key) => D.profiles[byKey[key].name];
+const blockTitle = Object.fromEntries(D.blocks.map((b) => [b.code, tr(b.title)]));
+const blockHint = Object.fromEntries(D.blocks.map((b) => [b.code, tr(b.hint)]));
+const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const EASE = "cubic-bezier(.22, 1, .36, 1)";
 
 let weights = { ...D.weights };
 
 const $ = (id) => document.getElementById(id);
 const num = (x, digits = 1) =>
-  x.toLocaleString("ru-RU", { minimumFractionDigits: digits, maximumFractionDigits: digits });
-const percent = (x) => `${num(100 * x, 0)} %`;
+  x.toLocaleString(LOCALE, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+const whole = (x) => num(x, x % 1 ? 1 : 0);
+const percent = (x) => `${num(100 * x, 0)}${L(" %", "%")}`;
 const date = (iso) =>
-  new Date(`${iso}T00:00:00`).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+  new Date(`${iso}T00:00:00`).toLocaleDateString(LOCALE, { day: "numeric", month: "long", year: "numeric" });
+const clamp = (x, low, high) => Math.min(high, Math.max(low, x));
+const season = (code) => code.replace("-", "/");
+
+// русские формы: очко, очка, очков
+function plural(n, one, few, many) {
+  if (!Number.isInteger(n)) return few;
+  const tens = n % 100;
+  const units = n % 10;
+  if (tens >= 11 && tens <= 14) return many;
+  if (units === 1) return one;
+  return units >= 2 && units <= 4 ? few : many;
+}
+const scoreWord = (n) => L(plural(n, "очко", "очка", "очков"), n === 1 ? "point" : "points");
 
 // text ставится через textContent, чтобы имена из данных не превращались в разметку
 function el(tag, props = {}, parent) {
@@ -23,7 +62,7 @@ function el(tag, props = {}, parent) {
   const { text, tip, style, ...rest } = props;
   Object.assign(node, rest);
   if (text !== undefined) node.textContent = text;
-  if (style) Object.assign(node.style, style);
+  for (const [name, value] of Object.entries(style || {})) node.style.setProperty(name, value);
   if (tip) addTip(node, tip);
   if (parent) parent.append(node);
   return node;
@@ -31,7 +70,9 @@ function el(tag, props = {}, parent) {
 
 function svg(tag, attrs = {}, parent) {
   const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
-  for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+  const { text, ...rest } = attrs;
+  for (const [name, value] of Object.entries(rest)) node.setAttribute(name, value);
+  if (text !== undefined) node.textContent = text;
   if (parent) parent.append(node);
   return node;
 }
@@ -39,6 +80,9 @@ function svg(tag, attrs = {}, parent) {
 function addTip(node, text) {
   const tip = $("tip");
   const move = (event) => {
+    // открытое окно лежит поверх страницы, подсказка должна быть внутри него
+    const host = node.closest("dialog") || document.body;
+    if (tip.parentNode !== host) host.append(tip);
     tip.textContent = typeof text === "function" ? text() : text;
     tip.hidden = false;
     const x = Math.min(event.clientX + 12, window.innerWidth - tip.offsetWidth - 8);
@@ -49,21 +93,64 @@ function addTip(node, text) {
   node.addEventListener("pointerdown", move);
   node.addEventListener("pointerleave", () => { tip.hidden = true; });
 }
-window.addEventListener("scroll", () => { $("tip").hidden = true; }, { passive: true });
+window.addEventListener("scroll", () => { $("tip").hidden = true; }, { passive: true, capture: true });
+
+// --- движение --------------------------------------------------------------
+
+// графики растут, когда до них долистали; без анимаций они сразу в готовом виде
+const revealer = !still && "IntersectionObserver" in window
+  ? new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.remove("pre");
+      revealer.unobserve(entry.target);
+    }
+  }, { threshold: 0.15 })
+  : null;
+
+function reveal(node) {
+  if (!revealer) return;
+  node.classList.add("pre");
+  revealer.observe(node);
+}
+
+const counters = new WeakMap();
+
+// число досчитывает до нового значения, а не перескакивает
+function count(node, target, duration = 700) {
+  const state = counters.get(node) || { value: 0, frame: 0 };
+  counters.set(node, state);
+  cancelAnimationFrame(state.frame);
+  if (still) {
+    state.value = target;
+    node.textContent = num(target);
+    return;
+  }
+  const from = state.value;
+  const start = performance.now();
+  const step = (now) => {
+    const t = clamp((now - start) / duration, 0, 1);
+    state.value = from + (target - from) * (1 - (1 - t) ** 3);
+    node.textContent = num(state.value);
+    if (t < 1) state.frame = requestAnimationFrame(step);
+  };
+  node.textContent = num(from);
+  state.frame = requestAnimationFrame(step);
+}
+
+// --- веса ------------------------------------------------------------------
 
 function share(w) {
   const sum = Object.values(w).reduce((a, b) => a + b, 0) || 1;
   return Object.fromEntries(Object.entries(w).map(([key, value]) => [key, (100 * value) / sum]));
 }
 
-function points(player, w = weights) {
+function points(player, w = D.weights) {
   const s = share(w);
   return Object.fromEntries(D.blocks.map((b) => [b.code, (player.blocks[b.code] * s[b.code]) / 100]));
 }
 
-const total = (player, w = weights) => Object.values(points(player, w)).reduce((a, b) => a + b, 0);
-
-// --- веса и всё, что от них зависит ---------------------------------------
+const total = (player, w = D.weights) => Object.values(points(player, w)).reduce((a, b) => a + b, 0);
 
 function major(stats, team, fairplay) {
   const statsSum = D.statBlocks.reduce((sum, code) => sum + D.weights[code], 0);
@@ -73,10 +160,10 @@ function major(stats, team, fairplay) {
 }
 
 const PRESETS = [
-  ["Как в модели", { ...D.weights }],
-  ["Только статистика", major(100, 0, 0)],
-  ["Без трофеев", major(70, 0, 30)],
-  ["Критерии поровну", major(100 / 3, 100 / 3, 100 / 3)],
+  [L("Как в модели", "Model weights"), { ...D.weights }],
+  [L("Только статистика", "Stats only"), major(100, 0, 0)],
+  [L("Без трофеев", "No trophies"), major(70, 0, 30)],
+  [L("Критерии поровну", "Equal criteria"), major(100 / 3, 100 / 3, 100 / 3)],
 ];
 
 const sameWeights = (a, b) => {
@@ -85,17 +172,488 @@ const sameWeights = (a, b) => {
   return D.blocks.every((block) => Math.abs(x[block.code] - y[block.code]) < 0.05);
 };
 
+// три части итога: статистика, трофеи, фейр-плей
+const group = (code) => ({ Team: "team", FairPlay: "fair" })[code] || "stats";
+
+const modelGap = total(byKey.kane) - total(byKey.mbappe);
+
+// --- первый экран ----------------------------------------------------------
+
+const FILE_PAGE = "https://commons.wikimedia.org/wiki/File:";
+const LICENSE = `https://creativecommons.org/licenses/by-sa/4.0/deed.${LANG}`;
+const PHOTOS = {
+  kane: {
+    src: "img/kane.jpg", name: L("Гарри Кейн", "Harry Kane"),
+    alt: L("Гарри Кейн в белой форме сборной Англии", "Harry Kane in England's white shirt"),
+    caption: L("Кейн в матче с Ганой, ЧМ-2026", "Kane against Ghana, 2026 World Cup"),
+    page: `${FILE_PAGE}Harry_Kane_England_v_Ghana_23_June_2026-219_(cropped).jpg`,
+  },
+  mbappe: {
+    src: "img/mbappe.jpg", name: L("Килиан Мбаппе", "Kylian Mbappé"),
+    alt: L("Килиан Мбаппе в синей форме сборной Франции", "Kylian Mbappé in France's blue shirt"),
+    caption: L("Мбаппе в матче с Сенегалом, ЧМ-2026", "Mbappé against Senegal, 2026 World Cup"),
+    page: `${FILE_PAGE}Kylian_Mbappe_France_v_Senegal_16_June_2026-391_(cropped).jpg`,
+  },
+};
+
+function age(born) {
+  const today = new Date();
+  const birth = new Date(`${born}T00:00:00`);
+  const passed = today >= new Date(today.getFullYear(), birth.getMonth(), birth.getDate());
+  return today.getFullYear() - birth.getFullYear() - (passed ? 0 : 1);
+}
+
+const years = (n) => `${n} ${L(plural(n, "год", "года", "лет"), "years")}`;
+
+function facts(list, rows) {
+  for (const [term, value] of rows) {
+    const row = el("div", {}, list);
+    el("dt", { text: term }, row);
+    el("dd", { text: value }, row);
+  }
+}
+
+function renderPlayers() {
+  for (const key of KEYS) {
+    const info = profile(key);
+    const card = el("article", { className: `player ${key}` }, $("players"));
+    el("img", { src: PHOTOS[key].src, alt: PHOTOS[key].alt, width: 1100, height: 1100 }, card);
+    const body = el("div", { className: "player-body" }, card);
+    el("h2", { text: PHOTOS[key].name }, body);
+    facts(el("dl", {}, body), [
+      [L("Клуб", "Club"), `${tr(info.club)}, ${L("№", "no.")} ${info.club_number}`],
+      [L("Сборная", "Country"), `${tr(info.country)}, ${L("№", "no.")} ${info.national_number}`],
+      [L("Позиция", "Position"), tr(info.position)],
+      [L("Возраст", "Age"), years(age(info.born))],
+    ]);
+    const score = el("p", { className: "score" }, card);
+    el("strong", { id: `score-${key}`, text: num(total(byKey[key])) }, score);
+    el("span", { text: L("из 100", "out of 100") }, score);
+
+    const credit = el("p", {}, $("credits"));
+    credit.append(`${PHOTOS[key].caption}. ${L("Фото", "Photo")}: `);
+    el("a", { href: PHOTOS[key].page, text: "Bryan Berlin" }, credit);
+    credit.append(", ");
+    el("a", { href: LICENSE, text: "CC BY-SA 4.0" }, credit);
+    credit.append(L(", кадр обрезан.", ", cropped."));
+  }
+}
+
+// шкала отрыва: влево перевес Кейна, вправо Мбаппе, как в разборе по блокам
+function renderHeadline() {
+  const leader = winnerOf(modelGap);
+  $("headline").textContent = L(
+    `Модель ставит ${leader === "kane" ? "Кейна" : "Мбаппе"} выше на ${num(Math.abs(modelGap))} балла из 100`,
+    `The model puts ${SHORT[leader]} ${num(Math.abs(modelGap))} points ahead out of 100`,
+  );
+  const { low, high } = D.noise.gap;
+  const SPAN = Math.ceil(Math.max(Math.abs(low), Math.abs(high), Math.abs(modelGap)) / 5) * 5;
+  const at = (gap) => 50 - (50 * clamp(gap, -SPAN, SPAN)) / SPAN;
+  const box = $("scale");
+  const bar = el("span", {
+    className: `fill ${leader}`,
+    style: { left: `${Math.min(at(modelGap), 50)}%`, width: `${Math.abs(at(modelGap) - 50)}%` },
+  }, box);
+  el("span", { className: "whisker", style: { left: `${at(high)}%`, width: `${at(low) - at(high)}%` } }, box);
+  for (let tick = -SPAN; tick <= SPAN; tick += 5) {
+    el("span", { className: `tick ${tick === 0 ? "zero" : ""}`, text: String(Math.abs(tick)), style: { left: `${at(tick)}%` } }, box);
+  }
+  reveal(box);
+  return bar;
+}
+
+// --- кто в чём сильнее -----------------------------------------------------
+
+const AXIS = {
+  Result: L("Голы и передачи", "Goals, assists"), Creation: L("Создание", "Creation"),
+  Finishing: L("Реализация", "Finishing"), Volume: L("Удары", "Shots"),
+  Defence: L("Оборона", "Defence"), Team: L("Трофеи", "Trophies"), FairPlay: L("Фейр-плей", "Fair play"),
+};
+
+// для фразы «впереди в ...»
+const IN_BLOCK = {
+  Result: L("голах и передачах", "goals and assists"), Creation: L("создании моментов", "chance creation"),
+  Finishing: L("реализации", "finishing"), Volume: L("объёме ударов", "shot volume"),
+  Defence: L("обороне", "defence"), Team: L("трофеях", "trophies"), FairPlay: L("фейр-плее", "fair play"),
+};
+
+function renderRadar() {
+  const R = 112;
+  const at = (i, value) => {
+    const angle = (i / D.blocks.length) * 2 * Math.PI - Math.PI / 2;
+    return [Math.cos(angle) * value, Math.sin(angle) * value];
+  };
+  const ring = (values) => values.map((v, i) => at(i, v).map((c) => c.toFixed(1)).join(",")).join(" ");
+  const box = svg("svg", {
+    viewBox: "-215 -158 430 306", class: "radar", role: "img",
+    "aria-label": D.blocks.map((b) => `${blockTitle[b.code]}: ${SHORT.kane} ${num(byKey.kane.blocks[b.code], 0)}, `
+      + `${SHORT.mbappe} ${num(byKey.mbappe.blocks[b.code], 0)}`).join("; "),
+  }, $("radar"));
+  for (const level of [1, 0.75, 0.5, 0.25]) {
+    svg("polygon", { class: "ring", points: ring(D.blocks.map(() => R * level)) }, box);
+  }
+  D.blocks.forEach((block, i) => {
+    const [x, y] = at(i, R);
+    svg("line", { class: "spoke", x1: 0, y1: 0, x2: x, y2: y }, box);
+  });
+  for (const key of KEYS) {
+    const shape = svg("g", { class: `shape ${key}` }, box);
+    const values = D.blocks.map((b) => (R * byKey[key].blocks[b.code]) / 100);
+    svg("polygon", { points: ring(values) }, shape);
+    D.blocks.forEach((block, i) => {
+      const [x, y] = at(i, values[i]);
+      const dot = svg("circle", { cx: x, cy: y, r: 4.5 }, shape);
+      addTip(dot, `${SHORT[key]}, ${blockTitle[block.code].toLowerCase()}: ${num(byKey[key].blocks[block.code], 0)} ${L("из 100", "out of 100")}`);
+    });
+  }
+  D.blocks.forEach((block, i) => {
+    const [x, y] = at(i, R + 16);
+    const anchor = x > 20 ? "start" : x < -20 ? "end" : "middle";
+    const top = y < -R * 0.8 ? -18 : y > R * 0.5 ? 8 : -4;
+    const label = svg("g", { class: "axis" }, box);
+    svg("text", { x, y: y + top, "text-anchor": anchor, text: AXIS[block.code] }, label);
+    const values = svg("text", { x, y: y + top + 17, "text-anchor": anchor, class: "values" }, label);
+    svg("tspan", { class: "kane", text: num(byKey.kane.blocks[block.code], 0) }, values);
+    svg("tspan", { class: "mbappe", dx: 9, text: num(byKey.mbappe.blocks[block.code], 0) }, values);
+    addTip(label, `${blockTitle[block.code]}: ${blockHint[block.code]}`);
+  });
+  reveal($("radar"));
+}
+
+function renderDots() {
+  const box = $("dots");
+  D.blocks.forEach((block, i) => {
+    const row = el("div", { className: "dot-row" }, box);
+    const title = el("div", {}, row);
+    el("strong", { text: blockTitle[block.code] }, title);
+    el("small", { text: blockHint[block.code] }, title);
+    const track = el("div", { className: "track" }, row);
+    const [a, b] = KEYS.map((key) => byKey[key].blocks[block.code]);
+    const delay = `${i * 90}ms`;
+    el("span", {
+      className: "link",
+      style: { "--from": `${Math.min(a, b)}%`, "--len": `${Math.abs(a - b)}%`, "--delay": delay },
+    }, track);
+    const label = (key) => `${SHORT[key]}: ${num(byKey[key].blocks[block.code], 0)} ${L("из 100", "out of 100")}`;
+    // равные на вид значения рисуем одной точкой пополам, иначе одна закроет другую
+    const dots = Math.round(a) === Math.round(b)
+      ? [["both", (a + b) / 2, KEYS.map(label).join(", ")]]
+      : KEYS.map((key) => [key, byKey[key].blocks[block.code], label(key)]);
+    for (const [name, at, tip] of dots) {
+      el("span", { className: `dot ${name}`, style: { "--at": `${at}%`, "--delay": delay }, tip }, track);
+    }
+    const pair = el("div", { className: "pair" }, row);
+    el("span", { className: "kane", text: num(a, 0) }, pair);
+    el("span", { className: "mbappe", text: num(b, 0) }, pair);
+  });
+  reveal(box);
+}
+
+function setupViews() {
+  for (const button of $("view").children) {
+    button.addEventListener("click", () => {
+      for (const other of $("view").children) other.setAttribute("aria-pressed", String(other === button));
+      $("radar").hidden = button.dataset.view !== "radar";
+      $("dots").hidden = button.dataset.view !== "dots";
+    });
+  }
+}
+
+// --- трофеи ----------------------------------------------------------------
+
+// контурные рисунки наград, поле 48 на 48
+const ICONS = {
+  league_title: "M24 4a20 20 0 1 1 0 40 20 20 0 0 1 0-40zM24 12a12 12 0 1 1 0 24 12 12 0 0 1 0-24zM24 20a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM24 6.5v3M24 38.5v3M6.5 24h3M38.5 24h3M11.6 11.6l2.2 2.2M34.2 34.2l2.2 2.2M11.6 36.4l2.2-2.2M34.2 13.8l2.2-2.2",
+  domestic_cup: "M13 5h22v5H13zM15 10c0 11 3 18 9 18s9-7 9-18M15 18h18M21 27l-1 7h8l-1-7M16 34h16v4H16zM12 38h24v5H12z",
+  golden_shoe: "M7 16h12l4 8 14 5c3 1 4 3 4 6H7zM7 35v3h34v-3M14 16v5h7M11 38v5h26v-5",
+  league_top_scorer: "M24 5a11 11 0 1 1 0 22 11 11 0 0 1 0-22zM24 11l5 3.6-1.9 5.9h-6.2L19 14.6zM24 5v6M34.5 12.6 29 14.6M30.6 25l-3.5-4.5M17.4 25l3.5-4.5M13.5 12.6l5.5 2M20 27l-3 10h14l-3-10M13 37h22v6H13z",
+  tournament_golden_boot: "M18 4h9l1 13 9 5c3 2 3 4 2 7H18zM21 29v4M27 29v4M33 29v4M22 33h12l2 6H20zM15 39h26v5H15z",
+  super_cup: "M24 3a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM19 17c11 7-6 15 2 24M29 17c-11 7 6 15-2 24M16 41h16v4H16z",
+};
+const ICON_ORDER = Object.keys(ICONS);
+
+function trophy(kind, parent) {
+  const icon = svg("svg", { viewBox: "0 0 48 48", class: "trophy", "aria-hidden": "true" }, parent);
+  svg("path", { d: ICONS[kind] || ICONS.domestic_cup }, icon);
+}
+
+// строка таблицы: вид награды; два приза бомбардиру турнира это две строки
+function honourRows() {
+  const rows = new Map();
+  for (const key of KEYS) {
+    for (const honour of byKey[key].honours) {
+      const id = honour.kind === "tournament_golden_boot" ? `${honour.kind} ${honour.competition}` : honour.kind;
+      if (!rows.has(id)) rows.set(id, { kind: honour.kind, title: honour.title, counted: honour.counted });
+      rows.get(id)[key] = honour;
+    }
+  }
+  const order = (row) => (row.counted ? 0 : 100) + (ICON_ORDER.indexOf(row.kind) + 1 || 50);
+  return [...rows.values()].sort((a, b) => order(a) - order(b));
+}
+
+function renderHonours() {
+  const table = $("honours");
+  const head = el("tr", {}, el("thead", {}, table));
+  el("th", { scope: "col", text: L("Награда", "Award"), colSpan: 2 }, head);
+  for (const key of KEYS) el("th", { scope: "col", text: SHORT[key], className: key }, head);
+  const body = el("tbody", {}, table);
+  for (const row of honourRows()) {
+    const line = el("tr", { className: row.counted ? "" : "skip" }, body);
+    trophy(row.kind, el("td", { className: "art" }, line));
+    el("th", { scope: "row", text: tr(row.title) }, line);
+    for (const key of KEYS) {
+      const honour = row[key];
+      const cell = el("td", { className: honour ? `${key} won` : "none" }, line);
+      if (!honour) {
+        el("span", { className: "sr", text: L("нет", "none") }, cell);
+        continue;
+      }
+      el("strong", { text: honour.counted ? `+${honour.points}` : `(+${honour.points})` }, cell);
+      el("a", { href: honour.source, text: tr(honour.competition) }, cell);
+    }
+  }
+  const sums = KEYS.map((key) => byKey[key].honours.filter((h) => h.counted).reduce((acc, h) => acc + h.points, 0));
+  const foot = el("tr", {}, el("tfoot", {}, table));
+  el("th", { scope: "row", text: L("Всего очков", "Total points"), colSpan: 2 }, foot);
+  KEYS.forEach((key, i) => el("td", { className: key, text: String(sums[i]) }, foot));
+  const [a, b] = sums;
+  $("trophies-claim").textContent = L(
+    `По трофеям и призам впереди ${SHORT[a >= b ? "kane" : "mbappe"]}: ${Math.max(a, b)} ${scoreWord(Math.max(a, b))} против ${Math.min(a, b)}`,
+    `${SHORT[a >= b ? "kane" : "mbappe"]} leads on trophies and prizes, ${Math.max(a, b)} points to ${Math.min(a, b)}`,
+  );
+}
+
+// --- вывод модели ----------------------------------------------------------
+
+const scenarioBy = Object.fromEntries(D.scenarios.map((s) => [s.code, s]));
+const winnerOf = (gap) => (gap >= 0 ? "kane" : "mbappe");
+
+// расходящиеся полосы: влево в пользу Кейна, вправо в пользу Мбаппе
+function gapRows(box, rows, max) {
+  rows.forEach(([title, gap, kind, tip], i) => {
+    const key = winnerOf(gap);
+    if (kind === "group") {
+      el("h4", { className: "group", text: title }, box);
+      return;
+    }
+    const row = el("div", { className: `gap-row ${kind || ""}`, tip }, box);
+    el("span", { text: title }, row);
+    const track = el("span", { className: "bar-track", ariaHidden: "true" }, row);
+    el("span", { className: key, style: { width: `${(50 * Math.abs(gap)) / max}%`, "--delay": `${i * 30}ms` } }, track);
+    el("output", { className: Math.abs(gap) < 0.05 ? "" : key, value: num(Math.abs(gap)) }, row);
+    el("span", { className: "sr", text: L(`в пользу ${key === "kane" ? "Кейна" : "Мбаппе"}`, `in favour of ${SHORT[key]}`) }, row);
+  });
+}
+
+function gapHead(box) {
+  const head = el("div", { className: "gap-row head" }, box);
+  el("span", {}, head);
+  const sides = el("span", { className: "gap-sides" }, head);
+  el("span", { className: "kane", text: L("в пользу Кейна", "favours Kane") }, sides);
+  el("span", { className: "mbappe", text: L("в пользу Мбаппе", "favours Mbappé") }, sides);
+}
+
+function renderGaps() {
+  const own = points(byKey.kane);
+  const other = points(byKey.mbappe);
+  const rows = D.blocks.map((b) => [blockTitle[b.code], own[b.code] - other[b.code]])
+    .sort((a, b) => b[1] - a[1]);
+  const kane = rows[0];
+  const mbappe = rows[rows.length - 1];
+  $("gaps-claim").textContent = L(
+    `Больше всего Кейну даёт блок «${kane[0]}», Мбаппе отыгрывается в блоке «${mbappe[0]}»`,
+    `Kane gains most from "${kane[0]}", Mbappé claws back through "${mbappe[0]}"`,
+  );
+  rows.push([L("Итого", "Total"), modelGap, "total"]);
+  const box = $("gaps");
+  gapHead(box);
+  gapRows(box, rows, Math.max(...rows.map((r) => Math.abs(r[1]))));
+  reveal(box);
+}
+
+// сто квадратиков: доля каждого игрока видна без чтения процентов
+function squares(box, amount, mbappe) {
+  box.setAttribute("role", "img");
+  box.setAttribute("aria-label", L(
+    `У Кейна ${amount - mbappe} из ${amount}, у Мбаппе ${mbappe}`,
+    `Kane ${amount - mbappe} of ${amount}, Mbappé ${mbappe}`,
+  ));
+  for (let i = 0; i < amount; i += 1) {
+    el("span", { className: i < amount - mbappe ? "kane" : "mbappe", style: { "--delay": `${i * 4}ms` } }, box);
+  }
+  reveal(box);
+}
+
+function weightStrip(box, w) {
+  const s = share(w);
+  const strip = el("div", { className: "mix" }, box);
+  for (const block of D.blocks) {
+    el("span", { className: `m-${block.code}`, style: { width: `${s[block.code]}%` }, tip: `${blockTitle[block.code]}: ${num(s[block.code], 0)}` }, strip);
+  }
+}
+
+function renderFacts() {
+  const box = $("facts");
+  const card = (title) => {
+    const node = el("article", { className: "chart fact" }, box);
+    el("h3", { text: title }, node);
+    return node;
+  };
+
+  const stats = scenarioBy.stats;
+  const first = card(L("Без трофеев и фейр-плея впереди " + SHORT[winnerOf(stats.gap)],
+    `On stats alone ${SHORT[winnerOf(stats.gap)]} is ahead`));
+  el("p", { className: "unit", text: L("Баллы только по игровой статистике.", "Scores from playing statistics only.") }, first);
+  for (const key of [...KEYS].sort((a, b) => stats[b] - stats[a])) {
+    const row = el("div", { className: "versus" }, first);
+    el("span", { text: SHORT[key] }, row);
+    const meter = el("div", { className: "meter" }, row);
+    el("span", { className: key, style: { width: `${stats[key]}%` } }, meter);
+    el("output", { value: num(stats[key]) }, row);
+  }
+  reveal(first);
+
+  const wins = Math.round(D.space.second_wins * 100);
+  const second = card(L(`Наугад выбранные веса отдают победу Мбаппе в ${wins} случаях из 100`,
+    `Random weights give Mbappé the win ${wins} times in 100`));
+  el("p", { className: "unit", text: L("Один квадрат это один из ста наборов весов.", "One square is one of 100 weight sets.") }, second);
+  squares(el("div", { className: "squares" }, second), 100, wins);
+  const ordered = Math.round(D.space.second_wins_ordered * 100);
+  el("p", { className: "source", text: L(
+    `Если статистика весит не меньше трофеев, а трофеи не меньше фейр-плея: ${ordered} из 100.`,
+    `With stats weighted at least as much as trophies, and trophies at least as much as fair play: ${ordered} in 100.`,
+  ) }, second);
+
+  const flip = D.flip || [];
+  if (!flip.length) return;
+  const amount = Math.round(flip.reduce((sum, move) => sum + move.amount, 0));
+  const third = card(L(`Мбаппе выходит вперёд, если переложить ${amount} ${plural(amount, "пункт", "пункта", "пунктов")} веса`,
+    `Moving ${amount} points of weight puts Mbappé ahead`));
+  const from = flip.map((move) => `«${blockTitle[move.from]}»`).join(L(" и ", " and "));
+  el("p", { className: "unit", text: L(`Из блоков ${from} в «${blockTitle[flip[0].to]}».`,
+    `From ${from} to «${blockTitle[flip[0].to]}».`) }, third);
+  const moved = { ...D.weights };
+  for (const move of flip) {
+    moved[move.from] -= move.amount;
+    moved[move.to] += move.amount;
+  }
+  el("p", { className: "source", text: L("Веса сейчас", "Weights now") }, third);
+  weightStrip(third, D.weights);
+  el("p", { className: "source", text: L("Веса, с которых впереди Мбаппе", "Weights that put Mbappé ahead") }, third);
+  weightStrip(third, moved);
+}
+
+const SCENARIO_GROUPS = [
+  ["data", L("Другие данные", "Different data")],
+  ["rules", L("Другие правила", "Different rules")],
+  ["weights", L("Другие веса", "Different weights")],
+];
+
+function renderScenarios() {
+  const others = D.scenarios.filter((s) => s.code !== "base");
+  const kept = others.filter((s) => s.gap >= 0).length;
+  $("scenario-claim").textContent = L(
+    `Кейн остаётся первым в ${kept} из ${others.length} вариантов расчёта`,
+    `Kane stays first in ${kept} of ${others.length} alternative calculations`,
+  );
+  const rows = [];
+  for (const [code, title] of SCENARIO_GROUPS) {
+    rows.push([title, 0, "group"]);
+    for (const s of others.filter((other) => other.group === code)) {
+      rows.push([tr(s.scenario), s.gap, "", `${SHORT.kane} ${num(s.kane)}, ${SHORT.mbappe} ${num(s.mbappe)}`]);
+    }
+  }
+  const box = $("scenarios");
+  gapHead(box);
+  gapRows(box, rows, Math.max(...others.map((s) => Math.abs(s.gap))));
+  reveal(box);
+}
+
+function renderGrid() {
+  const grid = D.gridStats;
+  const kane = grid.filter((g) => g.gap >= 0).length;
+  $("grid-claim").textContent = L(
+    `Как ни дели вес статистики, Кейн впереди в ${kane} из ${grid.length} вариантов`,
+    `However the stats weight is split, Kane leads in ${kane} of ${grid.length} variants`,
+  );
+  squares($("grid-squares"), grid.length, grid.length - kane);
+
+  const rows = [...new Set(grid.map((g) => g.result_w))].sort((a, b) => a - b);
+  const cols = [...new Set(grid.map((g) => g.creation_w))].sort((a, b) => a - b);
+  const max = Math.max(...grid.map((g) => Math.abs(g.gap)));
+  const box = $("heat");
+  box.style.gridTemplateColumns = `repeat(${cols.length + 1}, 1fr)`;
+  el("div", { className: "head", text: "" }, box);
+  cols.forEach((c) => el("div", { className: "head", text: whole(c) }, box));
+  rows.forEach((r) => {
+    el("div", { className: "head", text: whole(r) }, box);
+    cols.forEach((c) => {
+      const cell = grid.find((g) => g.result_w === r && g.creation_w === c);
+      if (!cell) { el("div", {}, box); return; }
+      const key = winnerOf(cell.gap);
+      const strength = Math.round(20 + (70 * Math.abs(cell.gap)) / max);
+      const isBase = Math.abs(r - D.weights.Result) <= 1.25 && Math.abs(c - D.weights.Creation) <= 1.25;
+      el("div", {
+        className: `cell ${isBase ? "base" : ""}`,
+        text: num(Math.abs(cell.gap), 0),
+        style: { background: `color-mix(in srgb, var(--${key}) ${Math.round(strength * 0.55)}%, var(--bg))` },
+        tip: L(`Голы и передачи ${whole(r)}, создание ${whole(c)}, оборона ${whole(cell.defence_w)}: ${SHORT[key]} впереди на ${num(Math.abs(cell.gap))}`,
+          `Goals and assists ${whole(r)}, creation ${whole(c)}, defence ${whole(cell.defence_w)}: ${SHORT[key]} ahead by ${num(Math.abs(cell.gap))}`),
+      }, box);
+    });
+  });
+}
+
+// --- случайность -----------------------------------------------------------
+
+function renderLuck() {
+  const wins = Math.round(D.noise.second_wins * 100);
+  $("luck-claim").textContent = L(`Мбаппе выиграл бы ${wins} ${plural(wins, "сезон", "сезона", "сезонов")} из 100`,
+    `Mbappé would win ${wins} seasons in 100`);
+  squares($("luck-squares"), 100, wins);
+  const { edges, counts } = D.noise.histogram;
+  const max = Math.max(...counts);
+  // перевес Кейна слева, как подписано под осью
+  for (let i = counts.length - 1; i >= 0; i -= 1) {
+    const low = edges[i];
+    const high = edges[i + 1];
+    const col = el("div", {
+      className: "col",
+      tip: L(
+        `Отрыв от ${num(Math.min(Math.abs(low), Math.abs(high)), 0)} до ${num(Math.max(Math.abs(low), Math.abs(high)), 0)} `
+          + `у ${low >= 0 ? "Кейна" : "Мбаппе"}: ${percent(counts[i] / D.noise.samples)} сезонов`,
+        `${SHORT[low >= 0 ? "kane" : "mbappe"]} ahead by ${num(Math.min(Math.abs(low), Math.abs(high)), 0)} to `
+          + `${num(Math.max(Math.abs(low), Math.abs(high)), 0)}: ${percent(counts[i] / D.noise.samples)} of seasons`,
+      ),
+    }, $("hist"));
+    el("div", {
+      className: `bar ${low >= 0 ? "kane" : "mbappe"}`,
+      style: { height: `${(100 * counts[i]) / max}%`, "--delay": `${(counts.length - 1 - i) * 45}ms` },
+    }, col);
+    if (high % 4 === 0) el("span", { className: "tick", text: num(Math.abs(high), 0) }, col);
+  }
+  reveal($("hist"));
+}
+
+// --- свои веса -------------------------------------------------------------
+
 function buildControls() {
   for (const [title, preset] of PRESETS) {
     const button = el("button", { type: "button", text: title }, $("presets"));
-    button.addEventListener("click", () => { weights = { ...preset }; syncSliders(); update(); });
+    button.addEventListener("click", () => { weights = { ...preset }; slideSliders(); update(); });
   }
   for (const block of D.blocks) {
-    const box = el("div", { className: "slider" }, $("sliders"));
-    const label = el("label", { htmlFor: `w-${block.code}` }, box);
-    el("span", { text: block.title }, label);
-    el("output", { id: `o-${block.code}` }, label);
-    const input = el("input", { type: "range", id: `w-${block.code}`, min: 0, max: 100, step: 1 }, box);
+    el("span", { id: `mix-${block.code}`, className: `m-${block.code}` }, $("mix"));
+    const box = el("div", { className: `slider m-${block.code} ${group(block.code)}` }, $("sliders"));
+    const name = el("div", { className: "slider-name" }, box);
+    el("label", { htmlFor: `w-${block.code}`, text: blockTitle[block.code] }, name);
+    el("small", { id: `h-${block.code}`, text: blockHint[block.code] }, name);
+    // шкала до 50: ни в одном наборе блок не весит больше, и различия видно лучше
+    const input = el("input", { type: "range", id: `w-${block.code}`, min: 0, max: 50, step: 1 }, box);
+    input.setAttribute("aria-describedby", `h-${block.code}`);
+    el("span", { id: `o-${block.code}`, className: "slider-share" }, box);
+    // взялись за ползунок, пока они едут: все сразу встают на новые места
+    for (const type of ["pointerdown", "keydown"]) input.addEventListener(type, syncSliders);
     input.addEventListener("input", () => {
       // двигая один ползунок, человек видит остальные на прежних местах
       weights = Object.fromEntries(D.blocks.map((b) => [b.code, Number($(`w-${b.code}`).value)]));
@@ -105,219 +663,124 @@ function buildControls() {
       }
       update();
     });
-    el("small", { text: block.hint }, box);
   }
   syncSliders();
 }
 
+function setSlider(input, value) {
+  input.value = value;
+  input.style.setProperty("--fill", `${(100 * input.value) / input.max}%`);
+}
+
+let slide = 0;
+
 function syncSliders() {
-  for (const block of D.blocks) $(`w-${block.code}`).value = Math.round(weights[block.code]);
+  cancelAnimationFrame(slide);
+  for (const block of D.blocks) {
+    const input = $(`w-${block.code}`);
+    input.step = 1;
+    setSlider(input, Math.round(weights[block.code]));
+  }
+}
+
+// выбранный набор: ползунки доезжают до новых мест, а не перескакивают
+function slideSliders() {
+  if (still) {
+    syncSliders();
+    return;
+  }
+  cancelAnimationFrame(slide);
+  const moves = D.blocks.map((block) => {
+    const input = $(`w-${block.code}`);
+    input.step = "any"; // с шагом 1 ползунок двигался бы рывками
+    return [input, Number(input.value), Math.round(weights[block.code])];
+  });
+  const start = performance.now();
+  const step = (now) => {
+    const t = clamp((now - start) / 700, 0, 1);
+    if (t === 1) {
+      syncSliders();
+      return;
+    }
+    for (const [input, from, to] of moves) setSlider(input, from + (to - from) * (1 - (1 - t) ** 3));
+    slide = requestAnimationFrame(step);
+  };
+  slide = requestAnimationFrame(step);
 }
 
 function update() {
   const s = share(weights);
-  for (const block of D.blocks) $(`o-${block.code}`).value = percent(s[block.code] / 100);
+  const parts = { stats: 0, team: 0, fair: 0 };
+  for (const block of D.blocks) {
+    const own = percent(s[block.code] / 100);
+    parts[group(block.code)] += s[block.code];
+    $(`o-${block.code}`).textContent = own;
+    const input = $(`w-${block.code}`);
+    input.style.setProperty("--fill", `${(100 * input.value) / input.max}%`);
+    input.setAttribute("aria-valuetext", own);
+    $(`mix-${block.code}`).style.width = `${s[block.code]}%`;
+  }
+  for (const [name, value] of Object.entries(parts)) {
+    $(`mix-o-${name}`).textContent = percent(value / 100);
+  }
   [...$("presets").children].forEach((button, i) =>
     button.setAttribute("aria-pressed", String(sameWeights(weights, PRESETS[i][1]))));
-  renderScore();
+  const totals = KEYS.map((key) => total(byKey[key], weights));
+  KEYS.forEach((key, i) => count($(`live-${key}`), totals[i]));
+  const sum = totals[0] + totals[1] || 1;
+  $("live").style.setProperty("--split", `${(100 * totals[0]) / sum}%`);
+  $("live").dataset.leader = winnerOf(totals[0] - totals[1]);
   renderNominees();
 }
 
-function renderScore() {
-  const totals = {};
-  for (const key of KEYS) {
-    const own = points(byKey[key]);
-    totals[key] = total(byKey[key]);
-    $(`score-${key}`).textContent = num(totals[key]);
-    const stack = $(`stack-${key}`);
-    stack.replaceChildren();
-    for (const block of D.blocks) {
-      if (own[block.code] < 0.05) continue;
-      el("span", {
-        style: { width: `${own[block.code]}%` },
-        tip: `${block.title}: ${num(own[block.code])} из ${num(share(weights)[block.code])}`,
-      }, stack);
-    }
+const nomineeRows = new Map();
+
+function buildNominees() {
+  for (const player of D.players) {
+    const row = el("div", { className: "nominee" });
+    const name = el("div", {}, row);
+    el("strong", { text: short(player) }, name);
+    el("small", { text: player.votePlace
+      ? L(`в голосовании ${player.votePlace}-й`, `${ordinal(player.votePlace)} in the vote`)
+      : L("вне десятки", "outside the top ten") }, name);
+    const meter = el("div", { className: "meter" }, row);
+    const bar = el("span", { className: keyOf(player.short) }, meter);
+    const output = el("output", {}, row);
+    nomineeRows.set(player, { row, bar, output });
   }
-
-  const gap = totals.kane - totals.mbappe;
-  const leader = gap >= 0 ? "kane" : "mbappe";
-  $("verdict").textContent = Math.abs(gap) < 0.05
-    ? "Поровну."
-    : `${SHORT[leader]} впереди на ${num(Math.abs(gap))} балла из 100.`;
-
-  // шкала растёт вместе с разрывом; Кейн слева, Мбаппе справа
-  const span = Math.max(20, Math.ceil(Math.abs(gap) / 10) * 10);
-  const at = (value) => 50 - (50 * value) / span;
-  const mark = $("beam-mark");
-  mark.style.left = `${at(gap)}%`;
-  mark.style.background = `var(--${leader})`;
-
-  const noise = $("beam-noise");
-  noise.hidden = !sameWeights(weights, D.weights);
-  $("beam-note").hidden = noise.hidden;
-  noise.style.left = `${at(D.noise.gap.high)}%`;
-  noise.style.width = `${at(D.noise.gap.low) - at(D.noise.gap.high)}%`;
+  reveal($("nominees"));
 }
 
+// при смене весов строки переезжают на новые места, видно, кто кого обошёл
 function renderNominees() {
   const box = $("nominees");
-  box.replaceChildren();
-  const ranked = D.players
-    .map((p) => ({ player: p, value: total(p) }))
-    .sort((a, b) => b.value - a.value);
-  for (const { player, value } of ranked) {
-    const row = el("div", { className: "nominee" }, box);
-    const name = el("div", {}, row);
-    el("strong", { text: player.short }, name);
-    el("small", { text: player.votePlace ? `в голосовании ${player.votePlace}-й` : "вне десятки" }, name);
-    const meter = el("div", { className: "meter" }, row);
-    const key = KEYS.find((k) => byKey[k] === player) || "";
-    el("span", { className: key, style: { width: `${value}%` } }, meter);
-    el("output", { value: num(value) }, row);
+  const placed = box.childElementCount > 0;
+  const before = new Map([...nomineeRows].map(([p, item]) => [p, item.row.getBoundingClientRect().top]));
+  const ranked = D.players.map((p) => ({ player: p, value: total(p, weights) })).sort((a, b) => b.value - a.value);
+  $("nominees-claim").textContent = L(`С этими весами первый ${short(ranked[0].player)}`,
+    `With these weights ${short(ranked[0].player)} comes first`);
+  ranked.forEach(({ player, value }, i) => {
+    const { row, bar, output } = nomineeRows.get(player);
+    bar.style.width = `${value}%`;
+    if (!placed) bar.style.setProperty("--delay", `${i * 60}ms`);
+    count(output, value);
+    box.append(row);
+  });
+  if (!placed || still) return;
+  for (const [player, { row }] of nomineeRows) {
+    const shift = before.get(player) - row.getBoundingClientRect().top;
+    if (shift) row.animate([{ transform: `translateY(${shift}px)` }, { transform: "none" }], { duration: 600, easing: EASE });
   }
 }
 
-// --- то, что от ползунков не зависит --------------------------------------
-
-function renderDots() {
-  const box = $("dots");
-  for (const block of D.blocks) {
-    const row = el("div", { className: "dot-row" }, box);
-    const title = el("div", {}, row);
-    el("strong", { text: block.title }, title);
-    el("small", { text: block.hint }, title);
-    const track = el("div", { className: "track" }, row);
-    const [a, b] = KEYS.map((key) => byKey[key].blocks[block.code]);
-    el("span", { className: "link", style: { left: `${Math.min(a, b)}%`, width: `${Math.abs(a - b)}%` } }, track);
-    // почти равные значения разводим по высоте, иначе одна точка закроет другую
-    const shift = Math.abs(a - b) < 2.5 ? { kane: "-6px", mbappe: "6px" } : {};
-    KEYS.forEach((key) => el("span", {
-      className: `dot ${key}`,
-      style: { left: `${byKey[key].blocks[block.code]}%`, marginTop: shift[key] || "0" },
-      tip: `${SHORT[key]}: ${num(byKey[key].blocks[block.code], 0)} из 100`,
-    }, track));
-    const pair = el("div", { className: "pair" }, row);
-    el("span", { className: "kane", text: num(a, 0) }, pair);
-    el("span", { className: "mbappe", text: num(b, 0) }, pair);
-  }
-}
-
-function table(node, head, rows) {
-  const headRow = el("tr", {}, el("thead", {}, node));
-  head.forEach((text) => el("th", { text, scope: "col" }, headRow));
-  const body = el("tbody", {}, node);
-  for (const [first, ...rest] of rows) {
-    const tr = el("tr", {}, body);
-    el("th", { text: first, scope: "row" }, tr);
-    rest.forEach((text) => el("td", { text }, tr));
-  }
-}
-
-function renderNumbers() {
-  const t = (key) => byKey[key].totals;
-  const r = (key) => byKey[key].rates;
-  const whole = (column) => KEYS.map((key) => num(t(key)[column], 0));
-  const per = (column, digits = 2) => KEYS.map((key) => num(r(key)[column], digits));
-  table($("numbers"), ["", "Кейн", "Мбаппе"], [
-    ["Матчи", ...whole("matches")],
-    ["Минуты", ...whole("minutes")],
-    ["Голы", ...whole("goals")],
-    ["из них с пенальти", ...whole("pen_goals")],
-    ["Голевые передачи", ...whole("assists")],
-    ["npxG", ...KEYS.map((key) => num(t(key).npxg))],
-    ["xA", ...KEYS.map((key) => num(t(key).xa))],
-    ["Голы и передачи без пенальти на 90", ...per("npga_p90")],
-    ["Ключевые передачи на 90", ...per("chances_p90")],
-    ["Удары без пенальти на 90", ...per("shots_p90")],
-    ["Конверсия без пенальти, %", ...per("conversion", 1)],
-    ["Отборы и перехваты на 90", ...per("tackles_int_p90")],
-    ["Фолы", ...whole("fouls")],
-    ["Жёлтые карточки", ...whole("yellow")],
-  ]);
-}
-
-function renderHonours() {
-  for (const key of KEYS) {
-    const box = el("div", {}, $("honours"));
-    el("h4", { text: SHORT[key] }, box);
-    const list = el("ul", {}, box);
-    for (const honour of byKey[key].honours) {
-      const item = el("li", { className: honour.counted ? "" : "skip" }, list);
-      const what = el("span", {}, item);
-      el("a", { href: honour.source, text: honour.title }, what);
-      el("small", { text: honour.counted ? honour.competition : `${honour.competition}, только в сценарии` }, what);
-      el("strong", { text: honour.counted ? `+${honour.points}` : `(+${honour.points})` }, item);
-    }
-  }
-}
-
-function renderScenarios() {
-  const max = Math.max(...D.scenarios.map((s) => Math.abs(s.gap)));
-  for (const scenario of D.scenarios) {
-    const row = el("div", { className: `scenario ${scenario.code === "base" ? "base" : ""}` }, $("scenarios"));
-    el("span", { text: scenario.scenario }, row);
-    const track = el("div", {
-      className: "bar-track",
-      tip: `Кейн ${num(scenario.kane)}, Мбаппе ${num(scenario.mbappe)}`,
-    }, row);
-    el("span", {
-      className: scenario.gap >= 0 ? "kane" : "mbappe",
-      style: { width: `${(50 * Math.abs(scenario.gap)) / max}%` },
-    }, track);
-    el("output", { value: num(Math.abs(scenario.gap)) }, row);
-  }
-}
-
-function renderHeat() {
-  const grid = D.gridStats;
-  const rows = [...new Set(grid.map((g) => g.result_w))].sort((a, b) => a - b);
-  const cols = [...new Set(grid.map((g) => g.creation_w))].sort((a, b) => a - b);
-  const max = Math.max(...grid.map((g) => Math.abs(g.gap)));
-  const box = $("heat");
-  box.style.gridTemplateColumns = `repeat(${cols.length + 1}, 1fr)`;
-  el("div", { className: "head", text: "" }, box);
-  cols.forEach((c) => el("div", { className: "head", text: num(c, c % 1 ? 1 : 0) }, box));
-  for (const r of rows) {
-    el("div", { className: "head", text: num(r, r % 1 ? 1 : 0) }, box);
-    for (const c of cols) {
-      const cell = grid.find((g) => g.result_w === r && g.creation_w === c);
-      if (!cell) { el("div", {}, box); continue; }
-      const key = cell.gap >= 0 ? "kane" : "mbappe";
-      const strength = Math.round((65 * Math.abs(cell.gap)) / max);
-      const isBase = Math.abs(r - D.weights.Result) <= 1.25 && Math.abs(c - D.weights.Creation) <= 1.25;
-      el("div", {
-        className: `cell ${isBase ? "base" : ""}`,
-        text: num(Math.abs(cell.gap), 0),
-        style: { background: `color-mix(in srgb, var(--${key}) ${strength}%, var(--neutral))` },
-        tip: `Голы и передачи ${num(r, 1)}, создание ${num(c, 1)}, оборона ${num(cell.defence_w, 1)}: `
-          + `${SHORT[key]} впереди на ${num(Math.abs(cell.gap))}`,
-      }, box);
-    }
-  }
-}
-
-function renderHistogram() {
-  const { edges, counts } = D.noise.histogram;
-  const max = Math.max(...counts);
-  // слева выигрыш Кейна, как на весах
-  for (let i = counts.length - 1; i >= 0; i -= 1) {
-    const low = edges[i];
-    const high = edges[i + 1];
-    const col = el("div", {
-      className: "col",
-      tip: `Перевес от ${num(low, 0)} до ${num(high, 0)}: ${percent(counts[i] / D.noise.samples)} прогонов`,
-    }, $("hist"));
-    el("div", { className: `bar ${low >= 0 ? "kane" : "mbappe"}`, style: { height: `${(100 * counts[i]) / max}%` } }, col);
-    if (high % 4 === 0) el("span", { className: "tick", text: num(Math.abs(high), 0) }, col);
-  }
-}
+// --- прошлые голосования ---------------------------------------------------
 
 const past = D.backtest.summary.filter((row) => row.variant === "");
+const ordinal = (n) => `${n}${["th", "st", "nd", "rd"][n % 10 < 4 && Math.floor(n / 10) !== 1 ? n % 10 : 0]}`;
 
-function rankingTotals() {
+function rankingTotals(seasons = past) {
   const result = {};
-  for (const row of past) {
+  for (const row of seasons) {
     const item = (result[row.ranking] ||= { title: row.title, correct: 0, pairs: 0, hits: 0, seasons: 0 });
     item.correct += row.correct;
     item.pairs += row.pairs;
@@ -327,24 +790,316 @@ function rankingTotals() {
   return result;
 }
 
-function renderBacktest() {
-  const rankings = Object.entries(rankingTotals()).sort((a, b) => b[1].correct - a[1].correct);
-  for (const [key, item] of rankings) {
-    const row = el("div", { className: "ranking" }, $("rankings"));
-    el("strong", { text: item.title }, row);
-    const meter = el("div", {
-      className: "meter",
-      tip: `${num(item.correct, item.correct % 1 ? 1 : 0)} пар из ${item.pairs}, `
-        + `победитель угадан в ${item.hits} сезонах из ${item.seasons}`,
-    }, row);
-    el("span", { className: key === "model" ? "strong" : "", style: { width: `${(100 * item.correct) / item.pairs}%` } }, meter);
-    el("output", { value: percent(item.correct / item.pairs) }, row);
+const SEASONS = [...new Set(past.map((row) => row.season))].sort().reverse();
+
+function seasonData(code) {
+  const rows = D.backtest.players.filter((p) => p.variant === "" && p.season === code);
+  const vote = [...rows].sort((a, b) => a.vote_place - b.vote_place);
+  const model = [...rows].sort((a, b) => b.model - a.model);
+  const winner = D.winners[code];
+  return { code, vote, model, winner, best: vote[0], pick: model[0], hit: vote[0].short === model[0].short };
+}
+
+function renderSeason(code) {
+  const { vote, model, winner, best, pick, hit } = seasonData(code);
+  const box = $("season-view");
+  box.textContent = "";
+  const caption = el("figcaption", {}, box);
+  el("strong", { text: hit
+    ? L(`${season(code)}: модель угадала лидера среди нападающих`, `${season(code)}: the model picked the top forward`)
+    : L(`${season(code)}: модель ошиблась с лидером`, `${season(code)}: the model picked the wrong forward`) }, caption);
+  const forward = best.vote_place === 1;
+  el("span", { text: forward
+    ? L(`Мяч получил ${tr(winner)}. Модель поставила первым: ${short(pick)}.`,
+      `${tr(winner)} won the Ballon d'Or. The model ranked ${short(pick)} first.`)
+    : L(`Мяч получил ${tr(winner)}, но это не нападающий, и модель таких не считает. Из нападающих выше всех был ${short(best)}, модель поставила первым: ${short(pick)}.`,
+      `${tr(winner)} won the Ballon d'Or but is not a forward, so the model does not score him. ${short(best)} was the best-placed forward; the model ranked ${short(pick)} first.`) }, caption);
+
+  const slope = el("div", { className: "slope", style: { "--rows": vote.length } }, box);
+  el("h4", { text: L("Голосование", "The vote") }, slope);
+  el("span", { ariaHidden: "true" }, slope);
+  el("h4", { text: L("Модель, баллы", "Model, score") }, slope);
+  const left = el("ol", {}, slope);
+  const lines = svg("svg", { viewBox: `0 0 100 ${vote.length * 100}`, preserveAspectRatio: "none", "aria-hidden": "true" }, slope);
+  const right = el("ol", {}, slope);
+  const tone = (p) => keyOf(p.short) || (p.short === best.short ? "lead" : "");
+  for (const p of vote) {
+    const item = el("li", { className: tone(p) }, left);
+    el("span", { className: "place", text: L(`${p.vote_place}-й`, ordinal(p.vote_place)) }, item);
+    el("span", { text: short(p) }, item);
   }
-  const rows = D.backtest.players
-    .filter((p) => p.variant === "")
-    .sort((a, b) => b.season.localeCompare(a.season) || a.vote_place - b.vote_place)
-    .map((p) => [`${p.season.replace("-", "/")}, ${p.short}`, `${p.vote_place}`, num(p.model), num(p.stats), num(p.honours, 0)]);
-  table($("past"), ["Сезон и игрок", "Место в голосовании", "Модель", "Статистика", "Трофеи"], rows);
+  for (const p of model) {
+    const item = el("li", { className: tone(p) }, right);
+    el("span", { text: short(p) }, item);
+    el("span", { className: "place", text: num(p.model) }, item);
+  }
+  vote.forEach((p, i) => {
+    const j = model.indexOf(p);
+    svg("path", {
+      class: tone(p),
+      d: `M0 ${i * 100 + 50} L20 ${i * 100 + 50} L80 ${j * 100 + 50} L100 ${j * 100 + 50}`,
+    }, lines);
+  });
+
+  const summary = Object.fromEntries(past.filter((row) => row.season === code).map((row) => [row.ranking, row]));
+  const numbers = el("dl", { className: "season-numbers" }, box);
+  facts(numbers, ["model", "stats", "honours", "goals_assists"].map((key) => [
+    tr(summary[key].title), L(`${whole(summary[key].correct)} из ${summary[key].pairs} пар`,
+      `${whole(summary[key].correct)} of ${summary[key].pairs} pairs`),
+  ]));
+  if (!still) box.animate([{ opacity: 0.3 }, { opacity: 1 }], { duration: 250, easing: EASE });
+}
+
+function renderPast() {
+  for (const code of SEASONS) {
+    const { winner, pick, hit } = seasonData(code);
+    const button = el("button", { type: "button", ariaPressed: String(code === SEASONS[0]) }, $("seasons"));
+    el("strong", { text: season(code) }, button);
+    el("span", { text: `${L("Мяч", "Winner")}: ${tr(winner)}` }, button);
+    el("span", { text: `${L("Модель", "Model")}: ${short(pick)}` }, button);
+    el("em", { className: hit ? "hit" : "miss", text: hit ? L("угадала", "right") : L("мимо", "wrong") }, button);
+    button.addEventListener("click", () => {
+      for (const other of $("seasons").children) other.setAttribute("aria-pressed", String(other === button));
+      renderSeason(code);
+    });
+  }
+  renderSeason(SEASONS[0]);
+
+  const rankings = Object.entries(rankingTotals()).sort((a, b) => b[1].correct - a[1].correct);
+  const best = rankingTotals().model;
+  $("rankings-claim").textContent = L(`Модель ставит пары номинантов в верном порядке в ${percent(best.correct / best.pairs)} случаев`,
+    `The model orders pairs of nominees correctly ${percent(best.correct / best.pairs)} of the time`);
+  rankings.forEach(([key, item], i) => {
+    const row = el("div", { className: "ranking" }, $("rankings"));
+    const name = el("div", {}, row);
+    el("strong", { text: tr(item.title) }, name);
+    el("small", { text: L(`лидера угадал в ${item.hits} из ${item.seasons} сезонов`, `top forward right in ${item.hits} of ${item.seasons} seasons`) }, name);
+    const meter = el("div", { className: "meter", tip: L(`${whole(item.correct)} пар из ${item.pairs}`, `${whole(item.correct)} of ${item.pairs} pairs`) }, row);
+    el("span", {
+      className: key === "model" ? "strong" : "",
+      style: { width: `${(100 * item.correct) / item.pairs}%`, "--delay": `${i * 120}ms` },
+    }, meter);
+    el("output", { value: percent(item.correct / item.pairs) }, row);
+  });
+  reveal($("rankings"));
+}
+
+// --- как считается ---------------------------------------------------------
+
+function renderFormula() {
+  for (const key of KEYS) {
+    const player = byKey[key];
+    const actions = player.totals.goals - player.totals.pen_goals + player.totals.assists;
+    const row = el("p", { className: key }, $("formula"));
+    el("strong", { text: SHORT[key] }, row);
+    for (const [value, label] of [
+      [num(actions, 0), L("голы без пенальти и передачи", "non-penalty goals and assists")],
+      ["÷", ""],
+      [num(player.totals.minutes, 0), L("минут", "minutes")],
+      ["× 90 =", ""],
+      [num(player.rates.npga_p90, 2), L("за матч", "per match")],
+    ]) {
+      const part = el("span", { className: label ? "term" : "op" }, row);
+      el("b", { text: value }, part);
+      if (label) el("small", { text: label }, part);
+    }
+  }
+}
+
+// все нападающие пула точками: видно, где на их фоне стоят двое
+function renderSwarm() {
+  const values = D.poolNpga;
+  const max = Math.max(...values, ...KEYS.map((key) => byKey[key].rates.npga_p90)) * 1.04;
+  const x = (v) => 12 + (v / max) * 576;
+  const stacks = new Map();
+  const dots = values.map((v) => {
+    const bin = Math.round(x(v) / 7);
+    const level = stacks.get(bin) || 0;
+    stacks.set(bin, level + 1);
+    return [bin * 7, level];
+  });
+  const height = Math.max(...stacks.values()) * 7 + 60;
+  const box = svg("svg", {
+    viewBox: `0 0 600 ${height + 30}`, role: "img",
+    "aria-label": L(`Голы и передачи на матч у ${values.length} нападающих. `, `Goals and assists per match for ${values.length} forwards. `)
+      + KEYS.map((key) => `${SHORT[key]}: ${num(byKey[key].rates.npga_p90, 2)}`).join(", "),
+  }, $("swarm"));
+  for (const [cx, level] of dots) svg("circle", { cx, cy: height - 4 - level * 7, r: 3 }, box);
+  svg("line", { x1: 0, x2: 600, y1: height + 2, y2: height + 2 }, box);
+  for (let tick = 0; tick <= max; tick += 0.25) {
+    svg("text", { x: x(tick), y: height + 24, "text-anchor": "middle", text: num(tick, 2) }, box);
+  }
+  KEYS.forEach((key, i) => {
+    const value = byKey[key].rates.npga_p90;
+    const top = 26 + i * 30;
+    svg("line", { class: key, x1: x(value), x2: x(value), y1: top + 4, y2: height - 4 }, box);
+    svg("circle", { class: key, cx: x(value), cy: height - 4, r: 6 }, box);
+    svg("text", { class: key, x: x(value) - 6, y: top + 4, "text-anchor": "end", text: `${SHORT[key]} ${num(value, 2)}` }, box);
+  });
+}
+
+function renderSteps() {
+  for (const block of D.blocks) {
+    const row = el("div", { className: `m-${block.code}` }, $("block-list"));
+    el("dt", { text: blockTitle[block.code] }, row);
+    el("dd", { text: blockHint[block.code] }, row);
+  }
+  weightStrip($("weights-strip"), D.weights);
+  const list = el("ul", { className: "key-list" }, $("weights-strip"));
+  const s = share(D.weights);
+  for (const block of D.blocks) {
+    const item = el("li", { className: `m-${block.code}` }, list);
+    el("strong", { text: num(s[block.code], 0) }, item);
+    el("span", { text: blockTitle[block.code] }, item);
+  }
+
+  const own = points(byKey.kane);
+  const box = $("sum");
+  for (const block of D.blocks) {
+    const row = el("p", {}, box);
+    el("span", { text: blockTitle[block.code] }, row);
+    el("span", { className: "math", text: `${num(byKey.kane.blocks[block.code], 0)} × ${num(s[block.code], 0)}${L(" %", "%")}` }, row);
+    el("b", { text: num(own[block.code]) }, row);
+  }
+  const row = el("p", { className: "result-row" }, box);
+  el("span", { text: L("Итог Кейна", "Kane's total") }, row);
+  el("span", { className: "math" }, row);
+  el("b", { text: num(total(byKey.kane)) }, row);
+}
+
+// --- первоисточники --------------------------------------------------------
+
+const BODY = [[L("правой", "right foot"), 0], [L("левой", "left foot"), 1], [L("головой", "head"), 2]];
+
+function renderProfiles() {
+  for (const key of KEYS) {
+    const info = profile(key);
+    const card = el("article", { className: `profile ${key}` }, $("profiles"));
+    el("h3", { text: SHORT[key] }, card);
+    const caps = +info.caps;
+    const goals = +info.national_goals;
+    facts(el("dl", {}, card), [
+      [L("Дата рождения", "Born"), `${date(info.born)} (${years(age(info.born))})`],
+      [L("Где родился", "Birthplace"), tr(info.birth_place)],
+      [L("Рост", "Height"), `${info.height_cm} ${L("см", "cm")}`],
+      [L("Рабочая нога", "Stronger foot"), tr(info.foot)],
+      [L("Позиция", "Position"), tr(info.position)],
+      [L("Клуб", "Club"), `${tr(info.club)}, ${L("№", "no.")} ${info.club_number}`],
+      [L("Контракт до", "Contract until"), date(info.contract_until)],
+      [L("Сборная", "Country"), `${tr(info.country)}, ${L("№", "no.")} ${info.national_number}`],
+      [L(`За сборную на ${date(info.caps_date)}`, `Caps as of ${date(info.caps_date)}`),
+        L(`${caps} ${plural(caps, "матч", "матча", "матчей")}, ${goals} ${plural(goals, "гол", "гола", "голов")}`,
+          `${caps} matches, ${goals} goals`)],
+    ]);
+    const shots = D.shots[byKey[key].name];
+    el("h4", { text: L("Чем бил в этом сезоне", "Shots this season by body part") }, card);
+    for (const [title, code] of BODY) {
+      const amount = shots.filter((s) => s[5] === code).length;
+      const row = el("div", { className: "versus" }, card);
+      el("span", { text: title }, row);
+      const meter = el("div", { className: "meter" }, row);
+      el("span", { className: key, style: { width: `${(100 * amount) / shots.length}%` } }, meter);
+      el("output", { value: String(amount) }, row);
+    }
+    const links = el("p", { className: "links" }, card);
+    el("a", { href: info.transfermarkt, text: L("Стоимость и трансферы на Transfermarkt", "Value and transfers on Transfermarkt") }, links);
+    el("a", { href: info.source, text: L("Источник профиля: Википедия", "Profile source: Wikipedia") }, links);
+  }
+}
+
+// [название, откуда взять, знаков после запятой, что лучше: 1 больше, -1 меньше, 0 не сравниваем, пояснение]
+const NUMBERS = [
+  [null, [
+    [L("Матчи", "Matches"), (p) => p.totals.matches, 0, 0],
+    [L("Минуты", "Minutes"), (p) => p.totals.minutes, 0, 0],
+  ]],
+  // соседние в паре карточки держат поровну строк, чтобы в них не было пустот
+  ["Result", [
+    [L("Голы", "Goals"), (p) => p.totals.goals, 0, 1,
+      () => L("из них с пенальти: ", "of which penalties: ") + KEYS.map((key) => `${SHORT[key]} ${byKey[key].totals.pen_goals}`).join(", ")],
+    [L("Голевые передачи", "Assists"), (p) => p.totals.assists, 0, 1, L("передачи, после которых забили", "passes that led to a goal")],
+    [L("Голы и передачи на 90 минут", "Goals and assists per 90"), (p) => p.rates.npga_p90, 2, 1, L("без пенальти, в пересчёте на полный матч", "non-penalty, per full match")],
+  ]],
+  ["Finishing", [
+    ["npxG", (p) => p.totals.npxg, 1, 1, L("сколько голов без пенальти обычно забивают из таких моментов", "non-penalty goals usually scored from such chances")],
+    [L("Голы сверх npxG", "Goals above npxG"), (p) => p.rates.overperformance, 1, 1, L("насколько забил больше, чем обещали моменты", "how many more than the chances suggested")],
+    [L("Конверсия, %", "Conversion, %"), (p) => p.rates.conversion, 1, 1, L("какая доля ударов без пенальти стала голами", "share of non-penalty shots scored")],
+  ]],
+  ["Creation", [
+    ["xA", (p) => p.totals.xa, 1, 1, L("сколько голов обычно приносят такие передачи", "goals usually produced by these passes")],
+    [L("Ключевые передачи на 90 минут", "Key passes per 90"), (p) => p.rates.chances_p90, 2, 1, L("передачи, после которых партнёр бил", "passes followed by a teammate's shot")],
+  ]],
+  ["Volume", [
+    [L("Удары", "Shots"), (p) => p.totals.shots - p.totals.pens_taken, 0, 1, L("за сезон, без пенальти", "season total, no penalties")],
+    [L("Удары на 90 минут", "Shots per 90"), (p) => p.rates.shots_p90, 2, 1, L("в пересчёте на полный матч", "per full match")],
+  ]],
+  ["Defence", [
+    [L("Отборы и перехваты на 90 минут", "Tackles and interceptions per 90"), (p) => p.rates.tackles_int_p90, 2, 1, L("отнял мяч или перехватил передачу", "won the ball or cut out a pass")],
+    [L("Подборы на 90 минут", "Recoveries per 90"), (p) => p.rates.recoveries_p90, 2, 1, L("сколько раз подобрал ничейный мяч", "loose balls picked up")],
+  ]],
+  ["FairPlay", [
+    [L("Фолы", "Fouls"), (p) => p.totals.fouls, 0, -1, L("чем меньше, тем лучше", "fewer is better")],
+    [L("Жёлтые карточки", "Yellow cards"), (p) => p.totals.yellow, 0, -1, L("чем меньше, тем лучше", "fewer is better")],
+  ]],
+];
+
+// сравнение, как в телетрансляции: две полоски от середины навстречу игрокам
+function renderNumbers() {
+  for (const [code, rows] of NUMBERS) {
+    const card = el("div", { className: `duel ${code ? "" : "duel-time"}` }, $("numbers"));
+    el("h3", { text: code ? blockTitle[code] : L("Игровое время", "Playing time") }, card);
+    const list = el("ul", {}, card);
+    rows.forEach(([title, get, digits, better, hint], i) => {
+      const values = KEYS.map((key) => get(byKey[key]));
+      const top = Math.max(...values, 0) || 1;
+      const row = el("li", {}, list);
+      el("strong", { text: title }, row);
+      if (hint) el("small", { text: typeof hint === "function" ? hint() : hint }, row);
+      KEYS.forEach((key, side) => {
+        const lead = better === 0 || (values[side] - values[1 - side]) * better >= 0;
+        const half = el("span", { className: `duel-side ${key}${lead ? " lead" : ""}` }, row);
+        const value = el("span", { className: "duel-value" }, half);
+        el("span", { className: "sr", text: `${SHORT[key]}: ` }, value);
+        value.append(num(values[side], digits));
+        const track = el("span", { className: "duel-track", ariaHidden: "true" }, half);
+        el("span", {
+          style: { "--len": `${(100 * Math.max(values[side], 0)) / top}%`, "--delay": `${i * 70}ms` },
+        }, track);
+      });
+    });
+    reveal(card);
+  }
+}
+
+// поле целиком, атака слева направо; клетки из источника: 16 вдоль и 12 поперёк
+function renderHeatmaps() {
+  for (const key of KEYS) {
+    const map = D.heatmaps[byKey[key].name];
+    const figure = el("figure", { className: key }, $("heatmaps"));
+    const caption = el("figcaption", { text: SHORT[key] }, figure);
+    el("small", { text: L(`Карта есть для ${map.matches} ${plural(map.matches, "матча", "матчей", "матчей")} из ${map.of}`,
+      `Map available for ${map.matches} of ${map.of} matches`) }, caption);
+    const field = svg("svg", { viewBox: "-1 -1 107 70", role: "img", "aria-label": `${L("Где касался мяча", "Touch map")}: ${SHORT[key]}` }, figure);
+    const max = Math.max(...map.cells.map((c) => c[2]));
+    const w = 105 / 16;
+    const h = 68 / 12;
+    for (const [cx, cy, actions] of map.cells) {
+      const cell = svg("rect", {
+        class: "touch", x: cx * w, y: cy * h, width: w - 0.25, height: h - 0.25,
+        "fill-opacity": (0.08 + 0.92 * (actions / max) ** 0.8).toFixed(2),
+      }, field);
+      addTip(cell, L(`${actions} ${plural(actions, "действие", "действия", "действий")} за сезон`, `${actions} actions this season`));
+    }
+    const line = (tag, attrs) => svg(tag, { class: "pitch-line", ...attrs }, field);
+    line("rect", { x: 0, y: 0, width: 105, height: 68 });
+    line("line", { x1: 52.5, y1: 0, x2: 52.5, y2: 68 });
+    line("circle", { cx: 52.5, cy: 34, r: 9.15 });
+    for (const [x, deep] of [[0, 1], [105, -1]]) {
+      line("rect", { x: deep > 0 ? x : x - 16.5, y: 13.84, width: 16.5, height: 40.32 });
+      line("rect", { x: deep > 0 ? x : x - 5.5, y: 24.84, width: 5.5, height: 18.32 });
+    }
+    reveal(figure);
+  }
 }
 
 function renderPitches() {
@@ -353,74 +1108,227 @@ function renderPitches() {
     const shots = D.shots[byKey[key].name];
     const goals = shots.filter((s) => s[3]).length;
     const xg = shots.reduce((sum, s) => sum + s[2], 0);
-    const figure = el("figure", {}, $("pitches"));
+    const figure = el("figure", { className: key }, $("pitches"));
     const caption = el("figcaption", { text: SHORT[key] }, figure);
-    el("small", { text: `Ударов ${shots.length}, голов ${goals}, xG ${num(xg)}` }, caption);
-    const field = svg("svg", { viewBox: "-1 -3 70 50", role: "img", "aria-label": `Карта ударов: ${SHORT[key]}` }, figure);
+    el("small", { text: L(`Ударов ${shots.length}, голов ${goals}, xG ${num(xg)}`, `${shots.length} shots, ${goals} goals, ${num(xg)} xG`) }, caption);
+    const field = svg("svg", { viewBox: "-1 -3 70 50", role: "img", "aria-label": `${L("Карта ударов", "Shot map")}: ${SHORT[key]}` }, figure);
     const line = (tag, attrs) => svg(tag, { class: "pitch-line", ...attrs }, field);
     line("path", { d: "M0 46 V0 H68 V46" });
     line("rect", { x: 30.34, y: -2, width: 7.32, height: 2 });
     line("rect", { x: 13.84, y: 0, width: 40.32, height: 16.5 });
     line("rect", { x: 24.84, y: 0, width: 18.32, height: 5.5 });
     line("path", { d: "M26.69 16.5 A9.15 9.15 0 0 0 41.31 16.5" });
-    for (const [x, y, chance, goal, penalty] of [...shots].sort((a, b) => a[3] - b[3])) {
+    // голы рисуются поверх промахов и появляются после них
+    [...shots].sort((a, b) => a[3] - b[3]).forEach(([x, y, chance, goal, penalty], i) => {
       const dot = svg("circle", {
         class: `shot ${goal ? "goal" : "miss"} ${key}`,
         cx: 68 - y,
         cy: Math.min(105 - x, 45),
         r: 0.55 + 1.6 * Math.sqrt(chance),
       }, field);
-      addTip(dot, `${goal ? "Гол" : "Без гола"}${penalty ? ", пенальти" : ""}, xG ${num(chance, 2)}`);
-    }
+      dot.style.setProperty("--delay", `${i * 6}ms`);
+      addTip(dot, `${goal ? L("Гол", "Goal") : L("Без гола", "No goal")}${penalty ? L(", пенальти", ", penalty") : ""}, xG ${num(chance, 2)}`);
+    });
+    reveal(figure);
+  }
+  for (const [title, goalsOnly] of [[L("Все удары", "All shots"), false], [L("Только голы", "Goals only"), true]]) {
+    const button = el("button", { type: "button", text: title, ariaPressed: String(!goalsOnly) }, $("shot-filter"));
+    button.addEventListener("click", () => {
+      $("pitches").classList.toggle("goals-only", goalsOnly);
+      for (const other of $("shot-filter").children) other.setAttribute("aria-pressed", String(other === button));
+    });
   }
 }
 
-function renderMethod() {
-  const metric = (code) => D.blocks.find((b) => b.code === code).hint;
-  table($("method-blocks"), ["Блок и что в нём", "Вес"],
-    D.blocks.map((b) => [`${b.title}: ${metric(b.code)}`, `${D.weights[b.code]}`]));
+function showTab(name) {
+  for (const button of $("tabs").children) button.setAttribute("aria-pressed", String(button.dataset.tab === name));
+  for (const panel of document.querySelectorAll("[data-panel]")) panel.hidden = panel.dataset.panel !== name;
+  $("sources").querySelector(".sheet-body").scrollTop = 0;
+}
+
+function setupSources() {
+  const dialog = $("sources");
+  for (const opener of document.querySelectorAll("[data-open]")) {
+    opener.addEventListener("click", () => {
+      showTab(opener.dataset.open);
+      dialog.showModal();
+    });
+  }
+  for (const button of $("tabs").children) button.addEventListener("click", () => showTab(button.dataset.tab));
+  $("close").addEventListener("click", () => dialog.close());
+  // щелчок мимо окна закрывает его
+  dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener("close", () => { $("tip").hidden = true; });
+}
+
+// --- общее -----------------------------------------------------------------
+
+// подсветка переключателя едет к нажатой кнопке; если веса свои, гаснет
+function slidingMark(box) {
+  const move = () => {
+    const active = box.querySelector('[aria-pressed="true"]');
+    box.classList.toggle("marked", Boolean(active));
+    if (!active) return;
+    for (const [name, value] of [["x", active.offsetLeft], ["y", active.offsetTop], ["w", active.offsetWidth], ["h", active.offsetHeight]]) {
+      box.style.setProperty(`--${name}`, `${value}px`);
+    }
+  };
+  new MutationObserver(move).observe(box, { subtree: true, attributeFilter: ["aria-pressed"] });
+  new ResizeObserver(move).observe(box);
+  move();
+}
+
+// details сам раскрывается рывком, поэтому высоту ведём вручную
+function smoothDetails(details) {
+  const summary = details.querySelector("summary");
+  let motion = null;
+  let opening = details.open;
+  summary.addEventListener("click", (event) => {
+    if (still) return;
+    event.preventDefault();
+    const from = details.getBoundingClientRect().height;
+    opening = !(motion ? opening : details.open);
+    if (motion) motion.cancel();
+    details.style.overflow = "hidden";
+    const { marginTop, marginBottom } = getComputedStyle(summary);
+    const closed = summary.offsetHeight + parseFloat(marginTop) + parseFloat(marginBottom);
+    details.open = true;
+    const full = details.getBoundingClientRect().height;
+    details.classList.toggle("closing", !opening);
+    motion = details.animate({ height: [`${from}px`, `${opening ? full : closed}px`] }, { duration: 450, easing: EASE, fill: "forwards" });
+    motion.onfinish = () => {
+      details.open = opening;
+      details.classList.remove("closing");
+      details.style.overflow = "";
+      motion.cancel(); // держал конечную высоту, пока не снят open
+      motion = null;
+    };
+  });
+}
+
+// в шапке подсвечен раздел, который сейчас на экране
+function setupSpy() {
+  if (!("IntersectionObserver" in window)) return;
+  const links = new Map([...$("nav").children].map((a) => [a.hash.slice(1), a]));
+  const spy = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const link = links.get(entry.target.id);
+      if (!entry.isIntersecting) {
+        link.removeAttribute("aria-current");
+        continue;
+      }
+      link.setAttribute("aria-current", "true");
+      // на узком экране меню листается само, чтобы текущий пункт был виден
+      $("nav").scrollTo({ left: link.offsetLeft - 16, behavior: still ? "auto" : "smooth" });
+    }
+  }, { rootMargin: "-45% 0px -54% 0px" });
+  for (const id of links.keys()) spy.observe($(id));
 }
 
 function fillText() {
   const kane = byKey.kane;
   const mbappe = byKey.mbappe;
-  const scenario = Object.fromEntries(D.scenarios.map((s) => [s.code, s]));
-  const flip = D.flip || [];
-  const amount = flip.reduce((sum, move) => sum + move.amount, 0);
-  const pairs = rankingTotals().model.pairs;
+  const all = rankingTotals();
+  const earlier = rankingTotals(past.filter((row) => row.season !== SEASONS[0]));
+  const { low, high } = D.noise.gap;
   const values = {
-    votes: `${num(kane.votePoints, 0)} против ${num(mbappe.votePoints, 0)}`,
+    votes: L(`${num(kane.votePoints, 0)} ${scoreWord(kane.votePoints)} против ${num(mbappe.votePoints, 0)} у Мбаппе`,
+      `${num(kane.votePoints, 0)} points to Mbappé's ${num(mbappe.votePoints, 0)}`),
     pool: D.meta.pool,
     poolMinutes: num(D.meta.poolMinutes, 0),
     matches: num(D.meta.matches, 0),
     firstDate: date(D.meta.firstDate),
     lastDate: date(D.meta.lastDate),
-    statsKane: num(scenario.stats.kane),
-    statsMbappe: num(scenario.stats.mbappe),
-    flipAmount: num(amount, 0),
-    flipFrom: flip.map((move) => `«${blockTitle[move.from]}»`).join(" и "),
-    flipTo: flip.length ? `«${blockTitle[flip[0].to]}»` : "",
-    space: percent(D.space.second_wins),
-    spaceOrdered: percent(D.space.second_wins_ordered),
     noiseSamples: num(D.noise.samples, 0),
-    noiseSecond: percent(D.noise.second_wins),
-    noiseRange: D.noise.gap.low < 0
-      ? `${num(-D.noise.gap.low)} в пользу Мбаппе и ${num(D.noise.gap.high)} в пользу Кейна`
-      : `${num(D.noise.gap.low)} и ${num(D.noise.gap.high)} в пользу Кейна`,
-    pairs,
+    noiseRange: low < 0
+      ? L(`${num(-low)} в пользу Мбаппе и ${num(high)} в пользу Кейна`, `${num(-low)} for Mbappé and ${num(high)} for Kane`)
+      : L(`${num(low)} и ${num(high)} в пользу Кейна`, `${num(low)} and ${num(high)} for Kane`),
+    pairs: all.model.pairs,
+    statsPast: percent(earlier.stats.correct / earlier.stats.pairs),
   };
   for (const node of document.querySelectorAll("[data-fill]")) node.textContent = values[node.dataset.fill];
+
+  const stats = scenarioBy.stats;
+  $("claim").textContent = L(
+    `Кейн выше на ${num(modelGap)} балла из 100. Вперёд его выводят трофеи: по одной статистике было бы ${num(stats.mbappe)} против ${num(stats.kane)} в пользу Мбаппе.`,
+    `Kane is ${num(modelGap)} points ahead out of 100. Trophies put him there: on statistics alone it would be ${num(stats.mbappe)} to ${num(stats.kane)} in Mbappé's favour.`,
+  );
+  // что сильнее у каждого, для заголовка над многоугольниками
+  const strong = (key, other) => {
+    const names = D.blocks.filter((b) => byKey[key].blocks[b.code] - byKey[other].blocks[b.code] >= 5)
+      .map((b) => IN_BLOCK[b.code]);
+    return names.length > 1 ? `${names.slice(0, -1).join(", ")}${L(" и ", " and ")}${names[names.length - 1]}` : names[0];
+  };
+  $("stats-claim").textContent = L(
+    `${SHORT.kane} впереди в ${strong("kane", "mbappe")}, ${SHORT.mbappe} в ${strong("mbappe", "kane")}`,
+    `${SHORT.kane} leads on ${strong("kane", "mbappe")}; ${SHORT.mbappe} on ${strong("mbappe", "kane")}`,
+  );
 }
 
+// статичный текст написан по-русски прямо в index.html, английский лежит в en.js
+function translatePage() {
+  document.documentElement.lang = LANG;
+  document.title = `${NAME} · ${L("открытая модель сравнения футболистов", "an open model for comparing footballers")}`;
+  if (LANG === "ru") return;
+  for (const node of document.querySelectorAll("[data-i18n]")) node.innerHTML = window.EN.page[node.dataset.i18n];
+  for (const node of document.querySelectorAll("[data-i18n-label]")) node.setAttribute("aria-label", window.EN.page[node.dataset.i18nLabel]);
+}
+
+function setupTools() {
+  const lang = $("lang");
+  const other = L("en", "ru");
+  lang.textContent = other.toUpperCase();
+  lang.lang = other;
+  lang.setAttribute("aria-label", L("Switch to English", "Переключить на русский"));
+  lang.addEventListener("click", () => {
+    const url = new URL(window.location.href);
+    if (remember("lang", other)) url.searchParams.delete("lang");
+    else url.searchParams.set("lang", other);
+    if (url.href === window.location.href) window.location.reload();
+    else window.location.replace(url.href);
+  });
+
+  const theme = $("theme");
+  const dark = () => document.documentElement.dataset.theme === "dark";
+  const label = () => {
+    theme.title = dark() ? L("Включить светлую тему", "Switch to light theme") : L("Включить тёмную тему", "Switch to dark theme");
+    theme.setAttribute("aria-label", theme.title);
+  };
+  theme.addEventListener("click", () => {
+    const next = dark() ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    remember("theme", next);
+    label();
+  });
+  label();
+}
+
+translatePage();
+setupTools();
 fillText();
-buildControls();
-update();
+renderPlayers();
+renderHeadline();
+renderRadar();
 renderDots();
-renderNumbers();
+setupViews();
 renderHonours();
+renderGaps();
+renderFacts();
 renderScenarios();
-renderHeat();
-renderHistogram();
-renderBacktest();
+renderGrid();
+renderLuck();
+buildControls();
+buildNominees();
+update();
+renderPast();
+renderFormula();
+renderSwarm();
+renderSteps();
+renderProfiles();
+renderNumbers();
+renderHeatmaps();
 renderPitches();
-renderMethod();
+setupSources();
+setupSpy();
+document.querySelectorAll(".presets").forEach(slidingMark);
+document.querySelectorAll("details").forEach(smoothDetails);

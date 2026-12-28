@@ -7,14 +7,15 @@
     players.csv      суммы по игроку и турниру;
     roles.csv        сколько раз игрок выходил в старте и сколько раз в нападении;
     appearances.csv  матчи нападающих по отдельности (пул и бутстрэп);
-    shots.csv        удары Кейна и Мбаппе.
+    shots.csv        удары Кейна и Мбаппе;
+    heatmaps.csv     где они касались мяча: сетка поля 16 на 12.
 """
 from collections import Counter
 
 import pandas as pd
 
 from . import config
-from .api import PitchAPI
+from .api import ApiError, PitchAPI
 from .fetch import season_matches
 
 # ключ PitchAPI -> колонка
@@ -179,7 +180,38 @@ def subject_shots(api: PitchAPI, appearances: pd.DataFrame) -> pd.DataFrame:
                         "xg": shot["expected_goals"],
                         "situation": shot["situation"],
                         "goal": shot["event_type"] == "Goal",
+                        "body": shot["shot_type"],
                     })
+    return pd.DataFrame(rows)
+
+
+def sum_cells(data: dict, player_id: str) -> Counter:
+    """Действия игрока по клеткам поля в одном матче: (вдоль, поперёк) -> число."""
+    cells: Counter = Counter()
+    for entry in data.get("players") or []:
+        if entry["player"]["id"] == player_id:
+            for x, y, count in entry["cells"]:
+                cells[(x, y)] += count
+    return cells
+
+
+def subject_heatmaps(api: PitchAPI, appearances: pd.DataFrame) -> pd.DataFrame:
+    """Сумма за сезон. matches - у скольких матчей в источнике есть карта."""
+    rows = []
+    for player_id in (config.KANE, config.MBAPPE):
+        total: Counter = Counter()
+        covered = 0
+        for match_id in appearances.loc[appearances["player_id"] == player_id, "match_id"]:
+            try:
+                cells = sum_cells(api.get(f"matches/{match_id}/heatmaps"), player_id)
+            except ApiError:
+                continue
+            total.update(cells)
+            covered += bool(cells)
+        rows += [
+            {"player_id": player_id, "x": x, "y": y, "actions": n, "matches": covered}
+            for (x, y), n in sorted(total.items())
+        ]
     return pd.DataFrame(rows)
 
 
@@ -198,6 +230,7 @@ def main(season: str = config.CURRENT_SEASON) -> None:
     roles.to_csv(out / "roles.csv", index=False)
     appearances[keep].round(3).drop(columns="team").to_csv(out / "appearances.csv", index=False)
     subject_shots(api, appearances).to_csv(out / "shots.csv", index=False)
+    subject_heatmaps(api, appearances).to_csv(out / "heatmaps.csv", index=False)
     print(f"{season}: матчей {len(matches)}, строк {len(totals)}, нападающих {len(forward_ids(roles))}")
 
 

@@ -17,6 +17,8 @@ MAIN = {
     "league_top_scorer": 2,
 }
 # Спорные награды: считаются только в отдельном сценарии.
+# player_of_season: только приз самой лиги или турнира. Национальные опросы
+# («Футболист года в Германии» и подобные) не считаются ни у кого.
 MINOR = {"super_cup": 1, "player_of_season": 2}
 INDIVIDUAL = {"golden_shoe", "tournament_golden_boot", "league_top_scorer", "player_of_season"}
 WEIGHTS = {**MAIN, **MINOR}

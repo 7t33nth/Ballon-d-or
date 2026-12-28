@@ -30,6 +30,7 @@ SHORT_NAMES = {
     "Julián Álvarez": "Альварес",
     "Victor Osimhen": "Осимхен",
     "Lautaro Martínez": "Лаутаро Мартинес",
+    "Rodri": "Родри",
     "Raphinha": "Рафинья",
 }
 HONOUR_TITLES = {
@@ -53,7 +54,6 @@ COMPETITION_TITLES = {
     "2025–26 UEFA Champions League": "Лига чемпионов",
     "2026 FIFA World Cup": "чемпионат мира 2026",
     "2025 Franz Beckenbauer Supercup": "Суперкубок Германии",
-    "German Footballer of the Year 2026": "футболист года в Германии",
 }
 BLOCK_TITLES = {
     "Result": ("Голы и передачи", "голы без пенальти и ассисты на 90 минут"),
@@ -106,6 +106,7 @@ def player_cards(season: str) -> list[dict]:
             "rates": rates.to_dict(),
             "honours": [
                 {
+                    "kind": row.honour,
                     "title": HONOUR_TITLES[row.honour],
                     "competition": COMPETITION_TITLES.get(row.competition, row.competition),
                     "points": honours.WEIGHTS[row.honour],
@@ -118,15 +119,59 @@ def player_cards(season: str) -> list[dict]:
     return clean(cards)
 
 
+def profiles() -> dict:
+    """Кто эти двое: клуб, сборная, номера. Заполнено руками, источник в каждой строке."""
+    frame = data.read_csv(config.MANUAL / "profiles.csv", [
+        "player", "born", "height_cm", "position", "club", "club_number", "country", "source",
+    ])
+    return {row["player"]: row for row in records(frame)}
+
+
+def heatmaps() -> dict:
+    """Касания мяча по клеткам поля за сезон и по скольким матчам они есть."""
+    folder = config.RAW / config.CURRENT_SEASON
+    cells = data.read_csv(folder / "heatmaps.csv", ["player_id", "x", "y", "actions", "matches"])
+    played = data.current_appearances()["player_id"].value_counts()
+    result = {}
+    for name, player_id in zip(analysis.SUBJECTS, config.SUBJECTS, strict=True):
+        own = cells[cells["player_id"] == player_id]
+        result[name] = {
+            "matches": int(own["matches"].max()),
+            "of": int(played[player_id]),
+            "cells": own[["x", "y", "actions"]].to_numpy().tolist(),
+        }
+    return result
+
+
+def pool_values(metric: str) -> list[float]:
+    """Значения метрики у всех нападающих пула, чтобы показать место игрока среди них."""
+    table = data.current_players()
+    pool = table[table["forward"] & (table["league_minutes"] >= config.POOL_MIN_MINUTES)]
+    return clean(sorted(model.metrics(pool)[metric].tolist()))
+
+
+def winners() -> dict:
+    """Кто на самом деле получил мяч в каждом сезоне (не обязательно нападающий)."""
+    return {
+        season: SHORT_NAMES.get(name, name)
+        for season in analysis.ALL_SEASONS
+        for name in data.votes(season)["player"].head(1)
+    }
+
+
+BODY = {"RightFoot": 0, "LeftFoot": 1, "Header": 2}
+
+
 def shots() -> dict:
     frame = data.read_csv(
         config.RAW / config.CURRENT_SEASON / "shots.csv",
-        ["player_id", "x", "y", "xg", "situation", "goal"],
+        ["player_id", "x", "y", "xg", "situation", "goal", "body"],
     )
     ids = dict(zip(analysis.SUBJECTS, config.SUBJECTS, strict=True))
     return {
         name: [
-            [round(s.x, 1), round(s.y, 1), round(s.xg, 2), int(s.goal), int(s.situation == "Penalty")]
+            [round(s.x, 1), round(s.y, 1), round(s.xg, 2), int(s.goal), int(s.situation == "Penalty"),
+             BODY.get(s.body, 3)]
             for s in frame[frame["player_id"] == player_id].itertuples()
         ]
         for name, player_id in ids.items()
@@ -194,6 +239,10 @@ def build() -> dict:
             "summary": records(backtest_summary),
         },
         "shots": shots(),
+        "profiles": profiles(),
+        "heatmaps": heatmaps(),
+        "poolNpga": pool_values("npga_p90"),
+        "winners": winners(),
     }
 
     SITE.mkdir(exist_ok=True)
