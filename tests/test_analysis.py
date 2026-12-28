@@ -55,11 +55,9 @@ def test_claim_kane_leads_narrowly(blocks):
     assert 0 < total.iloc[0] - total.iloc[1] < 8
 
 
-def test_claim_lead_rests_on_trophies():
+def test_claim_trophies_widen_the_lead():
     result = analysis.run_scenarios().set_index("code")["gap"]
-    assert result["base"] > 0
-    assert result["stats"] < 0
-    assert result["no_team"] < 0
+    assert result["base"] > result["stats"] > 0
 
 
 def test_claim_noise_rarely_flips():
@@ -73,13 +71,12 @@ def test_claim_model_beats_stats_on_past_votes():
     assert correct["model"] >= correct["honours"]
 
 
-def test_claim_stats_are_worst_in_current_season():
+def test_claim_model_is_only_slightly_better_than_simple_rankings():
     _, summary = analysis.backtest()
-    stats = summary[(summary["variant"] == "") & (summary["ranking"] == "stats")].set_index("season")
-    share = stats["correct"] / stats["pairs"]
-    assert share.idxmin() == "2025-26"
-    past = stats.drop("2025-26")
-    assert past["correct"].sum() / past["pairs"].sum() > stats["correct"].sum() / stats["pairs"].sum()
+    totals = summary[summary["variant"] == ""].groupby("ranking")[["correct", "pairs"]].sum()
+    share = totals["correct"] / totals["pairs"]
+    assert share.idxmax() == "model"
+    assert share["model"] - share.min() < 0.05
 
 
 def test_claim_mbappe_has_no_team_titles():

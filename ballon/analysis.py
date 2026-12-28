@@ -221,16 +221,15 @@ def bootstrap(samples: int = 5000, seed: int = 2026, weights: dict = model.WEIGH
     options = Options()
     season = config.CURRENT_SEASON
     table = _table(season, None)
-    pool = model.metrics(
-        table[table["forward"] & (table["league_minutes"] >= options.min_minutes)], options
-    )
     team = evaluate(season, options)["Team"]
     matches = data.current_appearances(season)
     rng = np.random.default_rng(seed)
 
     totals = {}
     for name in SUBJECTS:
-        rows = matches.loc[matches["player_id"] == data.find_player(table, name), data.COUNTS]
+        player = data.find_player(table, name)
+        pool = model.metrics(position_pool(table, table.at[player, "position"], options.min_minutes), options)
+        rows = matches.loc[matches["player_id"] == player, data.COUNTS]
         values = rows.to_numpy(dtype=float)
         picks = rng.integers(0, len(values), size=(samples, len(values)))
         resampled = pd.DataFrame(values[picks].sum(axis=1), columns=data.COUNTS)

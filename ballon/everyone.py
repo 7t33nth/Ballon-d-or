@@ -164,19 +164,23 @@ def export(season: str = config.CURRENT_SEASON) -> dict:
 
     options = model.Options()
     season_table = analysis._table(season, None)
-    pools = {}
-    for position in model.POSITION_WEIGHTS:
+    pools, pool_names = {}, {}
+    for position in model.CURRENT_POSITIONS:
         pool = model.metrics(analysis.position_pool(season_table, position, options.min_minutes))
         pools[position] = {name: sorted(pool[name].round(3).tolist()) for name in model.METRICS}
+        # имена в том же порядке, что и голы с передачами: под точкой на странице видно, кто это
+        ordered = pool["npga_p90"].round(3).sort_values(kind="stable")
+        pool_names[position] = season_table.loc[ordered.index, "player"].tolist()
     return {
         "variants": STAT_VARIANTS,
         "statBlocks": model.STAT_BLOCKS + ["FairPlay"],
-        "weights": model.POSITION_WEIGHTS,
+        "weights": {position: model.POSITION_WEIGHTS[position] for position in model.CURRENT_POSITIONS},
         "references": list(result["references"].values()),
         "honourPoints": honours.WEIGHTS,
         "individual": sorted(honours.INDIVIDUAL),
         "counts": data.COUNTS,
         "pool": pools,
+        "poolNames": pool_names,
         "players": players,
         "chunks": chunks,
     }

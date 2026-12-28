@@ -354,7 +354,9 @@ details[open]:not(.closing) > summary::before { content: "−"; }
 .formula b { font: 700 1.3rem/1.2 var(--display); }
 .formula small { color: var(--muted); font-size: .76rem; }
 .swarm svg { display: block; width: 100%; height: auto; overflow: visible; }
+.swarm h4 { margin: 1rem 0 0; font-size: .95rem; font-weight: 600; }
 .swarm circle { fill: var(--other); }
+.swarm circle.mark { fill: var(--accent); }
 .swarm line { stroke: var(--ink); }
 .swarm text { fill: var(--muted); font: 400 12px var(--text); }
 .swarm .kane { fill: var(--kane); stroke: var(--kane); }

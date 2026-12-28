@@ -80,7 +80,10 @@ const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const EASE = "cubic-bezier(.22, 1, .36, 1)";
 
 let weights = { ...D.weights };
-const POSITION = { F: L("нападающий", "forward"), M: L("полузащитник", "midfielder"), D: L("защитник", "defender") };
+const POSITION = {
+  CF: L("центрфорвард", "centre-forward"), W: L("вингер", "winger"), M: L("полузащитник", "midfielder"),
+  FB: L("крайний защитник", "full-back"), CB: L("центральный защитник", "centre-back"),
+};
 
 const $ = (id) => document.getElementById(id);
 const num = (x, digits = 1) =>
@@ -130,8 +133,10 @@ function addTip(node, text) {
     // открытое окно лежит поверх страницы, подсказка должна быть внутри него
     const host = node.closest("dialog") || document.body;
     if (tip.parentNode !== host) host.append(tip);
-    tip.textContent = typeof text === "function" ? text() : text;
-    tip.hidden = false;
+    const value = typeof text === "function" ? text(event) : text;
+    tip.hidden = !value;
+    if (!value) return;
+    tip.textContent = value;
     const x = Math.min(event.clientX + 12, window.innerWidth - tip.offsetWidth - 8);
     tip.style.left = `${Math.max(8, x)}px`;
     tip.style.top = `${Math.max(8, event.clientY - tip.offsetHeight - 12)}px`;
@@ -796,7 +801,7 @@ function renderGrid() {
 function renderLuck() {
   const wins = Math.round(D.noise.second_wins * 100);
   $("luck-claim").textContent = L(`${SHORT.mbappe} выше в ${wins} из 100 пересобранных сезонов`,
-    `${SHORT.mbappe} would win ${wins} seasons in 100`);
+    `${SHORT.mbappe} would win ${wins} ${wins === 1 ? "season" : "seasons"} in 100`);
   squares($("luck-squares"), 100, wins);
   const { edges, counts } = D.noise.histogram;
   const max = Math.max(...counts);
@@ -1102,10 +1107,48 @@ function renderFormula() {
   }
 }
 
-// все игроки пула точками: видно, где на их фоне стоят двое
+// все игроки позиции точками: видно, где на их фоне стоит игрок. Позиции разные - у каждого своя картинка
 function renderSwarm() {
-  const values = D.poolNpga;
-  const max = Math.max(...values, ...KEYS.map((key) => byKey[key].rates.npga_p90)) * 1.04;
+  const mixed = Boolean(D.positions) && D.positions[0] !== D.positions[1];
+  const positions = D.positions || ["CF", "CF"];
+  const pools = positions.map((position) => POOL.pool[position].npga_p90);
+  // шкала общая, чтобы две картинки можно было сравнивать на глаз
+  const max = Math.max(...pools.flat(), ...KEYS.map((key) => byKey[key].rates.npga_p90)) * 1.04;
+  // называем группу прямо: «позиция Винисиуса» читателю ничего не говорит
+  const crowd = {
+    CF: L("центрфорвардов", "centre-forwards"), W: L("вингеров", "wingers"), M: L("полузащитников", "midfielders"),
+    FB: L("крайних защитников", "full-backs"), CB: L("центральных защитников", "centre-backs"),
+  };
+  const all = {
+    CF: L("все центрфорварды", "all centre-forwards"), W: L("все вингеры", "all wingers"),
+    M: L("все полузащитники", "all midfielders"), FB: L("все крайние защитники", "all full-backs"),
+    CB: L("все центральные защитники", "all centre-backs"),
+  };
+  const minutes = num(D.meta.poolMinutes, 0);
+  const start = L(
+    "Сам по себе показатель ни о чём не говорит, поэтому модель смотрит, скольких футболист обошёл среди таких же, как он. Групп пять: центрфорварды, вингеры, полузащитники, крайние и центральные защитники.",
+    "A number means little on its own, so the model looks at how many players of his own kind a footballer beats. There are five groups: centre-forwards, wingers, midfielders, full-backs and centre-backs.");
+  const group = mixed
+    ? L(`Эти двое из разных групп, поэтому картинок две. На каждой игроки пяти сильнейших лиг, сыгравшие в чемпионате хотя бы ${minutes} минут.`,
+      `These two are in different groups, so there are two pictures. Each shows players of the top five leagues with at least ${minutes} league minutes.`)
+    : L(`На картинке ${all[positions[0]]} пяти сильнейших лиг, сыгравшие в чемпионате хотя бы ${minutes} минут.`,
+      `The picture shows ${all[positions[0]]} of the top five leagues with at least ${minutes} league minutes.`);
+  const axis = L("Точка означает одного игрока, по горизонтали голы и передачи на матч. Наведите на точку или нажмите на неё, чтобы увидеть, кто это.",
+    "Each dot is one player, goals and assists per match run left to right. Point at a dot or tap it to see who it is.");
+  $("swarm-text").textContent = `${start} ${group} ${axis}`;
+  if (!mixed) {
+    swarm(positions[0], KEYS, max);
+    return;
+  }
+  KEYS.forEach((key, i) => {
+    el("h4", { text: L(`${SHORT[key]} среди ${crowd[positions[i]]}`, `${SHORT[key]} among ${crowd[positions[i]]}`) }, $("swarm"));
+    swarm(positions[i], [key], max);
+  });
+}
+
+function swarm(position, keys, max) {
+  const values = POOL.pool[position].npga_p90;
+  const names = POOL.poolNames[position];
   const x = (v) => 12 + (v / max) * 576;
   const stacks = new Map();
   const dots = values.map((v) => {
@@ -1114,24 +1157,47 @@ function renderSwarm() {
     stacks.set(bin, level + 1);
     return [bin * 7, level];
   });
-  const height = Math.max(...stacks.values()) * 7 + 60;
+  const height = Math.max(...stacks.values()) * 7 + 30 * keys.length;
   const box = svg("svg", {
     viewBox: `0 0 600 ${height + 30}`, role: "img",
     "aria-label": L(`Голы и передачи на матч у ${values.length} игроков. `, `Goals and assists per match for ${values.length} players. `)
-      + KEYS.map((key) => `${SHORT[key]}: ${num(byKey[key].rates.npga_p90, 2)}`).join(", "),
+      + keys.map((key) => `${SHORT[key]}: ${num(byKey[key].rates.npga_p90, 2)}`).join(", "),
   }, $("swarm"));
   for (const [cx, level] of dots) svg("circle", { cx, cy: height - 4 - level * 7, r: 3 }, box);
+  const mark = svg("circle", { class: "mark", r: 5, visibility: "hidden" }, box);
   svg("line", { x1: 0, x2: 600, y1: height + 2, y2: height + 2 }, box);
   for (let tick = 0; tick <= max; tick += 0.25) {
     svg("text", { x: x(tick), y: height + 24, "text-anchor": "middle", text: num(tick, 2) }, box);
   }
-  KEYS.forEach((key, i) => {
+  keys.forEach((key, i) => {
     const value = byKey[key].rates.npga_p90;
     const top = 26 + i * 30;
+    // у левого края подпись не помещается слева от черты
+    const left = x(value) < 140;
     svg("line", { class: key, x1: x(value), x2: x(value), y1: top + 4, y2: height - 4 }, box);
     svg("circle", { class: key, cx: x(value), cy: height - 4, r: 6 }, box);
-    svg("text", { class: key, x: x(value) - 6, y: top + 4, "text-anchor": "end", text: `${SHORT[key]} ${num(value, 2)}` }, box);
+    svg("text", {
+      class: key, x: x(value) + (left ? 6 : -6), y: top + 4, "text-anchor": left ? "start" : "end",
+      text: `${SHORT[key]} ${num(value, 2)}`,
+    }, box);
   });
+
+  // точки мелкие, поэтому берётся ближайшая к указателю, а не только та, в которую попали
+  addTip(box, (event) => {
+    const at = new DOMPoint(event.clientX, event.clientY).matrixTransform(box.getScreenCTM().inverse());
+    let best = -1;
+    let near = 12;
+    dots.forEach(([cx, level], i) => {
+      const distance = Math.hypot(at.x - cx, at.y - (height - 4 - level * 7));
+      if (distance < near) [best, near] = [i, distance];
+    });
+    mark.setAttribute("visibility", best < 0 ? "hidden" : "visible");
+    if (best < 0) return null;
+    mark.setAttribute("cx", dots[best][0]);
+    mark.setAttribute("cy", height - 4 - dots[best][1] * 7);
+    return `${names[best]}: ${num(values[best], 2)}`;
+  });
+  box.addEventListener("pointerleave", () => mark.setAttribute("visibility", "hidden"));
 }
 
 function renderSteps() {

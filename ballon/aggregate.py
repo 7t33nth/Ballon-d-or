@@ -135,12 +135,15 @@ def is_forward_spot(x: float, y: float) -> bool:
 
 
 def position_at(x: float, y: float) -> str:
-    """Позиция по месту в стартовой расстановке: F, M, D или G."""
+    """Позиция по месту в стартовой расстановке: CF, W, M, FB, CB или G."""
     if x < config.KEEPER_LINE_X:
         return "G"
+    flank = abs(y - 0.5) >= config.FLANK_OFFSET
     if x < config.DEFENCE_LINE_X:
-        return "D"
-    return "F" if is_forward_spot(x, y) else "M"
+        return "FB" if flank else "CB"
+    if not is_forward_spot(x, y):
+        return "M"
+    return "W" if flank else "CF"
 
 
 def parse_lineups(data: dict) -> list[tuple[str, str]]:
@@ -158,8 +161,10 @@ def read_roles(api: PitchAPI, match_ids: list[str]) -> pd.DataFrame:
         for player_id, position in parse_lineups(api.get(f"matches/{match_id}/lineups")):
             starts.setdefault(player_id, Counter())[position] += 1
     return pd.DataFrame([
-        {"player_id": pid, "starts": sum(n.values()), "forward_starts": n["F"],
-         "midfield_starts": n["M"], "defence_starts": n["D"], "keeper_starts": n["G"]}
+        {"player_id": pid, "starts": sum(n.values()),
+         "forward_starts": n["CF"] + n["W"], "wing_starts": n["W"],
+         "midfield_starts": n["M"], "defence_starts": n["CB"] + n["FB"], "fullback_starts": n["FB"],
+         "keeper_starts": n["G"]}
         for pid, n in starts.items()
     ]).sort_values("player_id", ignore_index=True)
 
@@ -175,6 +180,13 @@ def positions(roles: pd.DataFrame) -> pd.Series:
     table = roles.set_index("player_id")
     result = table[list(columns.values())].idxmax(axis=1).map({v: k for k, v in columns.items()})
     result[table.index.isin(forward_ids(roles))] = "F"
+    # внутри нападения и защиты: фланг или центр, смотря где стартов больше
+    lines = (("F", "wing_starts", "W", "CF"), ("D", "fullback_starts", "FB", "CB"))
+    for line, column, flank, centre in lines:
+        total = table["forward_starts" if line == "F" else "defence_starts"]
+        wide = table[column] * 2 > total
+        result[(result == line) & wide] = flank
+        result[(result == line) & ~wide] = centre
     return result
 
 

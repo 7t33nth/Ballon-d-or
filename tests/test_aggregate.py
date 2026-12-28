@@ -77,9 +77,11 @@ def test_parse_lineups_and_forward_ids():
         },
     }
     starters = aggregate.parse_lineups(data)
-    assert ("p1", "F") in starters
+    assert ("p1", "CF") in starters
     assert ("p3", "M") in starters
-    assert aggregate.position_at(0.3, 0.5) == "D"
+    assert aggregate.position_at(0.3, 0.5) == "CB"
+    assert aggregate.position_at(0.3, 0.1) == "FB"
+    assert aggregate.position_at(0.9, 0.85) == "W"
     assert aggregate.position_at(0.1, 0.5) == "G"
     roles = pd.DataFrame([
         {"player_id": "p1", "starts": 1, "forward_starts": 1},
@@ -148,9 +150,11 @@ def test_stored_ids_logic():
     ])
     roles = pd.DataFrame([
         {"player_id": "p2", "starts": 5, "forward_starts": 3,
-         "midfield_starts": 2, "defence_starts": 0, "keeper_starts": 0},
+         "wing_starts": 0,
+         "midfield_starts": 2, "defence_starts": 0, "fullback_starts": 0, "keeper_starts": 0},
         {"player_id": "p3", "starts": 4, "forward_starts": 0,
-         "midfield_starts": 0, "defence_starts": 0, "keeper_starts": 4},
+         "wing_starts": 0,
+         "midfield_starts": 0, "defence_starts": 0, "fullback_starts": 0, "keeper_starts": 4},
     ])
     result = aggregate.stored_ids(totals, roles)
     # p2 играл достаточно, p3 вратарь, Кейн и Мбаппе нужны всегда
@@ -182,3 +186,14 @@ def test_player_details_keeps_own_shots_and_sums_heatmaps():
     shots, heatmaps = aggregate.player_details(Api(), appearances)
     assert shots["player_id"].tolist() == [config.KANE] * 3
     assert heatmaps[["x", "y", "actions", "matches"]].to_numpy().tolist() == [[1, 2, 7, 2], [5, 6, 1, 2]]
+
+
+def test_positions_split_flank_and_centre():
+    def row(pid, forward, wing, defence, fullback):
+        return {"player_id": pid, "starts": 10, "forward_starts": forward, "wing_starts": wing,
+                "midfield_starts": 10 - forward - defence, "defence_starts": defence,
+                "fullback_starts": fullback, "keeper_starts": 0}
+
+    roles = pd.DataFrame([row("cf", 8, 3, 0, 0), row("w", 8, 6, 0, 0), row("cb", 0, 0, 9, 2),
+                          row("fb", 0, 0, 9, 7), row("m", 2, 2, 2, 0)])
+    assert aggregate.positions(roles).to_dict() == {"cf": "CF", "w": "W", "cb": "CB", "fb": "FB", "m": "M"}

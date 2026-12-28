@@ -14,12 +14,21 @@ WEIGHTS = {
     "FairPlay": 20,
 }
 STAT_BLOCKS = ["Result", "Creation", "Finishing", "Volume", "Defence"]
-# у полузащитников и защитников те же три критерия 50/30/20, но статистика поделена иначе
-POSITION_WEIGHTS = {
-    "F": WEIGHTS,
-    "M": {**WEIGHTS, "Result": 10, "Creation": 17, "Finishing": 3, "Volume": 2, "Defence": 18},
-    "D": {**WEIGHTS, "Result": 4, "Creation": 8, "Finishing": 1, "Volume": 1, "Defence": 36},
+# у всех позиций те же три критерия 50/30/20, но статистика поделена по-своему
+_STATS = {
+    "CF": (18, 14, 9, 4, 5),
+    "W": (15, 19, 7, 4, 5),
+    "M": (10, 17, 3, 2, 18),
+    "FB": (6, 15, 1, 2, 26),
+    "CB": (4, 8, 1, 1, 36),
 }
+CURRENT_POSITIONS = list(_STATS)
+POSITION_WEIGHTS = {
+    position: {**WEIGHTS, **dict(zip(STAT_BLOCKS, values, strict=True))}
+    for position, values in _STATS.items()
+}
+# в данных прошлых сезонов нет фланга и центра: там только нападающие, полузащитники и защитники
+POSITION_WEIGHTS |= {"F": POSITION_WEIGHTS["CF"], "D": POSITION_WEIGHTS["CB"]}
 BLOCKS = list(WEIGHTS)
 
 # из каких метрик складывается блок (Team считается по трофеям)

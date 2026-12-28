@@ -171,9 +171,8 @@ def heatmaps() -> dict:
 
 
 def pool_values(metric: str) -> list[float]:
-    """Значения метрики у всех нападающих пула, чтобы показать место игрока среди них."""
-    table = data.current_players()
-    pool = table[table["forward"] & (table["league_minutes"] >= config.POOL_MIN_MINUTES)]
+    """Значения метрики у всех центрфорвардов пула, чтобы показать место игрока среди них."""
+    pool = analysis.position_pool(data.current_players(), "CF", config.POOL_MIN_MINUTES)
     return clean(sorted(model.metrics(pool)[metric].tolist()))
 
 
@@ -264,7 +263,7 @@ def build() -> dict:
 
     table = data.current_players()
     matches = data.read_csv(config.RAW / season / "matches.csv", ["date", "competition"])
-    pool = table[table["forward"] & (table["league_minutes"] >= config.POOL_MIN_MINUTES)]
+    pool = analysis.position_pool(table, "CF", config.POOL_MIN_MINUTES)
 
     site_data = {
         "meta": {
