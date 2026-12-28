@@ -23,15 +23,15 @@ def _table(season: str, competitions: tuple[str, ...] | None) -> pd.DataFrame:
 
 
 def nominees(season: str) -> list[str]:
-    """Нападающие из первой десятки голосования в порядке мест.
+    """Полевые игроки из первой десятки голосования в порядке мест.
 
-    Игрок без данных (например, из MLS) пропускается.
+    Вратари и игроки без данных (например, из MLS) пропускаются.
     """
     table = _table(season, None)
     result = []
     for name in data.votes(season)["player"]:
         index = data.find_player(table, name)
-        if index is not None and table.at[index, "forward"]:
+        if index is not None and table.at[index, "position"] in model.POSITION_WEIGHTS:
             result.append(name)
     return result
 
@@ -44,6 +44,31 @@ def candidates(season: str) -> list[str]:
     return names
 
 
+def position_pool(table: pd.DataFrame, position: str, min_minutes: int) -> pd.DataFrame:
+    """С кем сравнивают игрока: все той же позиции, кто наиграл порог в лиге."""
+    return table[(table["position"] == position) & (table["league_minutes"] >= min_minutes)]
+
+
+def positions(season: str, names: list[str]) -> pd.Series:
+    """Позиция каждого по матчам всех турниров (индекс - имя)."""
+    table = _table(season, None)
+    return pd.Series([table.at[data.find_player(table, name), "position"] for name in names], index=names)
+
+
+def stat_scores(season: str, index: pd.Index, options: Options) -> pd.DataFrame:
+    """Метрики 0-100: каждый сравнивается с игроками своей позиции."""
+    table = _table(season, options.competitions)
+    own = _table(season, None)["position"]
+    table = table.assign(position=own.reindex(table.index))
+    frames = []
+    for position, players in table.loc[index].groupby("position"):
+        pool = position_pool(table, position, options.min_minutes)
+        frames.append(model.metric_scores(
+            model.metrics(pool, options), model.metrics(players, options), options.by_value
+        ))
+    return pd.concat(frames).loc[index]
+
+
 def evaluate(season: str, options: Options = Options()) -> pd.DataFrame:
     """Блоки 0-100 для всех кандидатов сезона (индекс - имя)."""
     table = _table(season, options.competitions)
@@ -53,11 +78,8 @@ def evaluate(season: str, options: Options = Options()) -> pd.DataFrame:
     if missing:
         raise data.DataError(f"{season}: нет матчей у {missing}")
 
-    pool = table[table["forward"] & (table["league_minutes"] >= options.min_minutes)]
     players = table.loc[index]
-    scores = model.metric_scores(
-        model.metrics(pool, options), model.metrics(players, options), options.by_value
-    )
+    scores = stat_scores(season, players.index, options)
 
     points = honours.points(
         honours.load(), season, players["player"],
@@ -250,6 +272,7 @@ def backtest_season(season: str, options: Options = Options()) -> pd.DataFrame:
     table = _table(season, options.competitions)
     players = table.loc[[data.find_player(table, name) for name in names]]
     blocks = evaluate(season, options).loc[names]
+    own = positions(season, names)
     goals_assists = (players["goals"] + players["assists"]).to_numpy()
     return pd.DataFrame({
         "season": season,
@@ -257,8 +280,8 @@ def backtest_season(season: str, options: Options = Options()) -> pd.DataFrame:
         "vote_place": [
             int(data.votes(season).set_index("player").at[name, "rank"]) for name in names
         ],
-        "model": model.score(blocks)["Total"].to_numpy(),
-        "stats": model.score(blocks, model.major_weights(100, 0, 0))["Total"].to_numpy(),
+        "model": model.score_by_position(blocks, own).to_numpy(),
+        "stats": model.score_by_position(blocks, own, model.major_weights(100, 0, 0)).to_numpy(),
         "honours": blocks["Team"].to_numpy(),
         "goals_assists": goals_assists,
     })

@@ -7,15 +7,19 @@
     players.csv      суммы по игроку и турниру;
     roles.csv        сколько раз игрок выходил в старте и сколько раз в нападении;
     appearances.csv  матчи нападающих по отдельности (пул и бутстрэп);
-    shots.csv        удары Кейна и Мбаппе;
+    shots.csv        удары нападающих из appearances.csv;
     heatmaps.csv     где они касались мяча: сетка поля 16 на 12.
+
+python -m ballon.aggregate --details пересобирает только два последних файла.
 """
+import sys
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 
 import pandas as pd
 
 from . import config
-from .api import ApiError, PitchAPI
+from .api import ApiError, PitchAPI, QuotaExceeded
 from .fetch import season_matches
 
 # ключ PitchAPI -> колонка
@@ -130,24 +134,34 @@ def is_forward_spot(x: float, y: float) -> bool:
     return x >= config.ATTACK_LINE_X and abs(y - 0.5) >= config.WIDE_OFFSET
 
 
-def parse_lineups(data: dict) -> list[tuple[str, bool]]:
-    """(id игрока, начинал ли в нападении) для стартовых составов."""
+def position_at(x: float, y: float) -> str:
+    """Позиция по месту в стартовой расстановке: F, M, D или G."""
+    if x < config.KEEPER_LINE_X:
+        return "G"
+    if x < config.DEFENCE_LINE_X:
+        return "D"
+    return "F" if is_forward_spot(x, y) else "M"
+
+
+def parse_lineups(data: dict) -> list[tuple[str, str]]:
+    """(id игрока, позиция в старте) для стартовых составов."""
     starters = []
     for side in ("home", "away"):
         for player in (data.get(side) or {}).get("starters") or []:
-            starters.append((player["player_id"], is_forward_spot(player["pitch_x"], player["pitch_y"])))
+            starters.append((player["player_id"], position_at(player["pitch_x"], player["pitch_y"])))
     return starters
 
 
 def read_roles(api: PitchAPI, match_ids: list[str]) -> pd.DataFrame:
-    starts, forward_starts = Counter(), Counter()
+    starts: dict[str, Counter] = {}
     for match_id in match_ids:
-        for player_id, forward in parse_lineups(api.get(f"matches/{match_id}/lineups")):
-            starts[player_id] += 1
-            forward_starts[player_id] += forward
-    return pd.DataFrame(
-        [{"player_id": pid, "starts": n, "forward_starts": forward_starts[pid]} for pid, n in starts.items()]
-    ).sort_values("player_id", ignore_index=True)
+        for player_id, position in parse_lineups(api.get(f"matches/{match_id}/lineups")):
+            starts.setdefault(player_id, Counter())[position] += 1
+    return pd.DataFrame([
+        {"player_id": pid, "starts": sum(n.values()), "forward_starts": n["F"],
+         "midfield_starts": n["M"], "defence_starts": n["D"], "keeper_starts": n["G"]}
+        for pid, n in starts.items()
+    ]).sort_values("player_id", ignore_index=True)
 
 
 def forward_ids(roles: pd.DataFrame) -> set[str]:
@@ -155,34 +169,41 @@ def forward_ids(roles: pd.DataFrame) -> set[str]:
     return set(roles.loc[roles["forward_starts"] * 2 >= roles["starts"], "player_id"])
 
 
+def positions(roles: pd.DataFrame) -> pd.Series:
+    """Позиция каждого по стартам: нападающие как в forward_ids, остальные по большинству."""
+    columns = {"M": "midfield_starts", "D": "defence_starts", "G": "keeper_starts"}
+    table = roles.set_index("player_id")
+    result = table[list(columns.values())].idxmax(axis=1).map({v: k for k, v in columns.items()})
+    result[table.index.isin(forward_ids(roles))] = "F"
+    return result
+
+
 def stored_ids(totals: pd.DataFrame, roles: pd.DataFrame) -> set[str]:
+    """Чьи матчи хранятся по отдельности: все полевые игроки с достаточным временем."""
     league = totals[totals["competition"].isin(config.LEAGUES.values())]
     minutes = league.groupby("player_id")["minutes"].sum()
     enough = set(minutes[minutes >= config.STORE_MIN_MINUTES].index)
-    return (enough & forward_ids(roles)) | set(config.SUBJECTS)
+    field = set(positions(roles).loc[lambda s: s != "G"].index)
+    return (enough & field) | set(config.SUBJECTS)
 
 
-def subject_shots(api: PitchAPI, appearances: pd.DataFrame) -> pd.DataFrame:
-    rows = []
-    for player_id in (config.KANE, config.MBAPPE):
-        for row in appearances[appearances["player_id"] == player_id].itertuples():
-            for period in api.get(f"matches/{row.match_id}/shots")["periods"]:
-                for shot in period["shots"]:
-                    if shot["player"]["id"] != player_id:
-                        continue
-                    rows.append({
-                        "player_id": player_id,
-                        "match_id": row.match_id,
-                        "competition": row.competition,
-                        "minute": shot["minute"],
-                        "x": shot["x"],
-                        "y": shot["y"],
-                        "xg": shot["expected_goals"],
-                        "situation": shot["situation"],
-                        "goal": shot["event_type"] == "Goal",
-                        "body": shot["shot_type"],
-                    })
-    return pd.DataFrame(rows)
+def match_shots(data: dict, players: set[str]) -> list[dict]:
+    """Удары нужных игроков в одном матче."""
+    return [
+        {
+            "player_id": shot["player"]["id"],
+            "minute": shot["minute"],
+            "x": shot["x"],
+            "y": shot["y"],
+            "xg": shot["expected_goals"],
+            "situation": shot["situation"],
+            "goal": shot["event_type"] == "Goal",
+            "body": shot["shot_type"],
+        }
+        for period in data["periods"]
+        for shot in period["shots"]
+        if shot["player"]["id"] in players
+    ]
 
 
 def sum_cells(data: dict, player_id: str) -> Counter:
@@ -195,30 +216,63 @@ def sum_cells(data: dict, player_id: str) -> Counter:
     return cells
 
 
-def subject_heatmaps(api: PitchAPI, appearances: pd.DataFrame) -> pd.DataFrame:
-    """Сумма за сезон. matches - у скольких матчей в источнике есть карта."""
-    rows = []
-    for player_id in (config.KANE, config.MBAPPE):
-        total: Counter = Counter()
-        covered = 0
-        for match_id in appearances.loc[appearances["player_id"] == player_id, "match_id"]:
-            try:
-                cells = sum_cells(api.get(f"matches/{match_id}/heatmaps"), player_id)
-            except ApiError:
-                continue
-            total.update(cells)
-            covered += bool(cells)
-        rows += [
-            {"player_id": player_id, "x": x, "y": y, "actions": n, "matches": covered}
-            for (x, y), n in sorted(total.items())
+def player_details(api: PitchAPI, appearances: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Удары и тепловые карты всех, чьи матчи лежат в appearances.
+
+    matches в heatmaps - у скольких матчей игрока в источнике есть карта.
+    """
+    lineups = appearances.groupby("match_id", sort=True)
+
+    def one(group):
+        match_id, rows = group
+        players = set(rows["player_id"])
+        competition = rows["competition"].iloc[0]
+        shots = [
+            {"match_id": match_id, "competition": competition, **shot}
+            for shot in match_shots(api.get(f"matches/{match_id}/shots"), players)
         ]
-    return pd.DataFrame(rows)
+        try:
+            heat = api.get(f"matches/{match_id}/heatmaps")
+        except QuotaExceeded:
+            raise
+        except ApiError:
+            heat = {}
+        return shots, {player_id: sum_cells(heat, player_id) for player_id in players}
+
+    shots, totals, covered = [], {}, Counter()
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for match_shot_rows, cells in pool.map(one, lineups):
+            shots += match_shot_rows
+            for player_id, own in cells.items():
+                totals.setdefault(player_id, Counter()).update(own)
+                covered[player_id] += bool(own)
+
+    heatmap_rows = [
+        {"player_id": player_id, "x": x, "y": y, "actions": n, "matches": covered[player_id]}
+        for player_id, total in sorted(totals.items())
+        for (x, y), n in sorted(total.items())
+    ]
+    columns = ["player_id", "match_id", "competition", "minute", "x", "y", "xg",
+               "situation", "goal", "body"]
+    frame = pd.DataFrame(shots, columns=columns)
+    return frame.sort_values(["player_id", "match_id", "minute"]), pd.DataFrame(heatmap_rows)
 
 
-def main(season: str = config.CURRENT_SEASON) -> None:
+def write_details(api: PitchAPI, appearances: pd.DataFrame, out) -> None:
+    shots, heatmaps = player_details(api, appearances)
+    shots.to_csv(out / "shots.csv", index=False)
+    heatmaps.to_csv(out / "heatmaps.csv", index=False)
+
+
+def main(season: str = config.CURRENT_SEASON, details_only: bool = False) -> None:
     api = PitchAPI(config.CACHE)
     out = config.RAW / season
     out.mkdir(parents=True, exist_ok=True)
+    if details_only:
+        # удары и тепловые карты по уже собранным матчам, без повторного скачивания статистики
+        write_details(api, pd.read_csv(out / "appearances.csv"), out)
+        print(f"{season}: удары и тепловые карты записаны, запросов {api.requests_made}")
+        return
 
     matches, appearances = read_season(api, season)
     totals = season_totals(appearances)
@@ -229,10 +283,9 @@ def main(season: str = config.CURRENT_SEASON) -> None:
     totals.to_csv(out / "players.csv", index=False)
     roles.to_csv(out / "roles.csv", index=False)
     appearances[keep].round(3).drop(columns="team").to_csv(out / "appearances.csv", index=False)
-    subject_shots(api, appearances).to_csv(out / "shots.csv", index=False)
-    subject_heatmaps(api, appearances).to_csv(out / "heatmaps.csv", index=False)
+    write_details(api, appearances[keep], out)
     print(f"{season}: матчей {len(matches)}, строк {len(totals)}, нападающих {len(forward_ids(roles))}")
 
 
 if __name__ == "__main__":
-    main()
+    main(details_only="--details" in sys.argv[1:])

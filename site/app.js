@@ -1,7 +1,21 @@
 "use strict";
 
-// Всё, что показывает страница, берётся из data.js, его собирает ballon/build.py.
-const D = window.DATA;
+// data.js собирает ballon/build.py, pool.js держит всех полевых игроков для выбора пары.
+// kane и mbappe здесь названия двух сторон: первый и второй выбранный игрок.
+const POOL = window.POOL;
+// две страницы из одной разметки: обычное сравнение и разбор спора о «Золотом мяче»
+const BALL = document.body.dataset.page === "ball";
+for (const node of document.querySelectorAll(`[data-only="${BALL ? "compare" : "ball"}"]`)) node.remove();
+const byName = (name) => POOL.players.find((other) => other.name === name).id;
+const BALL_IDS = window.DATA.players.filter((p) => p.subject).map((p) => byName(p.name));
+const DEFAULT_IDS = BALL ? BALL_IDS : window.DEFAULT_PAIR.map(byName);
+const PAIR = (() => {
+  if (BALL) return BALL_IDS;
+  const ids = window.CHOSEN;
+  return ids[0] !== ids[1] ? ids : DEFAULT_IDS;
+})();
+const D = BALL ? window.DATA : window.buildPair(window.DATA, POOL, PAIR, window.CHUNKS, { trophies: false });
+const player = (name) => POOL.players.find((other) => other.name === name);
 const KEYS = ["kane", "mbappe"];
 
 // название проекта на обоих языках пишется латиницей
@@ -23,9 +37,41 @@ const L = (ru, en) => (LANG === "ru" ? ru : en);
 const tr = (text) => (LANG === "ru" ? text : window.EN.data[text] ?? text);
 
 const short = (player) => tr(player.short);
+// страны в данных записаны по-английски
+const COUNTRIES = {
+  "Algeria": "Алжир", "Argentina": "Аргентина", "Australia": "Австралия",
+  "Austria": "Австрия", "Belgium": "Бельгия", "Bosnia and Herzegovina": "Босния и Герцеговина",
+  "Brazil": "Бразилия", "Canada": "Канада", "Colombia": "Колумбия",
+  "Croatia": "Хорватия", "Czechia": "Чехия", "DR Congo": "ДР Конго",
+  "Ecuador": "Эквадор", "Egypt": "Египет", "England": "Англия",
+  "France": "Франция", "Germany": "Германия", "Ghana": "Гана",
+  "Haiti": "Гаити", "Ivory Coast": "Кот-д’Ивуар", "Japan": "Япония",
+  "Jordan": "Иордания", "Mexico": "Мексика", "Morocco": "Марокко",
+  "Netherlands": "Нидерланды", "New Zealand": "Новая Зеландия", "Norway": "Норвегия",
+  "Panama": "Панама", "Paraguay": "Парагвай", "Portugal": "Португалия",
+  "Saudi Arabia": "Саудовская Аравия", "Scotland": "Шотландия", "Senegal": "Сенегал",
+  "South Africa": "ЮАР", "South Korea": "Южная Корея", "Spain": "Испания",
+  "Sweden": "Швеция", "Switzerland": "Швейцария", "Tunisia": "Тунис",
+  "Turkiye": "Турция", "USA": "США", "Uruguay": "Уругвай",
+  "Uzbekistan": "Узбекистан",
+};
+const countryName = (name) => (LANG === "ru" ? COUNTRIES[name] ?? name : tr(name));
 const subjects = D.players.filter((p) => p.subject);
 const byKey = { kane: subjects[0], mbappe: subjects[1] };
-const SHORT = { kane: short(byKey.kane), mbappe: short(byKey.mbappe) };
+// у тех, для кого нет короткого имени, берётся фамилия; однофамильцев называем полностью
+const PARTICLES = /^(van|von|de|da|di|del|der|den|dos|du|le|la|el|al)$/i;
+const lastName = (name) => {
+  const parts = name.split(" ");
+  let from = parts.length - 1;
+  while (from > 1 && PARTICLES.test(parts[from - 1])) from -= 1;
+  return parts.slice(from).join(" ");
+};
+const capital = (text) => text[0].toUpperCase() + text.slice(1);
+const surname = (p) => (p.short === p.name ? capital(lastName(p.name)) : tr(p.short));
+const SHORT = Object.fromEntries(KEYS.map((key, i) => {
+  const own = surname(byKey[key]);
+  return [key, own === surname(byKey[KEYS[1 - i]]) ? byKey[key].name : own];
+}));
 const keyOf = (name) => KEYS.find((key) => byKey[key].short === name) || "";
 const profile = (key) => D.profiles[byKey[key].name];
 const blockTitle = Object.fromEntries(D.blocks.map((b) => [b.code, tr(b.title)]));
@@ -34,6 +80,7 @@ const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const EASE = "cubic-bezier(.22, 1, .36, 1)";
 
 let weights = { ...D.weights };
+const POSITION = { F: L("нападающий", "forward"), M: L("полузащитник", "midfielder"), D: L("защитник", "defender") };
 
 const $ = (id) => document.getElementById(id);
 const num = (x, digits = 1) =>
@@ -154,7 +201,7 @@ const total = (player, w = D.weights) => Object.values(points(player, w)).reduce
 
 function major(stats, team, fairplay) {
   const statsSum = D.statBlocks.reduce((sum, code) => sum + D.weights[code], 0);
-  const result = { Team: team, FairPlay: fairplay };
+  const result = BALL ? { Team: team, FairPlay: fairplay } : { FairPlay: fairplay };
   for (const code of D.statBlocks) result[code] = (stats * D.weights[code]) / statsSum;
   return result;
 }
@@ -162,8 +209,12 @@ function major(stats, team, fairplay) {
 const PRESETS = [
   [L("Как в модели", "Model weights"), { ...D.weights }],
   [L("Только статистика", "Stats only"), major(100, 0, 0)],
-  [L("Без трофеев", "No trophies"), major(70, 0, 30)],
-  [L("Критерии поровну", "Equal criteria"), major(100 / 3, 100 / 3, 100 / 3)],
+  ...(BALL ? [
+    [L("Без трофеев", "No trophies"), major(70, 0, 30)],
+    [L("Критерии поровну", "Equal criteria"), major(100 / 3, 100 / 3, 100 / 3)],
+  ] : [
+    [L("Игра и дисциплина поровну", "Play and discipline equal"), major(50, 0, 50)],
+  ]),
 ];
 
 const sameWeights = (a, b) => {
@@ -182,13 +233,13 @@ const modelGap = total(byKey.kane) - total(byKey.mbappe);
 const FILE_PAGE = "https://commons.wikimedia.org/wiki/File:";
 const LICENSE = `https://creativecommons.org/licenses/by-sa/4.0/deed.${LANG}`;
 const PHOTOS = {
-  kane: {
+  "Harry Kane": {
     src: "img/kane.jpg", name: L("Гарри Кейн", "Harry Kane"),
     alt: L("Гарри Кейн в белой форме сборной Англии", "Harry Kane in England's white shirt"),
     caption: L("Кейн в матче с Ганой, ЧМ-2026", "Kane against Ghana, 2026 World Cup"),
     page: `${FILE_PAGE}Harry_Kane_England_v_Ghana_23_June_2026-219_(cropped).jpg`,
   },
-  mbappe: {
+  "Kylian Mbappé": {
     src: "img/mbappe.jpg", name: L("Килиан Мбаппе", "Kylian Mbappé"),
     alt: L("Килиан Мбаппе в синей форме сборной Франции", "Kylian Mbappé in France's blue shirt"),
     caption: L("Мбаппе в матче с Сенегалом, ЧМ-2026", "Mbappé against Senegal, 2026 World Cup"),
@@ -213,37 +264,168 @@ function facts(list, rows) {
   }
 }
 
-function renderPlayers() {
-  for (const key of KEYS) {
-    const info = profile(key);
-    const card = el("article", { className: `player ${key}` }, $("players"));
-    el("img", { src: PHOTOS[key].src, alt: PHOTOS[key].alt, width: 1100, height: 1100 }, card);
-    const body = el("div", { className: "player-body" }, card);
-    el("h2", { text: PHOTOS[key].name }, body);
-    facts(el("dl", {}, body), [
-      [L("Клуб", "Club"), `${tr(info.club)}, ${L("№", "no.")} ${info.club_number}`],
-      [L("Сборная", "Country"), `${tr(info.country)}, ${L("№", "no.")} ${info.national_number}`],
-      [L("Позиция", "Position"), tr(info.position)],
-      [L("Возраст", "Age"), years(age(info.born))],
-    ]);
-    const score = el("p", { className: "score" }, card);
-    el("strong", { id: `score-${key}`, text: num(total(byKey[key])) }, score);
-    el("span", { text: L("из 100", "out of 100") }, score);
+const initials = (name) => {
+  const parts = name.split(" ");
+  return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+};
 
-    const credit = el("p", {}, $("credits"));
-    credit.append(`${PHOTOS[key].caption}. ${L("Фото", "Photo")}: `);
-    el("a", { href: PHOTOS[key].page, text: "Bryan Berlin" }, credit);
-    credit.append(", ");
-    el("a", { href: LICENSE, text: "CC BY-SA 4.0" }, credit);
-    credit.append(L(", кадр обрезан.", ", cropped."));
+// свои снимки у двоих из разбора, остальным берётся фото статьи с Викисклада
+function photoOf(card) {
+  if (PHOTOS[card.name]) return PHOTOS[card.name];
+  const own = player(card.name).photo;
+  return own && { src: own.thumb, alt: card.name, ...own };
+}
+
+function monogram(name) {
+  return el("div", { className: "monogram", text: initials(name), ariaHidden: "true" });
+}
+
+function credit(card, photo) {
+  const line = el("p", {}, $("credits"));
+  const own = PHOTOS[card.name];
+  line.append(own ? `${photo.caption}. ${L("Фото", "Photo")}: ` : `${card.name}. ${L("Фото", "Photo")}: `);
+  el("a", { href: photo.page, text: own ? "Bryan Berlin" : photo.author }, line);
+  line.append(", ");
+  const license = own ? "CC BY-SA 4.0" : photo.license;
+  const url = own ? LICENSE : photo.license_url;
+  if (url) el("a", { href: url, text: license }, line);
+  else line.append(license);
+  if (own) line.append(L(", кадр обрезан.", ", cropped."));
+}
+
+function renderPlayers() {
+  KEYS.forEach((key, side) => {
+    const own = byKey[key];
+    const info = profile(key);
+    const photo = photoOf(own);
+    const card = el("article", { className: `player ${key}` }, $("players"));
+    if (photo) {
+      const img = el("img", { src: photo.src, alt: photo.alt, width: 500, height: 500 }, card);
+      // снимок не загрузился: вместо сломанной картинки инициалы
+      img.addEventListener("error", () => img.replaceWith(monogram(own.name)));
+      credit(own, photo);
+    } else {
+      card.append(monogram(own.name));
+    }
+    const body = el("div", { className: "player-body" }, card);
+    el("h2", { text: PHOTOS[own.name] ? PHOTOS[own.name].name : own.name }, body);
+    const number = (n) => (n ? `, ${L("№", "no.")} ${n}` : "");
+    facts(el("dl", {}, body), [
+      [L("Клуб", "Club"), `${tr(info.club)}${number(info.club_number)}`],
+      info.country && [L("Сборная", "Country"), `${countryName(info.country)}${number(info.national_number)}`],
+      info.position ? [L("Позиция", "Position"), tr(info.position)]
+        : [L("Позиция", "Position"), POSITION[player(own.name).position]],
+      info.born && [L("Возраст", "Age"), years(age(info.born))],
+      !info.source && [L("Сезон", "Season"), L(
+        `${own.totals.matches} ${plural(own.totals.matches, "матч", "матча", "матчей")}, ${num(own.totals.minutes, 0)} минут`,
+        `${own.totals.matches} matches, ${num(own.totals.minutes, 0)} minutes`)],
+    ].filter(Boolean));
+    if (!BALL) {
+      const change = el("button", { type: "button", className: "change", text: L("Выбрать другого", "Choose another") }, body);
+      change.addEventListener("click", () => openPicker(side));
+    }
+    const score = el("p", { className: "score" }, card);
+    el("strong", { id: `score-${key}`, text: num(total(own)) }, score);
+    el("span", { text: L("из 100", "out of 100") }, score);
+  });
+}
+
+// --- выбор игроков ---------------------------------------------------------
+
+// страница открывается заново с новой парой, так ссылкой на сравнение можно поделиться
+function goTo(ids) {
+  if (window.self !== window.top) {
+    try { sessionStorage.setItem("pair", JSON.stringify(ids)); } catch (e) { /* память закрыта */ }
+    window.location.reload();
+    return;
   }
+  const url = new URL(window.location.href);
+  url.hash = "";
+  if (ids.join() === DEFAULT_IDS.join()) {
+    url.searchParams.delete("a");
+    url.searchParams.delete("b");
+  } else {
+    url.searchParams.set("a", ids[0]);
+    url.searchParams.set("b", ids[1]);
+  }
+  window.location.assign(url);
+}
+
+const SHOWN = 40;
+const fold = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+let pickSide = 0;
+
+function listPlayers() {
+  const query = fold($("pick-search").value.trim());
+  const russian = Object.fromEntries(window.DATA.players.map((p) => [p.name, fold(p.short)]));
+  const found = POOL.players.filter((p) =>
+    fold(`${p.name} ${p.team} ${p.country || ""} ${countryName(p.country || "")} ${russian[p.name] || ""}`).includes(query));
+  // сначала точное имя, потом слово в имени, потом всё остальное: «rodri» - это прежде всего Родри
+  if (query) {
+    const rank = (p) => {
+      const name = fold(p.name);
+      if (name === query || russian[p.name] === query) return 0;
+      return name.split(" ").includes(query) ? 1 : 2;
+    };
+    found.sort((a, b) => rank(a) - rank(b));
+  }
+  const list = $("pick-list");
+  list.textContent = "";
+  for (const player of found.slice(0, SHOWN)) {
+    const taken = player.id === PAIR[1 - pickSide];
+    const button = el("button", { type: "button", disabled: taken, ariaPressed: String(player.id === PAIR[pickSide]) },
+      el("li", {}, list));
+    el("strong", { text: player.name }, button);
+    el("span", { text: taken ? L("уже выбран", "already chosen") : `${POSITION[player.position]}, ${player.team}` }, button);
+    button.addEventListener("click", () => {
+      const ids = [...PAIR];
+      ids[pickSide] = player.id;
+      goTo(ids);
+    });
+  }
+  $("pick-note").textContent = !found.length
+    ? L("Никого не нашлось. Имена и клубы записаны латиницей.", "No one found.")
+    : found.length > SHOWN
+      ? L(`Показаны первые ${SHOWN} из ${found.length}. Начните набирать имя или клуб.`,
+        `Showing ${SHOWN} of ${found.length}. Type a name or a club.`)
+      : "";
+}
+
+function openPicker(side) {
+  pickSide = side;
+  $("pick-title").textContent = L(`Кем заменить: ${SHORT[KEYS[side]]}`, `Replace ${SHORT[KEYS[side]]}`);
+  $("pick-search").value = "";
+  listPlayers();
+  $("picker").showModal();
+  $("pick-search").focus();
+}
+
+// в предпросмотре страница открыта в рамке, где переходы по файлам не работают
+function setupPageLinks() {
+  if (window.self === window.top) return;
+  for (const link of document.querySelectorAll("[data-go]")) {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      try { sessionStorage.setItem("page", link.dataset.go); } catch (e) { return; }
+      window.location.reload();
+    });
+  }
+}
+
+function setupPicker() {
+  if (BALL) return;
+  const dialog = $("picker");
+  $("pick-search").addEventListener("input", listPlayers);
+  $("pick-search").placeholder = L("Имя, клуб или сборная", "Name, club or country");
+  $("pick-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
 }
 
 // шкала отрыва: влево перевес Кейна, вправо Мбаппе, как в разборе по блокам
 function renderHeadline() {
   const leader = winnerOf(modelGap);
   $("headline").textContent = L(
-    `Модель ставит ${leader === "kane" ? "Кейна" : "Мбаппе"} выше на ${num(Math.abs(modelGap))} балла из 100`,
+    `${SHORT[leader]} выше на ${num(Math.abs(modelGap))} балла из 100`,
     `The model puts ${SHORT[leader]} ${num(Math.abs(modelGap))} points ahead out of 100`,
   );
   const { low, high } = D.noise.gap;
@@ -417,7 +599,8 @@ function renderHonours() {
   el("th", { scope: "row", text: L("Всего очков", "Total points"), colSpan: 2 }, foot);
   KEYS.forEach((key, i) => el("td", { className: key, text: String(sums[i]) }, foot));
   const [a, b] = sums;
-  $("trophies-claim").textContent = L(
+  $("trophies-claim").textContent = a === b ? L(`По трофеям и призам поровну: ${a} ${scoreWord(a)}`,
+    `Level on trophies and prizes, ${a} points each`) : L(
     `По трофеям и призам впереди ${SHORT[a >= b ? "kane" : "mbappe"]}: ${Math.max(a, b)} ${scoreWord(Math.max(a, b))} против ${Math.min(a, b)}`,
     `${SHORT[a >= b ? "kane" : "mbappe"]} leads on trophies and prizes, ${Math.max(a, b)} points to ${Math.min(a, b)}`,
   );
@@ -441,7 +624,7 @@ function gapRows(box, rows, max) {
     const track = el("span", { className: "bar-track", ariaHidden: "true" }, row);
     el("span", { className: key, style: { width: `${(50 * Math.abs(gap)) / max}%`, "--delay": `${i * 30}ms` } }, track);
     el("output", { className: Math.abs(gap) < 0.05 ? "" : key, value: num(Math.abs(gap)) }, row);
-    el("span", { className: "sr", text: L(`в пользу ${key === "kane" ? "Кейна" : "Мбаппе"}`, `in favour of ${SHORT[key]}`) }, row);
+    el("span", { className: "sr", text: L(`перевес: ${SHORT[key]}`, `in favour of ${SHORT[key]}`) }, row);
   });
 }
 
@@ -449,8 +632,7 @@ function gapHead(box) {
   const head = el("div", { className: "gap-row head" }, box);
   el("span", {}, head);
   const sides = el("span", { className: "gap-sides" }, head);
-  el("span", { className: "kane", text: L("в пользу Кейна", "favours Kane") }, sides);
-  el("span", { className: "mbappe", text: L("в пользу Мбаппе", "favours Mbappé") }, sides);
+  for (const key of KEYS) el("span", { className: key, text: L(`перевес: ${SHORT[key]}`, `favours ${SHORT[key]}`) }, sides);
 }
 
 function renderGaps() {
@@ -460,10 +642,10 @@ function renderGaps() {
     .sort((a, b) => b[1] - a[1]);
   const kane = rows[0];
   const mbappe = rows[rows.length - 1];
-  $("gaps-claim").textContent = L(
-    `Больше всего Кейну даёт блок «${kane[0]}», Мбаппе отыгрывается в блоке «${mbappe[0]}»`,
-    `Kane gains most from "${kane[0]}", Mbappé claws back through "${mbappe[0]}"`,
-  );
+  $("gaps-claim").textContent = [
+    kane[1] > 0 && L(`${SHORT.kane} больше всего набирает в блоке «${kane[0]}»`, `${SHORT.kane} gains most from "${kane[0]}"`),
+    mbappe[1] < 0 && L(`${SHORT.mbappe} в блоке «${mbappe[0]}»`, `${SHORT.mbappe} from "${mbappe[0]}"`),
+  ].filter(Boolean).join(", ");
   rows.push([L("Итого", "Total"), modelGap, "total"]);
   const box = $("gaps");
   gapHead(box);
@@ -475,8 +657,8 @@ function renderGaps() {
 function squares(box, amount, mbappe) {
   box.setAttribute("role", "img");
   box.setAttribute("aria-label", L(
-    `У Кейна ${amount - mbappe} из ${amount}, у Мбаппе ${mbappe}`,
-    `Kane ${amount - mbappe} of ${amount}, Mbappé ${mbappe}`,
+    `${SHORT.kane}: ${amount - mbappe} из ${amount}, ${SHORT.mbappe}: ${mbappe}`,
+    `${SHORT.kane} ${amount - mbappe} of ${amount}, ${SHORT.mbappe} ${mbappe}`,
   ));
   for (let i = 0; i < amount; i += 1) {
     el("span", { className: i < amount - mbappe ? "kane" : "mbappe", style: { "--delay": `${i * 4}ms` } }, box);
@@ -501,8 +683,10 @@ function renderFacts() {
   };
 
   const stats = scenarioBy.stats;
-  const first = card(L("Без трофеев и фейр-плея впереди " + SHORT[winnerOf(stats.gap)],
-    `On stats alone ${SHORT[winnerOf(stats.gap)]} is ahead`));
+  const first = card(BALL ? L("Без трофеев и фейр-плея впереди " + SHORT[winnerOf(stats.gap)],
+    `On stats alone ${SHORT[winnerOf(stats.gap)]} is ahead`)
+    : L("Без учёта дисциплины впереди " + SHORT[winnerOf(stats.gap)],
+      `Ignoring discipline, ${SHORT[winnerOf(stats.gap)]} is ahead`));
   el("p", { className: "unit", text: L("Баллы только по игровой статистике.", "Scores from playing statistics only.") }, first);
   for (const key of [...KEYS].sort((a, b) => stats[b] - stats[a])) {
     const row = el("div", { className: "versus" }, first);
@@ -514,12 +698,12 @@ function renderFacts() {
   reveal(first);
 
   const wins = Math.round(D.space.second_wins * 100);
-  const second = card(L(`Наугад выбранные веса отдают победу Мбаппе в ${wins} случаях из 100`,
-    `Random weights give Mbappé the win ${wins} times in 100`));
+  const second = card(L(`Наугад выбранные веса: ${SHORT.mbappe} впереди в ${wins} случаях из 100`,
+    `Random weights put ${SHORT.mbappe} ahead ${wins} times in 100`));
   el("p", { className: "unit", text: L("Один квадрат это один из ста наборов весов.", "One square is one of 100 weight sets.") }, second);
   squares(el("div", { className: "squares" }, second), 100, wins);
   const ordered = Math.round(D.space.second_wins_ordered * 100);
-  el("p", { className: "source", text: L(
+  if (BALL) el("p", { className: "source", text: L(
     `Если статистика весит не меньше трофеев, а трофеи не меньше фейр-плея: ${ordered} из 100.`,
     `With stats weighted at least as much as trophies, and trophies at least as much as fair play: ${ordered} in 100.`,
   ) }, second);
@@ -527,10 +711,11 @@ function renderFacts() {
   const flip = D.flip || [];
   if (!flip.length) return;
   const amount = Math.round(flip.reduce((sum, move) => sum + move.amount, 0));
-  const third = card(L(`Мбаппе выходит вперёд, если переложить ${amount} ${plural(amount, "пункт", "пункта", "пунктов")} веса`,
-    `Moving ${amount} points of weight puts Mbappé ahead`));
+  const trailer = SHORT[modelGap >= 0 ? "mbappe" : "kane"];
+  const third = card(L(`${trailer} выходит вперёд, если переложить ${amount} ${plural(amount, "пункт", "пункта", "пунктов")} веса`,
+    `Moving ${amount} points of weight puts ${trailer} ahead`));
   const from = flip.map((move) => `«${blockTitle[move.from]}»`).join(L(" и ", " and "));
-  el("p", { className: "unit", text: L(`Из блоков ${from} в «${blockTitle[flip[0].to]}».`,
+  el("p", { className: "unit", text: L(`${flip.length > 1 ? "Из блоков" : "Из блока"} ${from} в «${blockTitle[flip[0].to]}».`,
     `From ${from} to «${blockTitle[flip[0].to]}».`) }, third);
   const moved = { ...D.weights };
   for (const move of flip) {
@@ -539,7 +724,7 @@ function renderFacts() {
   }
   el("p", { className: "source", text: L("Веса сейчас", "Weights now") }, third);
   weightStrip(third, D.weights);
-  el("p", { className: "source", text: L("Веса, с которых впереди Мбаппе", "Weights that put Mbappé ahead") }, third);
+  el("p", { className: "source", text: L(`Веса, с которых впереди ${trailer}`, `Weights that put ${trailer} ahead`) }, third);
   weightStrip(third, moved);
 }
 
@@ -551,10 +736,11 @@ const SCENARIO_GROUPS = [
 
 function renderScenarios() {
   const others = D.scenarios.filter((s) => s.code !== "base");
-  const kept = others.filter((s) => s.gap >= 0).length;
+  const leader = winnerOf(modelGap);
+  const kept = others.filter((s) => winnerOf(s.gap) === leader).length;
   $("scenario-claim").textContent = L(
-    `Кейн остаётся первым в ${kept} из ${others.length} вариантов расчёта`,
-    `Kane stays first in ${kept} of ${others.length} alternative calculations`,
+    `${SHORT[leader]} остаётся первым в ${kept} из ${others.length} вариантов расчёта`,
+    `${SHORT[leader]} stays first in ${kept} of ${others.length} alternative calculations`,
   );
   const rows = [];
   for (const [code, title] of SCENARIO_GROUPS) {
@@ -571,12 +757,13 @@ function renderScenarios() {
 
 function renderGrid() {
   const grid = D.gridStats;
-  const kane = grid.filter((g) => g.gap >= 0).length;
+  const leader = winnerOf(modelGap);
+  const kept = grid.filter((g) => winnerOf(g.gap) === leader).length;
   $("grid-claim").textContent = L(
-    `Как ни дели вес статистики, Кейн впереди в ${kane} из ${grid.length} вариантов`,
-    `However the stats weight is split, Kane leads in ${kane} of ${grid.length} variants`,
+    `При разном делении веса статистики ${SHORT[leader]} впереди в ${kept} из ${grid.length} вариантов`,
+    `However the stats weight is split, ${SHORT[leader]} leads in ${kept} of ${grid.length} variants`,
   );
-  squares($("grid-squares"), grid.length, grid.length - kane);
+  squares($("grid-squares"), grid.length, grid.filter((g) => g.gap < 0).length);
 
   const rows = [...new Set(grid.map((g) => g.result_w))].sort((a, b) => a - b);
   const cols = [...new Set(grid.map((g) => g.creation_w))].sort((a, b) => a - b);
@@ -608,8 +795,8 @@ function renderGrid() {
 
 function renderLuck() {
   const wins = Math.round(D.noise.second_wins * 100);
-  $("luck-claim").textContent = L(`Мбаппе выиграл бы ${wins} ${plural(wins, "сезон", "сезона", "сезонов")} из 100`,
-    `Mbappé would win ${wins} seasons in 100`);
+  $("luck-claim").textContent = L(`${SHORT.mbappe} выше в ${wins} из 100 пересобранных сезонов`,
+    `${SHORT.mbappe} would win ${wins} seasons in 100`);
   squares($("luck-squares"), 100, wins);
   const { edges, counts } = D.noise.histogram;
   const max = Math.max(...counts);
@@ -621,7 +808,7 @@ function renderLuck() {
       className: "col",
       tip: L(
         `Отрыв от ${num(Math.min(Math.abs(low), Math.abs(high)), 0)} до ${num(Math.max(Math.abs(low), Math.abs(high)), 0)} `
-          + `у ${low >= 0 ? "Кейна" : "Мбаппе"}: ${percent(counts[i] / D.noise.samples)} сезонов`,
+          + `(${SHORT[low >= 0 ? "kane" : "mbappe"]}): ${percent(counts[i] / D.noise.samples)} сезонов`,
         `${SHORT[low >= 0 ? "kane" : "mbappe"]} ahead by ${num(Math.min(Math.abs(low), Math.abs(high)), 0)} to `
           + `${num(Math.max(Math.abs(low), Math.abs(high)), 0)}: ${percent(counts[i] / D.noise.samples)} of seasons`,
       ),
@@ -721,6 +908,7 @@ function update() {
     $(`mix-${block.code}`).style.width = `${s[block.code]}%`;
   }
   for (const [name, value] of Object.entries(parts)) {
+    if (!BALL && name === "team") continue;
     $(`mix-o-${name}`).textContent = percent(value / 100);
   }
   [...$("presets").children].forEach((button, i) =>
@@ -730,7 +918,14 @@ function update() {
   const sum = totals[0] + totals[1] || 1;
   $("live").style.setProperty("--split", `${(100 * totals[0]) / sum}%`);
   $("live").dataset.leader = winnerOf(totals[0] - totals[1]);
-  renderNominees();
+  if (BALL) renderNominees();
+}
+
+// веса с ползунков в пересчёте на позицию игрока: в базовом наборе получаются веса его позиции
+function weightsFor(card, w) {
+  if (card.subject) return w;
+  const own = POOL.weights[card.position];
+  return Object.fromEntries(Object.entries(w).map(([code, value]) => [code, (value * own[code]) / D.weights[code]]));
 }
 
 const nomineeRows = new Map();
@@ -756,7 +951,8 @@ function renderNominees() {
   const box = $("nominees");
   const placed = box.childElementCount > 0;
   const before = new Map([...nomineeRows].map(([p, item]) => [p, item.row.getBoundingClientRect().top]));
-  const ranked = D.players.map((p) => ({ player: p, value: total(p, weights) })).sort((a, b) => b.value - a.value);
+  const ranked = D.players.map((p) => ({ player: p, value: total(p, weightsFor(p, weights)) }))
+    .sort((a, b) => b.value - a.value);
   $("nominees-claim").textContent = L(`С этими весами первый ${short(ranked[0].player)}`,
     `With these weights ${short(ranked[0].player)} comes first`);
   ranked.forEach(({ player, value }, i) => {
@@ -806,14 +1002,14 @@ function renderSeason(code) {
   box.textContent = "";
   const caption = el("figcaption", {}, box);
   el("strong", { text: hit
-    ? L(`${season(code)}: модель угадала лидера среди нападающих`, `${season(code)}: the model picked the top forward`)
-    : L(`${season(code)}: модель ошиблась с лидером`, `${season(code)}: the model picked the wrong forward`) }, caption);
+    ? L(`${season(code)}: модель угадала лидера`, `${season(code)}: the model picked the leader`)
+    : L(`${season(code)}: модель ошиблась с лидером`, `${season(code)}: the model picked the wrong leader`) }, caption);
   const forward = best.vote_place === 1;
   el("span", { text: forward
     ? L(`Мяч получил ${tr(winner)}. Модель поставила первым: ${short(pick)}.`,
       `${tr(winner)} won the Ballon d'Or. The model ranked ${short(pick)} first.`)
-    : L(`Мяч получил ${tr(winner)}, но это не нападающий, и модель таких не считает. Из нападающих выше всех был ${short(best)}, модель поставила первым: ${short(pick)}.`,
-      `${tr(winner)} won the Ballon d'Or but is not a forward, so the model does not score him. ${short(best)} was the best-placed forward; the model ranked ${short(pick)} first.`) }, caption);
+    : L(`Мяч получил ${tr(winner)}, но его матчей в данных нет. Из остальных выше всех был ${short(best)}, модель поставила первым: ${short(pick)}.`,
+      `${tr(winner)} won the Ballon d'Or but has no matches in the data. ${short(best)} was the best-placed of the rest; the model ranked ${short(pick)} first.`) }, caption);
 
   const slope = el("div", { className: "slope", style: { "--rows": vote.length } }, box);
   el("h4", { text: L("Голосование", "The vote") }, slope);
@@ -873,7 +1069,7 @@ function renderPast() {
     const row = el("div", { className: "ranking" }, $("rankings"));
     const name = el("div", {}, row);
     el("strong", { text: tr(item.title) }, name);
-    el("small", { text: L(`лидера угадал в ${item.hits} из ${item.seasons} сезонов`, `top forward right in ${item.hits} of ${item.seasons} seasons`) }, name);
+    el("small", { text: L(`лидера угадал в ${item.hits} из ${item.seasons} сезонов`, `leader right in ${item.hits} of ${item.seasons} seasons`) }, name);
     const meter = el("div", { className: "meter", tip: L(`${whole(item.correct)} пар из ${item.pairs}`, `${whole(item.correct)} of ${item.pairs} pairs`) }, row);
     el("span", {
       className: key === "model" ? "strong" : "",
@@ -906,7 +1102,7 @@ function renderFormula() {
   }
 }
 
-// все нападающие пула точками: видно, где на их фоне стоят двое
+// все игроки пула точками: видно, где на их фоне стоят двое
 function renderSwarm() {
   const values = D.poolNpga;
   const max = Math.max(...values, ...KEYS.map((key) => byKey[key].rates.npga_p90)) * 1.04;
@@ -921,7 +1117,7 @@ function renderSwarm() {
   const height = Math.max(...stacks.values()) * 7 + 60;
   const box = svg("svg", {
     viewBox: `0 0 600 ${height + 30}`, role: "img",
-    "aria-label": L(`Голы и передачи на матч у ${values.length} нападающих. `, `Goals and assists per match for ${values.length} forwards. `)
+    "aria-label": L(`Голы и передачи на матч у ${values.length} игроков. `, `Goals and assists per match for ${values.length} players. `)
       + KEYS.map((key) => `${SHORT[key]}: ${num(byKey[key].rates.npga_p90, 2)}`).join(", "),
   }, $("swarm"));
   for (const [cx, level] of dots) svg("circle", { cx, cy: height - 4 - level * 7, r: 3 }, box);
@@ -962,7 +1158,7 @@ function renderSteps() {
     el("b", { text: num(own[block.code]) }, row);
   }
   const row = el("p", { className: "result-row" }, box);
-  el("span", { text: L("Итог Кейна", "Kane's total") }, row);
+  el("span", { text: L(`Итог: ${SHORT.kane}`, `${SHORT.kane}'s total`) }, row);
   el("span", { className: "math" }, row);
   el("b", { text: num(total(byKey.kane)) }, row);
 }
@@ -978,19 +1174,20 @@ function renderProfiles() {
     el("h3", { text: SHORT[key] }, card);
     const caps = +info.caps;
     const goals = +info.national_goals;
+    const number = (n) => (n ? `, ${L("№", "no.")} ${n}` : "");
     facts(el("dl", {}, card), [
-      [L("Дата рождения", "Born"), `${date(info.born)} (${years(age(info.born))})`],
-      [L("Где родился", "Birthplace"), tr(info.birth_place)],
-      [L("Рост", "Height"), `${info.height_cm} ${L("см", "cm")}`],
-      [L("Рабочая нога", "Stronger foot"), tr(info.foot)],
-      [L("Позиция", "Position"), tr(info.position)],
-      [L("Клуб", "Club"), `${tr(info.club)}, ${L("№", "no.")} ${info.club_number}`],
-      [L("Контракт до", "Contract until"), date(info.contract_until)],
-      [L("Сборная", "Country"), `${tr(info.country)}, ${L("№", "no.")} ${info.national_number}`],
-      [L(`За сборную на ${date(info.caps_date)}`, `Caps as of ${date(info.caps_date)}`),
+      info.born && [L("Дата рождения", "Born"), `${date(info.born)} (${years(age(info.born))})`],
+      info.birth_place && [L("Где родился", "Birthplace"), tr(info.birth_place)],
+      info.height_cm && [L("Рост", "Height"), `${info.height_cm} ${L("см", "cm")}`],
+      info.foot && [L("Рабочая нога", "Stronger foot"), tr(info.foot)],
+      info.position && [L("Позиция", "Position"), tr(info.position)],
+      [L("Клуб", "Club"), `${tr(info.club)}${number(info.club_number)}`],
+      info.contract_until && [L("Контракт до", "Contract until"), date(info.contract_until)],
+      info.country && [L("Сборная", "Country"), `${countryName(info.country)}${number(info.national_number)}`],
+      info.caps && [L(`За сборную на ${date(info.caps_date)}`, `Caps as of ${date(info.caps_date)}`),
         L(`${caps} ${plural(caps, "матч", "матча", "матчей")}, ${goals} ${plural(goals, "гол", "гола", "голов")}`,
           `${caps} matches, ${goals} goals`)],
-    ]);
+    ].filter(Boolean));
     const shots = D.shots[byKey[key].name];
     el("h4", { text: L("Чем бил в этом сезоне", "Shots this season by body part") }, card);
     for (const [title, code] of BODY) {
@@ -998,9 +1195,10 @@ function renderProfiles() {
       const row = el("div", { className: "versus" }, card);
       el("span", { text: title }, row);
       const meter = el("div", { className: "meter" }, row);
-      el("span", { className: key, style: { width: `${(100 * amount) / shots.length}%` } }, meter);
+      el("span", { className: key, style: { width: `${(100 * amount) / (shots.length || 1)}%` } }, meter);
       el("output", { value: String(amount) }, row);
     }
+    if (!info.source) continue;
     const links = el("p", { className: "links" }, card);
     el("a", { href: info.transfermarkt, text: L("Стоимость и трансферы на Transfermarkt", "Value and transfers on Transfermarkt") }, links);
     el("a", { href: info.source, text: L("Источник профиля: Википедия", "Profile source: Wikipedia") }, links);
@@ -1209,7 +1407,7 @@ function smoothDetails(details) {
 // в шапке подсвечен раздел, который сейчас на экране
 function setupSpy() {
   if (!("IntersectionObserver" in window)) return;
-  const links = new Map([...$("nav").children].map((a) => [a.hash.slice(1), a]));
+  const links = new Map([...$("nav").children].filter((a) => a.hash).map((a) => [a.hash.slice(1), a]));
   const spy = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       const link = links.get(entry.target.id);
@@ -1231,44 +1429,59 @@ function fillText() {
   const all = rankingTotals();
   const earlier = rankingTotals(past.filter((row) => row.season !== SEASONS[0]));
   const { low, high } = D.noise.gap;
+  const side = (gap) => `${num(Math.abs(gap))} (${SHORT[winnerOf(gap)]})`;
   const values = {
-    votes: L(`${num(kane.votePoints, 0)} ${scoreWord(kane.votePoints)} против ${num(mbappe.votePoints, 0)} у Мбаппе`,
-      `${num(kane.votePoints, 0)} points to Mbappé's ${num(mbappe.votePoints, 0)}`),
+    choices: POOL.players.length,
     pool: D.meta.pool,
     poolMinutes: num(D.meta.poolMinutes, 0),
     matches: num(D.meta.matches, 0),
     firstDate: date(D.meta.firstDate),
     lastDate: date(D.meta.lastDate),
     noiseSamples: num(D.noise.samples, 0),
-    noiseRange: low < 0
-      ? L(`${num(-low)} в пользу Мбаппе и ${num(high)} в пользу Кейна`, `${num(-low)} for Mbappé and ${num(high)} for Kane`)
-      : L(`${num(low)} и ${num(high)} в пользу Кейна`, `${num(low)} and ${num(high)} for Kane`),
+    noiseRange: L(`${side(low)} и ${side(high)}`, `${side(low)} and ${side(high)}`),
     pairs: all.model.pairs,
     statsPast: percent(earlier.stats.correct / earlier.stats.pairs),
   };
   for (const node of document.querySelectorAll("[data-fill]")) node.textContent = values[node.dataset.fill];
 
+  const leader = winnerOf(modelGap);
+  const other = leader === "kane" ? "mbappe" : "kane";
   const stats = scenarioBy.stats;
-  $("claim").textContent = L(
-    `Кейн выше на ${num(modelGap)} балла из 100. Вперёд его выводят трофеи: по одной статистике было бы ${num(stats.mbappe)} против ${num(stats.kane)} в пользу Мбаппе.`,
-    `Kane is ${num(modelGap)} points ahead out of 100. Trophies put him there: on statistics alone it would be ${num(stats.mbappe)} to ${num(stats.kane)} in Mbappé's favour.`,
-  );
+  const onStats = winnerOf(stats.gap);
+  const score = `${num(stats[onStats])} ${L("против", "to")} ${num(stats[onStats === "kane" ? "mbappe" : "kane"])}`;
+  const why = !BALL ? "" : onStats === leader
+    ? L(`По одной статистике, без трофеев и фейр-плея, впереди тоже ${SHORT[leader]}: ${score}.`,
+      `On statistics alone, without trophies and fair play, ${SHORT[leader]} is also ahead, ${score}.`)
+    : L(`А по одной статистике впереди был бы ${SHORT[other]}: ${score}. Итог меняют трофеи и фейр-плей.`,
+      `On statistics alone ${SHORT[other]} would be ahead, ${score}. Trophies and fair play turn it round.`);
+  $("claim").textContent = `${L(`${SHORT[leader]} выше на ${num(Math.abs(modelGap))} балла из 100.`,
+    `${SHORT[leader]} is ${num(Math.abs(modelGap))} points ahead out of 100.`)} ${why}`;
+
+  if (BALL) {
+    const [kaneVotes, mbappeVotes] = [byKey.kane.votePoints, byKey.mbappe.votePoints];
+    $("votes").textContent = L(
+      `${num(kaneVotes, 0)} ${scoreWord(kaneVotes)} против ${num(mbappeVotes, 0)} у Мбаппе`,
+      `${num(kaneVotes, 0)} points to Mbappé's ${num(mbappeVotes, 0)}`);
+  }
+  for (const node of document.querySelectorAll("[data-name]")) node.textContent = SHORT[node.dataset.name];
   // что сильнее у каждого, для заголовка над многоугольниками
   const strong = (key, other) => {
     const names = D.blocks.filter((b) => byKey[key].blocks[b.code] - byKey[other].blocks[b.code] >= 5)
       .map((b) => IN_BLOCK[b.code]);
     return names.length > 1 ? `${names.slice(0, -1).join(", ")}${L(" и ", " and ")}${names[names.length - 1]}` : names[0];
   };
-  $("stats-claim").textContent = L(
-    `${SHORT.kane} впереди в ${strong("kane", "mbappe")}, ${SHORT.mbappe} в ${strong("mbappe", "kane")}`,
-    `${SHORT.kane} leads on ${strong("kane", "mbappe")}; ${SHORT.mbappe} on ${strong("mbappe", "kane")}`,
-  );
+  const ahead = KEYS.map((key, i) => {
+    const where = strong(key, KEYS[1 - i]);
+    return where && `${SHORT[key]} ${L("впереди в", "leads on")} ${where}`;
+  }).filter(Boolean);
+  $("stats-claim").textContent = ahead.join(L(", ", "; ")) || L("По блокам игроки почти равны", "The two are close in every block");
 }
 
 // статичный текст написан по-русски прямо в index.html, английский лежит в en.js
 function translatePage() {
   document.documentElement.lang = LANG;
-  document.title = `${NAME} · ${L("открытая модель сравнения футболистов", "an open model for comparing footballers")}`;
+  document.title = BALL ? `${NAME} · ${L("Кейн или Мбаппе", "Kane or Mbappé")}`
+    : `${NAME} · ${L("открытая модель сравнения футболистов", "an open model for comparing footballers")}`;
   if (LANG === "ru") return;
   for (const node of document.querySelectorAll("[data-i18n]")) node.innerHTML = window.EN.page[node.dataset.i18n];
   for (const node of document.querySelectorAll("[data-i18n-label]")) node.setAttribute("aria-label", window.EN.page[node.dataset.i18nLabel]);
@@ -1305,6 +1518,8 @@ function setupTools() {
 
 translatePage();
 setupTools();
+setupPageLinks();
+setupPicker();
 fillText();
 renderPlayers();
 renderHeadline();
@@ -1318,9 +1533,9 @@ renderScenarios();
 renderGrid();
 renderLuck();
 buildControls();
-buildNominees();
+if (BALL) buildNominees();
 update();
-renderPast();
+if (BALL) renderPast();
 renderFormula();
 renderSwarm();
 renderSteps();

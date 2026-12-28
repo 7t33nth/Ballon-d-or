@@ -24,8 +24,8 @@ INDIVIDUAL = {"golden_shoe", "tournament_golden_boot", "league_top_scorer", "pla
 WEIGHTS = {**MAIN, **MINOR}
 
 
-def load() -> pd.DataFrame:
-    path = config.MANUAL / "honours.csv"
+def load(name: str = "honours.csv") -> pd.DataFrame:
+    path = config.MANUAL / name
     frame = read_csv(path, ["season", "player", "honour", "competition", "tier", "source"])
     unknown = sorted(set(frame["honour"]) - set(WEIGHTS))
     if unknown:

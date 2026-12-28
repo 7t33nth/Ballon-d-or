@@ -14,6 +14,12 @@ WEIGHTS = {
     "FairPlay": 20,
 }
 STAT_BLOCKS = ["Result", "Creation", "Finishing", "Volume", "Defence"]
+# у полузащитников и защитников те же три критерия 50/30/20, но статистика поделена иначе
+POSITION_WEIGHTS = {
+    "F": WEIGHTS,
+    "M": {**WEIGHTS, "Result": 10, "Creation": 17, "Finishing": 3, "Volume": 2, "Defence": 18},
+    "D": {**WEIGHTS, "Result": 4, "Creation": 8, "Finishing": 1, "Volume": 1, "Defence": 36},
+}
 BLOCKS = list(WEIGHTS)
 
 # из каких метрик складывается блок (Team считается по трофеям)
@@ -126,6 +132,23 @@ def block_scores(percentiles: pd.DataFrame, team: pd.Series) -> pd.DataFrame:
         else:
             result[block] = percentiles[BLOCK_METRICS[block]].mean(axis=1)
     return result
+
+
+def weights_for(position: str, weights: dict[str, float] = WEIGHTS) -> dict[str, float]:
+    """Те же веса в пересчёте на позицию.
+
+    Базовые веса превращаются в веса позиции, а любое их изменение переносится
+    на неё в той же пропорции.
+    """
+    return {block: weights[block] * POSITION_WEIGHTS[position][block] / WEIGHTS[block] for block in BLOCKS}
+
+
+def score_by_position(blocks: pd.DataFrame, positions: pd.Series, weights: dict = WEIGHTS) -> pd.Series:
+    """Total для игроков разных позиций: у каждого свои веса."""
+    totals = [
+        score(blocks.loc[[name]], weights_for(positions[name], weights))["Total"] for name in blocks.index
+    ]
+    return pd.concat(totals)
 
 
 def normalize_weights(weights: dict[str, float]) -> pd.Series:

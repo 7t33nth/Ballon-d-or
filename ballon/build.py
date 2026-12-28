@@ -6,15 +6,27 @@
 """
 import json
 import math
+import textwrap
 
 import pandas as pd
 
-from . import analysis, config, data, honours, model
+from . import analysis, config, data, everyone, honours, model
 
 SITE = config.ROOT / "site"
 
 SHORT_NAMES = {
     "Harry Kane": "Кейн",
+    "Kevin De Bruyne": "Де Брёйне",
+    "Luka Modric": "Модрич",
+    "Bernardo Silva": "Бернарду Силва",
+    "Jude Bellingham": "Беллингем",
+    "Dani Carvajal": "Карвахаль",
+    "Toni Kroos": "Кроос",
+    "Vitinha": "Витинья",
+    "Achraf Hakimi": "Хакими",
+    "Cole Palmer": "Палмер",
+    "Nuno Mendes": "Нуну Мендеш",
+    "Fabián Ruiz": "Фабиан Руис",
     "Kylian Mbappé": "Мбаппе",
     "Lamine Yamal": "Ямаль",
     "Khvicha Kvaratskhelia": "Кварацхелия",
@@ -47,7 +59,20 @@ HONOUR_TITLES = {
     "player_of_season": "Приз лучшему игроку сезона",
 }
 COMPETITION_TITLES = {
+    "Premier League": "Премьер-лига",
+    "LaLiga": "Ла Лига",
+    "Bundesliga": "Бундеслига",
+    "Serie A": "Серия А",
+    "Ligue 1": "Лига 1",
+    "Champions League": "Лига чемпионов",
+    "Europa League": "Лига Европы",
+    "World Cup": "чемпионат мира 2026",
     "2025–26 Bundesliga": "Бундеслига",
+    "2025 UEFA Super Cup": "Суперкубок УЕФА",
+    "2025–26 Serie A": "Серия А",
+    "2025–26 Premier League": "Премьер-лига",
+    "2026 FA Cup final": "Кубок Англии",
+    "2025–26 Ligue 1": "Лига 1",
     "2025–26 La Liga": "Ла Лига",
     "2025–26 DFB-Pokal": "Кубок Германии",
     "2025–26 European Golden Shoe": "по всем чемпионатам Европы",
@@ -91,6 +116,7 @@ def player_cards(season: str) -> list[dict]:
     awards = honours.load()
     awards = awards[awards["season"] == season]
     metrics = model.metrics(table.loc[[data.find_player(table, n) for n in blocks.index]])
+    positions = analysis.positions(season, list(blocks.index))
 
     cards = []
     for (name, block), (index, rates) in zip(blocks.iterrows(), metrics.iterrows(), strict=True):
@@ -99,6 +125,7 @@ def player_cards(season: str) -> list[dict]:
             "name": name,
             "short": SHORT_NAMES.get(name, name),
             "subject": name in analysis.SUBJECTS,
+            "position": positions[name],
             "votePlace": int(votes.at[name, "rank"]) if name in votes.index else None,
             "votePoints": votes.at[name, "points"] if name in votes.index else None,
             "blocks": block.to_dict(),
@@ -178,6 +205,39 @@ def shots() -> dict:
     }
 
 
+def to_json(value) -> str:
+    return json.dumps(clean(value), ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+
+
+def write_script(path, text: str) -> None:
+    path.write_text(text + "\n", encoding="utf-8")
+
+
+def add_photos(players: list[dict]) -> None:
+    """Ссылки на фото с Викисклада из data/reference/photos.csv (см. ballon/photos.py)."""
+    path = config.DATA / "reference" / "photos.csv"
+    if not path.exists():
+        return
+    photos = pd.read_csv(path, keep_default_na=False).set_index("player_id")
+    for player in players:
+        if player["id"] in photos.index:
+            row = photos.loc[player["id"]]
+            photo = {key: row[key] for key in ("thumb", "page", "author", "license", "license_url")}
+            # в поле автора на Викискладе бывает целый абзац; полная подпись остаётся по ссылке
+            photo["author"] = textwrap.shorten(photo["author"], 80, placeholder="…")
+            photo["thumb"] = photo["thumb"].split("?utm_")[0]
+            player["photo"] = photo
+
+
+def write_ball_page() -> None:
+    """Разбор «Кейн или Мбаппе» - та же разметка, что у главной, с другим data-page."""
+    page = (SITE / "index.html").read_text(encoding="utf-8")
+    marker = '<body data-page="compare">'
+    if marker not in page:
+        raise ValueError(f"в index.html нет {marker}")
+    write_script(SITE / "kane-mbappe.html", page.replace(marker, '<body data-page="ball">').rstrip("\n"))
+
+
 def build() -> dict:
     season = config.CURRENT_SEASON
     blocks = analysis.evaluate(season)
@@ -248,6 +308,19 @@ def build() -> dict:
     SITE.mkdir(exist_ok=True)
     payload = json.dumps(site_data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     (SITE / "data.js").write_text(f"window.DATA = {payload};\n", encoding="utf-8")
+    pool_data = everyone.export(season)
+    shorts = {data.normalize_name(name): value for name, value in SHORT_NAMES.items()}
+    for player in pool_data["players"]:
+        player["short"] = shorts.get(data.normalize_name(player["name"]), player["name"])
+    add_photos(pool_data["players"])
+    pool_data["honourTitles"] = HONOUR_TITLES
+    pool_data["competitionTitles"] = COMPETITION_TITLES
+    folder = SITE / "players"
+    folder.mkdir(parents=True, exist_ok=True)
+    for number, chunk in enumerate(pool_data.pop("chunks")):
+        write_script(folder / f"{number}.js", f"Object.assign(window.CHUNKS, {to_json(chunk)});")
+    write_script(SITE / "pool.js", f"window.POOL = {to_json(pool_data)};")
+    write_ball_page()
     return site_data
 
 

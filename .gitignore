@@ -10,3 +10,6 @@ venv/
 data/cache/
 data/processed/
 site/data.js
+site/pool.js
+site/players/
+site/kane-mbappe.html

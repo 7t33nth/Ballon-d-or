@@ -88,3 +88,54 @@ season,player,honour,competition,tier,source
 2025-26,Khvicha Kvaratskhelia,player_of_season,2025–26 UEFA Champions League,minor,https://en.wikipedia.org/wiki/2025%E2%80%9326_UEFA_Champions_League
 2025-26,Ousmane Dembélé,super_cup,2025 UEFA Super Cup,minor,https://en.wikipedia.org/wiki/2025_UEFA_Super_Cup
 2025-26,Ousmane Dembélé,player_of_season,2025–26 Ligue 1,minor,https://en.wikipedia.org/wiki/2025%E2%80%9326_Ligue_1
+2021-22,Kevin De Bruyne,league_title,2021–22 Premier League,main,https://en.wikipedia.org/wiki/2021%E2%80%9322_Premier_League
+2021-22,Kevin De Bruyne,player_of_season,2021–22 Premier League,minor,https://en.wikipedia.org/wiki/Premier_League_Player_of_the_Season
+2021-22,Luka Modric,league_title,2021–22 La Liga,main,https://en.wikipedia.org/wiki/2021%E2%80%9322_La_Liga
+2021-22,Luka Modric,champions_league,2021–22 UEFA Champions League,main,https://en.wikipedia.org/wiki/2022_UEFA_Champions_League_final
+2021-22,Luka Modric,super_cup,2022 Supercopa de España,minor,https://en.wikipedia.org/wiki/2021%E2%80%9322_Supercopa_de_Espa%C3%B1a
+2022-23,Kevin De Bruyne,league_title,2022–23 Premier League,main,https://en.wikipedia.org/wiki/2022%E2%80%9323_Premier_League
+2022-23,Kevin De Bruyne,domestic_cup,2022–23 FA Cup,main,https://en.wikipedia.org/wiki/2023_FA_Cup_final
+2022-23,Kevin De Bruyne,champions_league,2022–23 UEFA Champions League,main,https://en.wikipedia.org/wiki/2023_UEFA_Champions_League_final
+2022-23,Rodri,league_title,2022–23 Premier League,main,https://en.wikipedia.org/wiki/2022%E2%80%9323_Premier_League
+2022-23,Rodri,domestic_cup,2022–23 FA Cup,main,https://en.wikipedia.org/wiki/2023_FA_Cup_final
+2022-23,Rodri,champions_league,2022–23 UEFA Champions League,main,https://en.wikipedia.org/wiki/2023_UEFA_Champions_League_final
+2022-23,Bernardo Silva,league_title,2022–23 Premier League,main,https://en.wikipedia.org/wiki/2022%E2%80%9323_Premier_League
+2022-23,Bernardo Silva,domestic_cup,2022–23 FA Cup,main,https://en.wikipedia.org/wiki/2023_FA_Cup_final
+2022-23,Bernardo Silva,champions_league,2022–23 UEFA Champions League,main,https://en.wikipedia.org/wiki/2023_UEFA_Champions_League_final
+2022-23,Rodri,player_of_season,2022–23 UEFA Champions League,minor,https://en.wikipedia.org/wiki/2022%E2%80%9323_UEFA_Champions_League
+2022-23,Luka Modric,domestic_cup,2022–23 Copa del Rey,main,https://en.wikipedia.org/wiki/2023_Copa_del_Rey_final
+2022-23,Luka Modric,super_cup,2022 UEFA Super Cup,minor,https://en.wikipedia.org/wiki/2022_UEFA_Super_Cup
+2023-24,Rodri,league_title,2023–24 Premier League,main,https://en.wikipedia.org/wiki/2023%E2%80%9324_Premier_League
+2023-24,Rodri,continental_cup,UEFA Euro 2024,main,https://en.wikipedia.org/wiki/UEFA_Euro_2024_final
+2023-24,Rodri,player_of_season,UEFA Euro 2024,minor,https://en.wikipedia.org/wiki/UEFA_Euro_2024
+2023-24,Rodri,super_cup,2023 UEFA Super Cup,minor,https://en.wikipedia.org/wiki/2023_UEFA_Super_Cup
+2023-24,Jude Bellingham,league_title,2023–24 La Liga,main,https://en.wikipedia.org/wiki/2023%E2%80%9324_La_Liga
+2023-24,Jude Bellingham,champions_league,2023–24 UEFA Champions League,main,https://en.wikipedia.org/wiki/2024_UEFA_Champions_League_final
+2023-24,Jude Bellingham,super_cup,2024 Supercopa de España,minor,https://en.wikipedia.org/wiki/2023%E2%80%9324_Supercopa_de_Espa%C3%B1a
+2023-24,Dani Carvajal,league_title,2023–24 La Liga,main,https://en.wikipedia.org/wiki/2023%E2%80%9324_La_Liga
+2023-24,Dani Carvajal,champions_league,2023–24 UEFA Champions League,main,https://en.wikipedia.org/wiki/2024_UEFA_Champions_League_final
+2023-24,Dani Carvajal,super_cup,2024 Supercopa de España,minor,https://en.wikipedia.org/wiki/2023%E2%80%9324_Supercopa_de_Espa%C3%B1a
+2023-24,Toni Kroos,league_title,2023–24 La Liga,main,https://en.wikipedia.org/wiki/2023%E2%80%9324_La_Liga
+2023-24,Toni Kroos,champions_league,2023–24 UEFA Champions League,main,https://en.wikipedia.org/wiki/2024_UEFA_Champions_League_final
+2023-24,Toni Kroos,super_cup,2024 Supercopa de España,minor,https://en.wikipedia.org/wiki/2023%E2%80%9324_Supercopa_de_Espa%C3%B1a
+2023-24,Dani Carvajal,continental_cup,UEFA Euro 2024,main,https://en.wikipedia.org/wiki/UEFA_Euro_2024_final
+2023-24,Jude Bellingham,player_of_season,2023–24 La Liga,minor,https://en.wikipedia.org/wiki/2023%E2%80%9324_La_Liga
+2024-25,Vitinha,league_title,2024–25 Ligue 1,main,https://en.wikipedia.org/wiki/2024%E2%80%9325_Ligue_1
+2024-25,Vitinha,domestic_cup,2024–25 Coupe de France,main,https://en.wikipedia.org/wiki/2025_Coupe_de_France_final
+2024-25,Vitinha,champions_league,2024–25 UEFA Champions League,main,https://en.wikipedia.org/wiki/2025_UEFA_Champions_League_final
+2024-25,Vitinha,super_cup,2024 Trophée des Champions,minor,https://en.wikipedia.org/wiki/2024_Troph%C3%A9e_des_Champions
+2024-25,Achraf Hakimi,league_title,2024–25 Ligue 1,main,https://en.wikipedia.org/wiki/2024%E2%80%9325_Ligue_1
+2024-25,Achraf Hakimi,domestic_cup,2024–25 Coupe de France,main,https://en.wikipedia.org/wiki/2025_Coupe_de_France_final
+2024-25,Achraf Hakimi,champions_league,2024–25 UEFA Champions League,main,https://en.wikipedia.org/wiki/2025_UEFA_Champions_League_final
+2024-25,Achraf Hakimi,super_cup,2024 Trophée des Champions,minor,https://en.wikipedia.org/wiki/2024_Troph%C3%A9e_des_Champions
+2024-25,Nuno Mendes,league_title,2024–25 Ligue 1,main,https://en.wikipedia.org/wiki/2024%E2%80%9325_Ligue_1
+2024-25,Nuno Mendes,domestic_cup,2024–25 Coupe de France,main,https://en.wikipedia.org/wiki/2025_Coupe_de_France_final
+2024-25,Nuno Mendes,champions_league,2024–25 UEFA Champions League,main,https://en.wikipedia.org/wiki/2025_UEFA_Champions_League_final
+2024-25,Nuno Mendes,super_cup,2024 Trophée des Champions,minor,https://en.wikipedia.org/wiki/2024_Troph%C3%A9e_des_Champions
+2025-26,Rodri,world_cup,2026 FIFA World Cup,main,https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_final
+2025-26,Rodri,domestic_cup,2026 FA Cup final,main,https://en.wikipedia.org/wiki/2026_FA_Cup_final
+2025-26,Fabián Ruiz,league_title,2025–26 Ligue 1,main,https://en.wikipedia.org/wiki/2025%E2%80%9326_Ligue_1
+2025-26,Fabián Ruiz,champions_league,2025–26 UEFA Champions League,main,https://en.wikipedia.org/wiki/2026_UEFA_Champions_League_final
+2025-26,Fabián Ruiz,world_cup,2026 FIFA World Cup,main,https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_final
+2025-26,Fabián Ruiz,super_cup,2025 UEFA Super Cup,minor,https://en.wikipedia.org/wiki/2025_UEFA_Super_Cup
+2025-26,Rodri,player_of_season,2026 FIFA World Cup,minor,https://en.wikipedia.org/wiki/2026_FIFA_World_Cup_awards

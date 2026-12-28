@@ -77,8 +77,10 @@ def test_parse_lineups_and_forward_ids():
         },
     }
     starters = aggregate.parse_lineups(data)
-    assert ("p1", True) in starters
-    assert ("p3", False) in starters
+    assert ("p1", "F") in starters
+    assert ("p3", "M") in starters
+    assert aggregate.position_at(0.3, 0.5) == "D"
+    assert aggregate.position_at(0.1, 0.5) == "G"
     roles = pd.DataFrame([
         {"player_id": "p1", "starts": 1, "forward_starts": 1},
         {"player_id": "p2", "starts": 2, "forward_starts": 2},
@@ -145,27 +147,38 @@ def test_stored_ids_logic():
         {"player_id": "p3", "competition": "LaLiga", "team_id": "t2", "minutes": 1000},
     ])
     roles = pd.DataFrame([
-        {"player_id": "p2", "starts": 5, "forward_starts": 3},
-        {"player_id": "p3", "starts": 4, "forward_starts": 2},
+        {"player_id": "p2", "starts": 5, "forward_starts": 3,
+         "midfield_starts": 2, "defence_starts": 0, "keeper_starts": 0},
+        {"player_id": "p3", "starts": 4, "forward_starts": 0,
+         "midfield_starts": 0, "defence_starts": 0, "keeper_starts": 4},
     ])
     result = aggregate.stored_ids(totals, roles)
-    # p2 и p3 играли достаточно и в нападении, Кейн и Мбаппе нужны всегда
-    expected = {"p2", "p3", config.KANE, config.MBAPPE}
+    # p2 играл достаточно, p3 вратарь, Кейн и Мбаппе нужны всегда
+    expected = {"p2", config.KANE, config.MBAPPE}
     assert result == expected
 
 
-def test_subject_heatmaps_sums_matches_and_skips_missing():
+def test_player_details_keeps_own_shots_and_sums_heatmaps():
     def heatmap(*cells):
         return {"players": [{"player": {"id": config.KANE}, "cells": [list(c) for c in cells]}]}
+
+    def shot(player_id):
+        return {"player": {"id": player_id}, "minute": 7, "x": 90.0, "y": 34.0, "expected_goals": 0.2,
+                "situation": "RegularPlay", "event_type": "Goal", "shot_type": "RightFoot"}
 
     pages = {"matches/m1/heatmaps": heatmap((1, 2, 3)), "matches/m2/heatmaps": heatmap((1, 2, 4), (5, 6, 1))}
 
     class Api:
         def get(self, path):
+            if path.endswith("shots"):
+                return {"periods": [{"shots": [shot(config.KANE), shot("someone else")]}]}
             if path not in pages:
                 raise aggregate.ApiError(path)
             return pages[path]
 
-    appearances = pd.DataFrame({"player_id": [config.KANE] * 3, "match_id": ["m1", "m2", "m3"]})
-    result = aggregate.subject_heatmaps(Api(), appearances)
-    assert result[["x", "y", "actions", "matches"]].to_numpy().tolist() == [[1, 2, 7, 2], [5, 6, 1, 2]]
+    appearances = pd.DataFrame({
+        "player_id": [config.KANE] * 3, "match_id": ["m1", "m2", "m3"], "competition": ["Bundesliga"] * 3,
+    })
+    shots, heatmaps = aggregate.player_details(Api(), appearances)
+    assert shots["player_id"].tolist() == [config.KANE] * 3
+    assert heatmaps[["x", "y", "actions", "matches"]].to_numpy().tolist() == [[1, 2, 7, 2], [5, 6, 1, 2]]

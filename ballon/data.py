@@ -5,12 +5,15 @@ from pathlib import Path
 import pandas as pd
 
 from . import config
-from .aggregate import forward_ids
+from .aggregate import forward_ids, positions
 
 COUNTS = [
     "minutes", "goals", "assists", "pen_goals", "pens_taken", "shots", "xg", "npxg", "xa",
     "chances_created", "tackles", "interceptions", "recoveries", "fouls", "yellow", "red",
 ]
+
+
+FBREF_POSITIONS = {"FW": "F", "MF": "M", "DF": "D", "GK": "G"}
 
 
 class DataError(ValueError):
@@ -68,6 +71,7 @@ def current_players(
     table["league_minutes"] = table["league_minutes"].fillna(0)
     table["player"] = totals.drop_duplicates("player_id").set_index("player_id")["player"]
     table["forward"] = table.index.isin(forward_ids(roles))
+    table["position"] = positions(roles).reindex(table.index)
     return table
 
 
@@ -96,9 +100,10 @@ def past_players(season: str) -> pd.DataFrame:
     table["position"] = grouped["position"].first()
     table = table.reset_index()
     table["league_minutes"] = table["minutes"]
-    table["forward"] = table["position"].str.split(",").str[0] == "FW"
+    table["position"] = table["position"].str.split(",").str[0].map(FBREF_POSITIONS)
+    table["forward"] = table["position"] == "F"
     table.index = table["player"] + " (" + table["born"].astype(int).astype(str) + ")"
-    return table.drop(columns=["born", "position"])
+    return table.drop(columns="born")
 
 
 def find_player(table: pd.DataFrame, name: str) -> str | None:

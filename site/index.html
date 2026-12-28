@@ -15,7 +15,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cstyle%3Epath%7Bfill:%2314191d%7D@media (prefers-color-scheme:dark)%7Bpath%7Bfill:%23eef1f3%7D%7D%3C/style%3E%3Cpath d='M4 28h8v24h-8zM52 28h8v24h-8zM12 44h40v8h-40zM16 20h8v20h-8zM28 8h8v32h-8zM40 16h8v24h-8zM8 52h8v8h-8zM48 52h8v8h-8z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="compare">
 <header class="bar" id="bar">
   <div class="wrap">
     <a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 28h8v24h-8zM52 28h8v24h-8zM12 44h40v8h-40zM16 20h8v20h-8zM28 8h8v32h-8zM40 16h8v24h-8zM8 52h8v8h-8zM48 52h8v8h-8z"/></svg>Sofist</a>
@@ -25,8 +25,10 @@
       <a href="#verdict" data-i18n="navVerdict">Вывод модели</a>
       <a href="#luck" data-i18n="navLuck">Случайность</a>
       <a href="#lab" data-i18n="navLab">Свои веса</a>
-      <a href="#past" data-i18n="navPast">Проверка</a>
+      <a href="#past" data-only="ball" data-i18n="navPast">Проверка</a>
       <a href="#method" data-i18n="navMethod">Как считается</a>
+      <a href="kane-mbappe.html" data-go="ball" data-only="compare" data-i18n="navBall">Разбор: Кейн или Мбаппе</a>
+      <a href="index.html" data-go="compare" data-only="ball" data-i18n="navCompare">Сравнить других</a>
     </nav>
     <div class="tools">
       <button type="button" id="lang"></button>
@@ -40,17 +42,22 @@
   <div class="hero" id="top">
     <div class="wrap">
       <div class="intro">
-        <h1 data-i18n="title">Кейн или Мбаппе</h1>
-        <p class="lede" data-i18n="lede">«Золотой мяч» 2026 достался Кейну: <span data-fill="votes"></span>. Я собрал свою
-          стобалльную модель по критериям France Football и проверил, согласна ли она.</p>
+        <h1 data-only="compare" data-i18n="title">Кто из двух футболистов сильнее</h1>
+        <p data-only="compare" class="lede" data-i18n="lede">Я собрал стобалльную модель Sofist для сравнения футболистов по критериям France Football:
+          игра и честная игра. Трофеи показаны отдельно и в балл не входят. Выберите двух из <span data-fill="choices"></span> полевых игроков и посмотрите, кто выше
+          и почему.</p>
+        <h1 data-only="ball" data-i18n="ballTitle">Кейн или Мбаппе</h1>
+        <p data-only="ball" class="lede" data-i18n="ballLede">«Золотой мяч» 2026 достался Кейну: <span id="votes"></span>. Я посчитал обоих своей
+          моделью по критериям France Football, с трофеями, и проверил, согласна ли она.</p>
       </div>
 
       <div class="players" id="players"></div>
+      <p class="promo" data-only="compare"><a href="kane-mbappe.html" data-go="ball" data-i18n="promo">Как эта модель разбирает спор о «Золотом мяче» 2026: Кейн или Мбаппе</a></p>
 
       <figure class="chart result">
         <figcaption>
           <strong id="headline"></strong>
-          <span data-i18n="scaleUnit">Перевес в баллах модели. Влево впереди Кейн, вправо Мбаппе.</span>
+          <span data-i18n="scaleUnit">Перевес в баллах модели. Влево впереди <span data-name="kane">Кейн</span>, вправо <span data-name="mbappe">Мбаппе</span>.</span>
         </figcaption>
         <div class="scale" id="scale" aria-hidden="true"></div>
         <p class="source" data-i18n="scaleSource">Черта с засечками показывает, где отрыв оказывался в 9 сезонах из 10, если
@@ -71,11 +78,10 @@
       <figure class="chart">
         <figcaption>
           <strong id="stats-claim"></strong>
-          <span data-i18n="statsUnit">Оценка блока от 0 до 100: место среди <span data-fill="pool"></span> нападающих
-            пяти сильнейших лиг, сыгравших в чемпионате хотя бы <span data-fill="poolMinutes"></span> минут.
-            У трофеев шкала своя: 100 получает лучший из номинантов.</span>
+          <span data-i18n="statsUnit">Оценка блока от 0 до 100: место среди игроков той же позиции из пяти сильнейших лиг, сыгравших в
+            чемпионате хотя бы <span data-fill="poolMinutes"></span> минут. <span data-only="ball">У трофеев шкала своя: 100 получает лучший из номинантов.</span></span>
         </figcaption>
-        <div class="legend"><span class="key kane" data-i18n="kane">Кейн</span><span class="key mbappe" data-i18n="mbappe">Мбаппе</span></div>
+        <div class="legend"><span class="key kane" data-name="kane"></span><span class="key mbappe" data-name="mbappe"></span></div>
         <div id="radar"></div>
         <div class="dots" id="dots" hidden></div>
         <p class="source" data-i18n="srcModel">Источник: PitchAPI, расчёт модели.</p>
@@ -86,12 +92,13 @@
 
   <section id="trophies" aria-labelledby="trophies-title">
     <div class="wrap">
-      <h2 id="trophies-title" data-i18n="trophiesTitle">Очки за трофеи</h2>
+      <h2 id="trophies-title"><span data-only="ball" data-i18n="trophiesTitle">Очки за трофеи</span><span data-only="compare" data-i18n="trophiesApart">Трофеи, отдельно от балла</span></h2>
       <figure class="chart">
         <figcaption>
           <strong id="trophies-claim"></strong>
-          <span data-i18n="trophiesUnit">Титулы и бомбардирские призы сезона 2025/26. Очки в скобках идут в счёт только
-            в одной из проверок ниже.</span>
+          <span data-only="ball" data-i18n="trophiesUnit">Титулы и бомбардирские призы сезона 2025/26. Очки в скобках идут в счёт только
+            в одной из проверок ниже.</span><span data-only="compare" data-i18n="trophiesUnitApart">Титулы и бомбардирские призы сезона 2025/26. В общий балл они не входят: так игрок
+            сильного клуба не получает фору.</span>
         </figcaption>
         <table class="honours" id="honours"></table>
         <p class="source" data-i18n="trophiesSource">Название турнира в ячейке ведёт на источник.</p>
@@ -163,7 +170,7 @@
               между <span data-fill="noiseRange"></span>.</span>
           </figcaption>
           <div class="hist" id="hist" role="img" aria-label="Насколько часто получался каждый отрыв" data-i18n-label="histLabel"></div>
-          <div class="hist-ends"><span data-i18n="histLeft">отрыв Кейна, баллы</span><span data-i18n="histRight">отрыв Мбаппе</span></div>
+          <div class="hist-ends"><span data-i18n="histLeft">перевес: <span data-name="kane">Кейн</span>, баллы</span><span data-i18n="histRight">перевес: <span data-name="mbappe">Мбаппе</span></span></div>
         </figure>
       </div>
     </div>
@@ -172,39 +179,41 @@
   <section id="lab" aria-labelledby="lab-title">
     <div class="wrap">
       <h2 id="lab-title" data-i18n="labTitle">Свои веса</h2>
-      <p data-i18n="labText">Если вы цените трофеи или статистику иначе, чем я, подвиньте ползунки. Счёт и список
+      <p data-only="ball" data-i18n="labText">Если вы цените трофеи или статистику иначе, чем я, подвиньте ползунки. Счёт и список
         претендентов пересчитаются сразу, вывод выше останется прежним.</p>
+      <p data-only="compare" data-i18n="labTextApart">Если вы цените что-то в игре больше или меньше, чем я, подвиньте ползунки. Счёт пересчитается
+        сразу, вывод выше останется прежним.</p>
       <div class="live" id="live">
-        <span class="live-side kane"><span data-i18n="kane">Кейн</span> <strong id="live-kane"></strong></span>
+        <span class="live-side kane"><span data-name="kane"></span> <strong id="live-kane"></strong></span>
         <span class="live-bar"><span></span></span>
-        <span class="live-side mbappe"><strong id="live-mbappe"></strong> <span data-i18n="mbappe">Мбаппе</span></span>
+        <span class="live-side mbappe"><strong id="live-mbappe"></strong> <span data-name="mbappe"></span></span>
       </div>
       <div class="console">
         <div class="presets wide" id="presets" role="group" aria-label="Готовые наборы весов" data-i18n-label="presetsLabel"></div>
         <div class="mix" id="mix" aria-hidden="true"></div>
         <p class="mix-legend">
           <span><span data-i18n="mixStats">Статистика</span> <strong id="mix-o-stats"></strong></span>
-          <span><span data-i18n="mixTeam">Трофеи</span> <strong id="mix-o-team"></strong></span>
+          <span data-only="ball"><span data-i18n="mixTeam">Трофеи</span> <strong id="mix-o-team"></strong></span>
           <span><span data-i18n="mixFair">Фейр-плей</span> <strong id="mix-o-fair"></strong></span>
         </p>
         <div class="sliders" id="sliders"></div>
       </div>
 
-      <figure class="chart">
+      <figure data-only="ball" class="chart">
         <figcaption>
           <strong id="nominees-claim" aria-live="polite"></strong>
-          <span data-i18n="nomineesUnit">Нападающие из первой десятки голосования, баллы с вашими весами. Месси здесь нет,
-            потому что матчей его клуба в данных нет.</span>
+          <span data-i18n="nomineesUnit">Полевые игроки из первой десятки голосования, у каждого веса своей позиции с вашими поправками. Вратарей модель не
+            считает, а матчей Месси в этом сезоне в данных нет.</span>
         </figcaption>
         <div class="nominees" id="nominees"></div>
       </figure>
     </div>
   </section>
 
-  <section id="past" aria-labelledby="past-title">
+  <section data-only="ball" id="past" aria-labelledby="past-title">
     <div class="wrap">
       <h2 id="past-title" data-i18n="pastTitle">Угадывает ли модель голосование</h2>
-      <p data-i18n="pastText">Я посчитал той же моделью нападающих из первой десятки за пять сезонов. Выберите сезон, чтобы
+      <p data-i18n="pastText">Я посчитал той же моделью полевых игроков из первой десятки за пять сезонов, каждого по меркам его позиции. Выберите сезон, чтобы
         увидеть, кто какое место занял на самом деле и куда его поставила модель. За четыре прошлых сезона у меня есть
         только матчи чемпионатов.</p>
       <div class="seasons" id="seasons" role="group" aria-label="Сезон" data-i18n-label="seasonLabel"></div>
@@ -227,7 +236,7 @@
   <section id="method" aria-labelledby="method-title">
     <div class="wrap">
       <h2 id="method-title" data-i18n="methodTitle">Как считается</h2>
-      <p data-i18n="methodText">Шесть шагов от матчей до итогового балла. Примеры взяты из сезона Кейна и Мбаппе.</p>
+      <p data-i18n="methodText">Шесть шагов от матчей до итогового балла. Примеры взяты из сезона выбранной пары.</p>
       <ol class="steps">
         <li>
           <h3 data-i18n="step1">Собрать матчи сезона</h3>
@@ -241,55 +250,69 @@
           <div class="formula" id="formula"></div>
         </li>
         <li>
-          <h3 data-i18n="step3">Сравнить с другими нападающими</h3>
-          <p data-i18n="step3Text">Сам по себе показатель ни о чём не говорит, поэтому модель смотрит, скольких из
-            <span data-fill="pool"></span> нападающих игрок обошёл. Точка на картинке означает одного нападающего,
-            по горизонтали голы и передачи на матч.</p>
+          <h3 data-i18n="step3">Сравнить с игроками той же позиции</h3>
+          <p data-i18n="step3Text">Сам по себе показатель ни о чём не говорит, поэтому модель смотрит, скольких игроков той же
+            позиции футболист обошёл. На картинке <span data-fill="pool"></span> игроков позиции, на которой играет
+            <span data-name="kane">Кейн</span>. Точка означает одного игрока, по горизонтали голы и передачи на матч.</p>
           <div class="swarm" id="swarm"></div>
         </li>
         <li>
-          <h3 data-i18n="step4">Собрать семь оценок</h3>
-          <p data-i18n="step4Text">Показатели складываются в семь блоков. Нападающего судят в основном по атаке, но оборону
+          <h3 data-only="ball" data-i18n="step4">Собрать семь оценок</h3>
+          <h3 data-only="compare" data-i18n="step4Apart">Собрать шесть оценок</h3>
+          <p data-only="ball" data-i18n="step4Text">Показатели складываются в семь блоков. Нападающего судят в основном по атаке, но оборону
             и дисциплину тоже считают.</p>
+          <p data-only="compare" data-i18n="step4TextApart">Показатели складываются в шесть блоков: пять про игру и один про дисциплину.</p>
           <dl class="block-list" id="block-list"></dl>
         </li>
         <li>
           <h3 data-i18n="step5">Решить, что важнее</h3>
-          <p data-i18n="step5Text">France Football перечисляет критерии в таком порядке: игра самого футболиста, трофеи,
-            честная игра. Порядок я взял оттуда, а сами числа выбрал сам. Поэтому их и можно менять
-            <a href="#lab">выше</a>.</p>
+          <p data-only="ball" data-i18n="step5Text">France Football перечисляет критерии в таком порядке: игра самого футболиста, трофеи,
+            честная игра. Порядок я взял оттуда, а сами числа выбрал сам. Трофеи всегда весят 30, честная игра 20, а
+            половину за статистику модель делит по-разному. Голы с передачами, создание, реализация, удары, оборона:
+            у нападающих 18, 14, 9, 4, 5, у полузащитников 10, 17, 3, 2, 18, у защитников 4, 8, 1, 1, 36. Если позиции
+            в паре разные, берётся среднее. Веса можно поменять <a href="#lab">выше</a>.</p>
+          <p data-only="compare" data-i18n="step5TextApart">Игра весит 50, честная игра 20, и из этих долей получается 100. Внутри игры модель делит вес по-разному: у нападающих больше всего стоят голы и передачи, у полузащитников создание и оборона, у защитников оборона. Если позиции в паре разные, берётся среднее. Веса можно поменять <a href="#lab">выше</a>.</p>
           <div class="weights-strip" id="weights-strip"></div>
         </li>
         <li>
           <h3 data-i18n="step6">Умножить и сложить</h3>
-          <p data-i18n="step6Text">Оценка блока умножается на его долю, семь результатов складываются. Вот счёт Кейна.</p>
+          <p data-only="ball" data-i18n="step6Text">Оценка блока умножается на его долю, семь результатов складываются. Вот счёт игрока <span data-name="kane">Кейн</span>.</p>
+          <p data-only="compare" data-i18n="step6TextApart">Оценка блока умножается на его долю, шесть результатов складываются. Вот счёт игрока <span data-name="kane"></span>.</p>
           <div class="sum" id="sum"></div>
         </li>
       </ol>
 
-      <h3 data-i18n="pointsTitle">Откуда взяты очки за трофеи</h3>
-      <p data-i18n="pointsText">За чемпионство, Лигу чемпионов, чемпионат мира и турнир сборных своего континента дают
+      <h3 data-only="ball" data-i18n="pointsTitle">Откуда взяты очки за трофеи</h3>
+          <h3 data-only="compare" data-i18n="pointsTitleApart">Очки за трофеи в таблице</h3>
+      <p data-only="ball" data-i18n="pointsText">За чемпионство, Лигу чемпионов, чемпионат мира и турнир сборных своего континента дают
         3 очка, за кубок страны и Лигу Европы 2. «Золотая бутса» и приз лучшему бомбардиру турнира стоят 3 очка, приз
         лучшему бомбардиру лиги 2. Лучший из номинантов по очкам получает в блоке 100.</p>
+          <p data-only="compare" data-i18n="pointsTextApart">За чемпионство, Лигу чемпионов, чемпионат мира и турнир сборных своего континента дают 3 очка, за кубок страны и Лигу Европы 2. «Золотая бутса» и приз лучшему бомбардиру турнира стоят 3 очка, приз лучшему бомбардиру лиги 2. Эти очки в общий балл не входят.</p>
 
       <h3 data-i18n="limitsTitle">Чего модель не видит</h3>
       <dl class="limits">
         <div><dt data-i18n="limit1">Кубки и суперкубки стран</dt><dd data-i18n="limit1Text">Самих матчей в источнике нет, трофеи учтены.</dd></div>
         <div><dt data-i18n="limit2">Силу соперников</dt><dd data-i18n="limit2Text">Гол в Бундеслиге и гол в Лиге чемпионов весят одинаково.</dd></div>
-        <div><dt data-i18n="limit3">Споры об xG</dt><dd data-i18n="limit3Text">Для Кейна в Бундеслиге PitchAPI даёт npxG 18,2, а Understat 21,2.</dd></div>
+        <div data-only="ball"><dt data-i18n="limit3">Споры об xG</dt><dd data-i18n="limit3Text">Для Кейна в Бундеслиге PitchAPI даёт npxG 18,2, а Understat 21,2.</dd></div>
+        <div data-only="compare"><dt data-i18n="limit3">Споры об xG</dt><dd data-i18n="limit3Apart">Разные источники считают ожидаемые голы по-разному, я беру цифры PitchAPI.</dd></div>
         <div><dt data-i18n="limit4">Оборону всерьёз</dt><dd data-i18n="limit4Text">Отборы и подборы ничего не говорят о прессинге.</dd></div>
-        <div><dt data-i18n="limit5">Отрыв лидеров</dt><dd data-i18n="limit5Text">На самом верху места среди нападающих почти не различаются, поэтому есть отдельная проверка по величине показателя.</dd></div>
-        <div><dt data-i18n="limit6">Симпатии голосующих</dt><dd data-i18n="limit6Text">Репутация игрока в модель не входит.</dd></div>
+        <div><dt data-i18n="limit5">Отрыв лидеров</dt><dd data-i18n="limit5Text">На самом верху места среди игроков почти не различаются, поэтому есть отдельная проверка по величине показателя.</dd></div>
+        <div data-only="ball"><dt data-i18n="limit6">Симпатии голосующих</dt><dd data-i18n="limit6Text">Репутация игрока в модель не входит.</dd></div>
+        <div data-only="compare"><dt data-i18n="limit6Apart">Репутацию</dt><dd data-i18n="limit6TextApart">Известность и прошлые заслуги игрока на балл не влияют.</dd></div>
       </dl>
 
       <h3 data-i18n="dataTitle">Откуда данные</h3>
       <ul class="sources-list">
         <li data-i18n="data1">Матчи 2025/26 из <a href="https://pitchapi.dev">PitchAPI</a>. Там же удары и касания мяча.</li>
-        <li data-i18n="data2">Прошлые сезоны: статистика FBref по пяти лигам из
+        <li data-only="ball" data-i18n="data2">Прошлые сезоны: статистика FBref по пяти лигам из
           <a href="https://www.kaggle.com/datasets/emrey3lmaz/top-5-league-football-player-stats-2017-2025">открытого набора на Kaggle</a>.</li>
-        <li data-i18n="data3">Нападающим в 2025/26 считается тот, кто не меньше половины матчей в старте играл на острие или
-          на фланге атаки. Для прошлых сезонов позиция взята из FBref.</li>
-        <li data-i18n="data4">Трофеи, голосования и профили игроков заполнены вручную, у каждой строки есть ссылка в репозитории.</li>
+        <li data-i18n="data3">Позиция в 2025/26 определяется по месту в стартовой расстановке. Нападающим считается тот, кто не
+          меньше половины матчей в старте играл на острие или на фланге атаки, остальные делятся на полузащитников и
+          защитников по большинству матчей. Для прошлых сезонов позиция взята из FBref.</li>
+        <li data-only="ball" data-i18n="data4">Голосования, личные призы, победители турниров и два подробных профиля заполнены вручную, у каждой строки
+          есть ссылка в репозитории. Командный трофей получает каждый, кто выходил на поле за победителя. Кубок Африки
+          засчитан игрокам Сенегала, сыгравшим на чемпионате мира: самих матчей Кубка в данных нет.</li>
+        <li data-only="compare" data-i18n="data4Apart">Победители турниров, бомбардирские призы и два подробных профиля заполнены вручную, у каждой строки есть ссылка в репозитории. Командный трофей получает каждый, кто выходил на поле за победителя. Кубок Африки засчитан игрокам Сенегала, сыгравшим на чемпионате мира: самих матчей Кубка в данных нет.</li>
       </ul>
     </div>
   </section>
@@ -319,8 +342,8 @@
       <div class="profiles" id="profiles"></div>
     </div>
     <div data-panel="numbers" hidden>
-      <p data-i18n="numbersText">Чемпионат, еврокубки и чемпионат мира вместе. Полоски идут от середины: у Кейна влево,
-        у Мбаппе вправо. Кто в строке лучше, у того число и полоска ярче.</p>
+      <p data-i18n="numbersText">Чемпионат, еврокубки и чемпионат мира вместе. Полоски идут от середины: <span data-name="kane">Кейн</span> слева,
+        <span data-name="mbappe">Мбаппе</span> справа. Кто в строке лучше, у того число и полоска ярче.</p>
       <div class="numbers" id="numbers"></div>
     </div>
     <div data-panel="heat" hidden>
@@ -337,10 +360,24 @@
   </div>
 </dialog>
 
+<dialog class="sheet picker" id="picker" aria-labelledby="pick-title">
+  <div class="sheet-head">
+    <h2 id="pick-title"></h2>
+    <button type="button" class="close" id="pick-close" data-i18n="close">Закрыть</button>
+    <input type="search" id="pick-search" autocomplete="off" aria-label="Найти игрока" data-i18n-label="pickLabel">
+  </div>
+  <div class="sheet-body">
+    <p id="pick-note" aria-live="polite"></p>
+    <ul class="pick-list" id="pick-list"></ul>
+  </div>
+</dialog>
+
 <div class="tip" id="tip" role="tooltip" hidden></div>
 <noscript><p class="noscript">Без JavaScript цифры и графики не отрисуются.</p></noscript>
 <script src="data.js"></script>
+<script src="pool.js"></script>
+<script src="pair.js"></script>
 <script src="en.js"></script>
-<script src="app.js"></script>
+<script src="boot.js"></script>
 </body>
 </html>
