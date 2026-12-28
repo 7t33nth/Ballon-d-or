@@ -80,7 +80,7 @@ window.EN = {
   "data2": "Past seasons: FBref stats for the five leagues from an <a href=\"https://www.kaggle.com/datasets/emrey3lmaz/top-5-league-football-player-stats-2017-2025\">open dataset on Kaggle</a>.",
   "data3": "The position in 2025/26 comes from the starting line-ups. A forward is someone who started at least half of their matches up front or on the wing of the attack; the rest are midfielders or defenders by majority. A forward who mostly started wide is a winger, the others are centre-forwards. Defenders are split into full-backs and centre-backs the same way. Past seasons use the FBref position, which has only three groups.",
   "data4": "Votes, individual prizes, competition winners and two detailed profiles are filled in by hand, each row with a link in the repository. A team trophy goes to everyone who played for the winner. The Africa Cup of Nations is credited to Senegal players who appeared at the World Cup, because the Cup matches are not in the data.",
-  "footer": "<a href=\"https://github.com/7t33nth/Ballon-d-or\">Code and data on GitHub</a>. A non-commercial study project, not connected to France Football.",
+  "footer": "<a href=\"https://github.com/7t33nth/Sofist\">Code and data on GitHub</a>. A non-commercial study project, not connected to France Football.",
   "close": "Close",
   "tabProfile": "Profiles",
   "tabNumbers": "Season numbers",
