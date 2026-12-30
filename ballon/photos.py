@@ -17,7 +17,7 @@ import time
 import pandas as pd
 import requests
 
-from . import config
+from . import config, data
 
 API = "https://en.wikipedia.org/w/api.php"
 HEADERS = {"User-Agent": "sofist-model/1.0 (student project)"}
@@ -26,6 +26,8 @@ PAUSE = 10.0
 # так называются статьи, если однофамильцев несколько
 SUFFIXES = ("", " (footballer)")
 THUMB_WIDTH = 500
+# статья с таким названием о другом футболисте, а год рождения сверить не с чем
+NAMESAKES = {"p_2mZkzB"}  # Андрес Лопес из «Севильи»: в Википедии эквадорец 1993 года
 CACHE = config.CACHE / "photos.json"
 OUT = config.DATA / "reference" / "photos.csv"
 COLUMNS = ["player_id", "player", "thumb", "page", "author", "license", "license_url"]
@@ -62,16 +64,30 @@ def ask(session: requests.Session, cache: dict, offline: bool = False, **params)
     return answers
 
 
-def is_footballer(description: str) -> bool:
-    """Статья о футболисте, который мог играть в этом сезоне."""
+def is_footballer(description: str, years: set[int] = frozenset()) -> bool:
+    """Статья о футболисте, который мог играть в этом сезоне.
+
+    years - годы рождения игрока с этим именем из прошлых сезонов: если статья
+    называет другой год, она о тёзке.
+    """
     text = description.lower()
     if "football" not in text or "american football" in text:
         return False
     born = re.search(r"born (\d{4})", text)
-    return not born or int(born.group(1)) >= 1980
+    if not born:
+        return True
+    year = int(born.group(1))
+    return year >= 1980 and (not years or any(abs(year - own) <= 1 for own in years))
 
 
-def page_images(answers: list[dict]) -> dict[str, str]:
+def birth_years() -> dict[str, set[int]]:
+    """Имя -> годы рождения из таблицы прошлых сезонов."""
+    history = pd.read_csv(config.DATA / "history" / "players.csv", usecols=["player", "born"]).dropna()
+    names = history["player"].map(data.normalize_name)
+    return {name: set(own.astype(int)) for name, own in history["born"].groupby(names)}
+
+
+def page_images(answers: list[dict], years: dict[str, set[int]] | None = None) -> dict[str, str]:
     """Название, которое спрашивали, -> файл главного фото (если это футболист)."""
     renamed, pages = {}, {}
     for answer in answers:
@@ -85,14 +101,18 @@ def page_images(answers: list[dict]) -> dict[str, str]:
         for _ in range(3):
             title = renamed.get(title, title)
         page = pages.get(title, {})
-        if page.get("pageimage") and is_footballer(page.get("description", "")):
+        own = (years or {}).get(asked, frozenset())
+        if page.get("pageimage") and is_footballer(page.get("description", ""), own):
             result[asked] = page["pageimage"]
     return result
 
 
 def plain(value: str) -> str:
     """Имя автора приходит кусочком HTML."""
-    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", value)).split())
+    text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", value)).split())
+    # подпись участника вместе с датой и задвоенное «Unknown author» из шаблона
+    text = re.sub(r"^-- ?| \( talk \) \d\d:\d\d, \d+ \w+ \d{4} \(UTC\)$", "", text)
+    return re.sub(r"^(Unknown author) ?\1$", r"\1", text)
 
 
 def licence(info: dict) -> dict | None:
@@ -119,6 +139,10 @@ def main() -> None:
     from . import everyone  # расчёт нужен только здесь, чтобы взять список игроков
 
     players = everyone.field_players(config.CURRENT_SEASON)["player"]
+    # у тёзок в самом сезоне статья по имени не говорит, о ком из двоих она
+    names = players.map(data.normalize_name)
+    players = players[~names.duplicated(keep=False) & ~players.index.isin(NAMESAKES)]
+    known = birth_years()
     session = requests.Session()
     offline = "--cached" in sys.argv
     cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
@@ -129,7 +153,8 @@ def main() -> None:
         for batch in batches(sorted(left)):
             answers = ask(session, cache, offline, titles="|".join(batch), redirects=1,
                           prop="pageimages|description", piprop="name", pilicense="free", pilimit=BATCH)
-            files.update({left[t]: name for t, name in page_images(answers).items() if t in left})
+            years = {t: known.get(data.normalize_name(players[pid]), frozenset()) for t, pid in left.items()}
+            files.update({left[t]: name for t, name in page_images(answers, years).items() if t in left})
             print(f"фото найдено: {len(files)} из {len(players)}", flush=True)
 
     details: dict[str, dict] = {}

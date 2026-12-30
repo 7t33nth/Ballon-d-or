@@ -212,6 +212,20 @@ def write_script(path, text: str) -> None:
     path.write_text(text + "\n", encoding="utf-8")
 
 
+def mark_namesakes(players: list[dict]) -> None:
+    """Страница различает игроков по имени, поэтому у тёзок к имени добавляется клуб.
+
+    Имя без уточнения остаётся у того, кто стоит в списке раньше, то есть играл больше.
+    """
+    seen = set()
+    for player in players:
+        key = data.normalize_name(player["name"])
+        if key in seen:
+            player["short"] = f"{player['name']}, {player['team']}"
+            player["name"] = f"{player['name']} ({player['team']})"
+        seen.add(key)
+
+
 def add_photos(players: list[dict]) -> None:
     """Ссылки на фото с Викисклада из data/reference/photos.csv (см. ballon/photos.py)."""
     path = config.DATA / "reference" / "photos.csv"
@@ -312,6 +326,7 @@ def build() -> dict:
     for player in pool_data["players"]:
         player["short"] = shorts.get(data.normalize_name(player["name"]), player["name"])
     add_photos(pool_data["players"])
+    mark_namesakes(pool_data["players"])
     pool_data["honourTitles"] = HONOUR_TITLES
     pool_data["competitionTitles"] = COMPETITION_TITLES
     folder = SITE / "players"

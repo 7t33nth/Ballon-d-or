@@ -270,7 +270,8 @@ function facts(list, rows) {
 }
 
 const initials = (name) => {
-  const parts = name.split(" ");
+  // у тёзки после имени в скобках клуб, в инициалы он не идёт
+  const parts = name.replace(/ \(.*\)$/, "").split(" ");
   return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
 };
 
@@ -333,6 +334,10 @@ function renderPlayers() {
     el("strong", { id: `score-${key}`, text: num(total(own)) }, score);
     el("span", { text: L("из 100", "out of 100") }, score);
   });
+  // лицензии Creative Commons просят отмечать изменения, а рамка карточки режет кадр
+  if ($("credits").childElementCount) {
+    el("p", { text: L("На странице кадры подрезаны под размер карточки.", "Photos are cropped to fit the cards.") }, $("credits"));
+  }
 }
 
 // --- выбор игроков ---------------------------------------------------------
