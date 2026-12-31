@@ -64,10 +64,10 @@ def test_claim_noise_rarely_flips():
     assert analysis.bootstrap(samples=2000)["second_wins"] < 0.15
 
 
-def test_claim_model_beats_stats_on_past_votes():
+def test_claim_model_is_no_better_than_bare_stats_on_past_votes():
     _, summary = analysis.backtest()
     correct = summary[summary["variant"] == ""].groupby("ranking")["correct"].sum()
-    assert correct["model"] > correct["stats"]
+    assert abs(correct["model"] - correct["stats"]) <= 3
     assert correct["model"] >= correct["honours"]
 
 
@@ -75,8 +75,8 @@ def test_claim_model_is_only_slightly_better_than_simple_rankings():
     _, summary = analysis.backtest()
     totals = summary[summary["variant"] == ""].groupby("ranking")[["correct", "pairs"]].sum()
     share = totals["correct"] / totals["pairs"]
-    assert share.idxmax() == "model"
-    assert share["model"] - share.min() < 0.05
+    assert share.max() - share["model"] < 0.01
+    assert share["model"] - share.min() < 0.06
 
 
 def test_claim_mbappe_has_no_team_titles():

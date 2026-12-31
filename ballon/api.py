@@ -17,6 +17,14 @@ class ApiError(RuntimeError):
     pass
 
 
+class NotFound(ApiError):
+    """У источника этого нет (HTTP 404)."""
+
+
+# свежий матч источник может досчитывать: столько дней отсутствие перепроверяется
+MISSING_RETRY_DAYS = 7
+
+
 class QuotaExceeded(ApiError):
     """Дневная квота кончается. Скачанное лежит в кэше, запуск можно повторить позже."""
 
@@ -56,7 +64,19 @@ class PitchAPI:
             with gzip.open(cached, "rt", encoding="utf-8") as fh:
                 return json.load(fh)
 
-        data = self._request(path)
+        # отметка «нет в источнике» хранит время первой попытки, чтобы не спрашивать вечно
+        missing = cached.with_suffix(".missing")
+        first = float(missing.read_text()) if missing.exists() else None
+        if use_cache and first is not None and time.time() - first > MISSING_RETRY_DAYS * 86400:
+            raise NotFound(f"{path}: нет в источнике")
+        try:
+            data = self._request(path)
+        except NotFound:
+            cached.parent.mkdir(parents=True, exist_ok=True)
+            if first is None:
+                missing.write_text(str(time.time()))
+            raise
+        missing.unlink(missing_ok=True)
         cached.parent.mkdir(parents=True, exist_ok=True)
         tmp = cached.with_suffix(f".{threading.get_ident()}.tmp")
         with gzip.open(tmp, "wt", encoding="utf-8") as fh:
@@ -101,6 +121,8 @@ class PitchAPI:
                 if response.status_code == 200:
                     return response.json()["data"]
                 problem = f"HTTP {response.status_code}"
+                if response.status_code == 404:
+                    raise NotFound(f"{url}: {problem}")
                 if response.status_code not in RETRY_STATUSES:
                     raise ApiError(f"{url}: {problem}")
                 retry_after = response.headers.get("Retry-After")

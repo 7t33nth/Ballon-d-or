@@ -26,6 +26,7 @@ WORLD_CUP_ID = "l_1XLtP0"
 # PitchAPI отдаёт только 2025/26 и новее, прошлые сезоны берутся из history.py.
 SEASONS = {"2025-26": {"club": "2025/2026", "world_cup": "2026"}}
 CURRENT_SEASON = "2025-26"
+FULL_ROUNDS = 34            # со стольких туров сезон считается полным для порогов по минутам
 
 KANE = "p_4SOI8C"
 MBAPPE = "p_217YMB"

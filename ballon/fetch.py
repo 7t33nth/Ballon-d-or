@@ -11,7 +11,10 @@ import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from . import config
-from .api import ApiError, PitchAPI, QuotaExceeded
+from .api import ApiError, NotFound, PitchAPI, QuotaExceeded
+
+# всё, что читает ballon.aggregate по каждому матчу
+PARTS = ("players", "events", "lineups", "shots", "heatmaps", "advanced", "advanced/players")
 
 
 def match_list(api: PitchAPI, competition_id: str, api_season: str, refresh: bool) -> list[dict]:
@@ -33,9 +36,9 @@ def season_matches(api: PitchAPI, season: str, refresh: bool = False) -> list[di
 
 
 def fetch_season(api: PitchAPI, season: str, workers: int = 8) -> list[str]:
-    """Кладёт в кэш статистику игроков, события и составы каждого матча. Возвращает ошибки."""
+    """Кладёт в кэш всё по каждому матчу; уже скачанное не запрашивается. Возвращает ошибки."""
     matches = season_matches(api, season, refresh=True)
-    paths = [f"matches/{m['id']}/{part}" for m in matches for part in ("players", "events", "lineups")]
+    paths = [f"matches/{m['id']}/{part}" for m in matches for part in PARTS]
     print(f"{season}: {len(matches)} матчей, {len(paths)} запросов (кэш не тратит квоту)")
 
     errors = []
@@ -47,6 +50,8 @@ def fetch_season(api: PitchAPI, season: str, workers: int = 8) -> list[str]:
             except QuotaExceeded:
                 pool.shutdown(cancel_futures=True)
                 raise
+            except NotFound:
+                pass  # у источника этого нет, расчёт обойдётся
             except ApiError as err:
                 errors.append(str(err))
             if done % 500 == 0 or done == len(paths):

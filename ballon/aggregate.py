@@ -8,7 +8,10 @@
     roles.csv        сколько раз игрок выходил в старте и сколько раз в нападении;
     appearances.csv  матчи нападающих по отдельности (пул и бутстрэп);
     shots.csv        удары нападающих из appearances.csv;
-    heatmaps.csv     где они касались мяча: сетка поля 16 на 12.
+    heatmaps.csv     где они касались мяча: сетка поля 16 на 12;
+    possession.csv   пасы, продвижение и потери в тех же матчах;
+    defence.csv      выигранные верховые единоборства и обводки соперника;
+    team_possession.csv  доля владения мячом и прессинг (PPDA) команд.
 
 python -m ballon.aggregate --details пересобирает только два последних файла.
 """
@@ -190,11 +193,18 @@ def positions(roles: pd.DataFrame) -> pd.Series:
     return result
 
 
-def stored_ids(totals: pd.DataFrame, roles: pd.DataFrame) -> set[str]:
+def season_share(matches: pd.DataFrame) -> float:
+    """Какая часть полного сезона сыграна: по числу туров чемпионатов."""
+    league = matches[matches["competition"].isin(config.LEAGUES.values())]
+    games = pd.concat([league["home_id"], league["away_id"]]).value_counts()
+    return min(1.0, float(games.median()) / config.FULL_ROUNDS) if len(games) else 0.0
+
+
+def stored_ids(totals: pd.DataFrame, roles: pd.DataFrame, share: float = 1.0) -> set[str]:
     """Чьи матчи хранятся по отдельности: все полевые игроки с достаточным временем."""
     league = totals[totals["competition"].isin(config.LEAGUES.values())]
     minutes = league.groupby("player_id")["minutes"].sum()
-    enough = set(minutes[minutes >= config.STORE_MIN_MINUTES].index)
+    enough = set(minutes[minutes >= config.STORE_MIN_MINUTES * share].index)
     field = set(positions(roles).loc[lambda s: s != "G"].index)
     return (enough & field) | set(config.SUBJECTS)
 
@@ -270,7 +280,69 @@ def player_details(api: PitchAPI, appearances: pd.DataFrame) -> tuple[pd.DataFra
     return frame.sort_values(["player_id", "match_id", "minute"]), pd.DataFrame(heatmap_rows)
 
 
+def match_possession(data: dict, players: set[str]) -> list[dict]:
+    """Владение и продвижение нужных игроков в одном матче."""
+    rows = []
+    for entry in data["players"]:
+        if entry["player"]["id"] not in players:
+            continue
+        passing, carrying = entry["passing"], entry["carrying"]
+        rows.append({
+            "player_id": entry["player"]["id"],
+            "passes": passing["passes"],
+            "passes_cmp": round(passing["passes"] * (passing["pass_accuracy"] or 0) / 100),
+            "prog_passes": passing["progressive_passes"],
+            "prog_carries": carrying["progressive_carries"],
+            "lost": carrying["miscontrols"] + carrying["dispossessed"],
+            "actions": entry["actions"],
+            "vaep": round(entry["possession_value"]["vaep_total"], 4),
+        })
+    return rows
+
+
+# ключ PitchAPI -> колонка, для defence.csv; блоки и выносы уже есть в appearances.csv
+DEFENCE_STATS = {
+    "aerials_won": "aerials_won",
+    "dribbled_past": "dribbled_past",
+}
+
+
+def match_defence(data: list[dict], players: set[str]) -> list[dict]:
+    """Оборонительные действия нужных игроков в одном матче."""
+    rows = []
+    for entry in data:
+        if entry["player"]["id"] not in players:
+            continue
+        values = {item["key"]: item["stat"].get("value", 0)
+                  for group in entry["stats"] for item in group["stats"].values()}
+        rows.append({"player_id": entry["player"]["id"],
+                     **{column: values.get(key) or 0 for key, column in DEFENCE_STATS.items()}})
+    return rows
+
+
+def write_possession(api: PitchAPI, appearances: pd.DataFrame, out) -> None:
+    players, teams, defence = [], [], []
+    for match_id, rows in appearances.groupby("match_id", sort=True):
+        own = match_defence(api.get(f"matches/{match_id}/players"), set(rows["player_id"]))
+        defence += [{"match_id": match_id, **row} for row in own]
+        try:
+            own = match_possession(api.get(f"matches/{match_id}/advanced/players"), set(rows["player_id"]))
+            players += [{"match_id": match_id, **row} for row in own]
+            for side in api.get(f"matches/{match_id}/advanced")["teams"]:
+                teams.append({"match_id": match_id, "team_id": side["team"]["id"],
+                              "possession": side["territory"]["possession_pct"],
+                              "ppda": side["defending"]["ppda"]})
+        except QuotaExceeded:
+            raise
+        except ApiError:
+            continue  # для этого матча источник расширенную статистику не считает
+    pd.DataFrame(players).to_csv(out / "possession.csv", index=False)
+    pd.DataFrame(teams).to_csv(out / "team_possession.csv", index=False)
+    pd.DataFrame(defence).to_csv(out / "defence.csv", index=False)
+
+
 def write_details(api: PitchAPI, appearances: pd.DataFrame, out) -> None:
+    write_possession(api, appearances, out)
     shots, heatmaps = player_details(api, appearances)
     shots.to_csv(out / "shots.csv", index=False)
     heatmaps.to_csv(out / "heatmaps.csv", index=False)
@@ -289,7 +361,7 @@ def main(season: str = config.CURRENT_SEASON, details_only: bool = False) -> Non
     matches, appearances = read_season(api, season)
     totals = season_totals(appearances)
     roles = read_roles(api, list(matches["match_id"]))
-    keep = appearances["player_id"].isin(stored_ids(totals, roles))
+    keep = appearances["player_id"].isin(stored_ids(totals, roles, season_share(matches)))
 
     matches.to_csv(out / "matches.csv", index=False)
     totals.to_csv(out / "players.csv", index=False)
@@ -300,4 +372,4 @@ def main(season: str = config.CURRENT_SEASON, details_only: bool = False) -> Non
 
 
 if __name__ == "__main__":
-    main(details_only="--details" in sys.argv[1:])
+    main(*[a for a in sys.argv[1:] if a != "--details"], details_only="--details" in sys.argv[1:])

@@ -1,26 +1,27 @@
-"""Расчёт: метрики на 90 минут, перцентили, семь блоков и итог из 100."""
+"""Расчёт: метрики на 90 минут, оценки против игроков своей позиции, восемь блоков и итог из 100."""
 from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
 
 WEIGHTS = {
-    "Result": 18,
-    "Creation": 14,
-    "Finishing": 9,
-    "Volume": 4,
+    "Result": 17,
+    "Creation": 13,
+    "Finishing": 8,
+    "Volume": 3,
     "Defence": 5,
+    "Possession": 4,
     "Team": 30,
     "FairPlay": 20,
 }
-STAT_BLOCKS = ["Result", "Creation", "Finishing", "Volume", "Defence"]
+STAT_BLOCKS = ["Result", "Creation", "Finishing", "Volume", "Defence", "Possession"]
 # у всех позиций те же три критерия 50/30/20, но статистика поделена по-своему
 _STATS = {
-    "CF": (18, 14, 9, 4, 5),
-    "W": (15, 19, 7, 4, 5),
-    "M": (10, 17, 3, 2, 18),
-    "FB": (6, 15, 1, 2, 26),
-    "CB": (4, 8, 1, 1, 36),
+    "CF": (17, 13, 8, 3, 5, 4),
+    "W": (13, 17, 6, 4, 4, 6),
+    "M": (8, 13, 2, 1, 14, 12),
+    "FB": (5, 12, 1, 2, 22, 8),
+    "CB": (3, 7, 1, 1, 30, 8),
 }
 CURRENT_POSITIONS = list(_STATS)
 POSITION_WEIGHTS = {
@@ -37,11 +38,13 @@ BLOCK_METRICS = {
     "Creation": ["xa_p90", "chances_p90"],
     "Finishing": ["conversion", "overperformance"],
     "Volume": ["shots_p90"],
-    "Defence": ["tackles_int_p90", "recoveries_p90"],
+    "Defence": ["tackles_int_p90", "recoveries_p90", "block_clear_p90", "aerials_won_p90", "tackle_share",
+                "team_ppda"],
+    "Possession": ["progression_p90", "passes_p90", "retention"],
     "FairPlay": ["discipline_p90"],
 }
 METRICS = [metric for names in BLOCK_METRICS.values() for metric in names]
-LOWER_IS_BETTER = {"discipline_p90"}
+LOWER_IS_BETTER = {"discipline_p90", "team_ppda"}
 YELLOW_AS_FOULS = 3
 RED_AS_FOULS = 9
 
@@ -57,7 +60,7 @@ class Options:
     team_share: bool = False                     # доля от суммы вместо доли от лучшего
     minor_honours: bool = False
     individual_honours: bool = True
-    by_value: bool = False                       # шкала по величине, а не по месту в пуле
+    by_value: bool = False                       # только по величине, без учёта места в пуле
 
 
 def metrics(table: pd.DataFrame, options: Options = Options()) -> pd.DataFrame:
@@ -68,7 +71,8 @@ def metrics(table: pd.DataFrame, options: Options = Options()) -> pd.DataFrame:
         goals, assists = table["npxg"], table["xa"]
     else:
         goals, assists = table["goals"] - table["pen_goals"], table["assists"]
-    shots = np.maximum(table["shots"] - table["pens_taken"], np.ceil(goals))
+    # после поправок голы дробные, поэтому без округления вверх
+    shots = np.maximum(table["shots"] - table["pens_taken"], goals)
     actions = table["tackles"] + table["interceptions"]
     offences = table["fouls"] + YELLOW_AS_FOULS * table["yellow"] + RED_AS_FOULS * table["red"]
 
@@ -85,7 +89,19 @@ def metrics(table: pd.DataFrame, options: Options = Options()) -> pd.DataFrame:
         result["discipline_p90"] = offences / actions.clip(lower=1)
     else:
         result["discipline_p90"] = offences * per90
-    return result.fillna(0)
+    result["block_clear_p90"] = (table["blocks"] + table["clearances"]) * per90
+    result["aerials_won_p90"] = table["aerials_won"] * per90
+    # доля отборов среди эпизодов, где соперник шёл в обыгрыш
+    faced = table["tackles"] + table["dribbled_past"]
+    result["tackle_share"] = table["tackles"] / faced.where(faced > 0)
+    result["progression_p90"] = (table["prog_passes"] + table["prog_carries"]) * per90
+    result["passes_p90"] = table["passes_cmp"] * per90
+    result["retention"] = 1 - table["lost"] / table["actions"].where(table["actions"] > 0)
+    result = result.fillna(0)
+    # в прошлых сезонах прессинга нет: колонка остаётся пустой и в блок не входит
+    ppda = table["ppda_minutes"] if "ppda_minutes" in table else np.nan
+    result["team_ppda"] = ppda / minutes
+    return result
 
 
 def percentile(pool, values) -> np.ndarray:
@@ -110,11 +126,19 @@ def value_scale(pool, values) -> np.ndarray:
     return np.clip(100 * (np.asarray(values, dtype=float) - low) / (high - low), 0, 100)
 
 
+def blend_scale(pool, values) -> np.ndarray:
+    """Пополам место в пуле и величина: место само по себе почти стирает отрыв лидеров."""
+    return (percentile(pool, values) + value_scale(pool, values)) / 2
+
+
 def metric_scores(pool: pd.DataFrame, players: pd.DataFrame, by_value: bool = False) -> pd.DataFrame:
     """Метрики игроков в шкале 0-100 относительно пула. 100 всегда значит «лучше»."""
-    scale = value_scale if by_value else percentile
+    scale = value_scale if by_value else blend_scale
     result = pd.DataFrame(index=players.index)
     for name in METRICS:
+        if pool[name].isna().all():
+            result[name] = np.nan
+            continue
         sign = -1 if name in LOWER_IS_BETTER else 1
         result[name] = scale(sign * pool[name], sign * players[name])
     return result

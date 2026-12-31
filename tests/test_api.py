@@ -4,6 +4,7 @@ import json
 import pytest
 import requests
 
+from ballon import api
 from ballon.api import ApiError, PitchAPI, QuotaExceeded
 
 
@@ -181,3 +182,25 @@ def test_empty_api_key_adds_no_header(tmp_path):
 
     api.get("films/1")
     assert "X-API-KEY" not in session.headers
+
+
+def test_missing_resource_is_not_requested_forever(tmp_path, monkeypatch):
+    calls = []
+
+    class Gone:
+        headers: dict = {}
+
+        def get(self, url, timeout):
+            calls.append(url)
+            return type("Response", (), {"status_code": 404, "headers": {}})()
+
+    client = api.PitchAPI(tmp_path, api_key="x", session_factory=Gone, sleep=lambda _: None)
+    for _ in range(2):  # свежая отсутствующая запись перепроверяется
+        with pytest.raises(api.NotFound):
+            client.get("matches/m/advanced")
+    later = api.time.time() + 30 * 86400
+    monkeypatch.setattr(api.time, "time", lambda: later)
+    with pytest.raises(api.NotFound):
+        client.get("matches/m/advanced")
+
+    assert len(calls) == 2

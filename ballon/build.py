@@ -85,7 +85,8 @@ BLOCK_TITLES = {
     "Creation": ("Создание моментов", "xA и ключевые передачи на 90 минут"),
     "Finishing": ("Реализация", "конверсия ударов и голы сверх npxG"),
     "Volume": ("Объём ударов", "удары без пенальти на 90 минут"),
-    "Defence": ("Оборона", "отборы с перехватами и подборы на 90 минут"),
+    "Defence": ("Оборона", "отборы, подборы, блоки, верховая борьба и прессинг команды"),
+    "Possession": ("Владение", "продвижение мяча, точные пасы и потери"),
     "Team": ("Трофеи и награды", "очки за титулы и бомбардирские призы"),
     "FairPlay": ("Фейр-плей", "фолы и карточки на 90 минут, чем меньше, тем выше"),
 }
@@ -251,6 +252,23 @@ def write_ball_page() -> None:
     write_script(SITE / "kane-mbappe.html", page.replace(marker, '<body data-page="ball">').rstrip("\n"))
 
 
+def write_pool(season: str, root) -> None:
+    """Всё для сравнения любой пары за сезон: pool.js и матчи игроков в players/."""
+    pool_data = everyone.export(season)
+    shorts = {data.normalize_name(name): value for name, value in SHORT_NAMES.items()}
+    for player in pool_data["players"]:
+        player["short"] = shorts.get(data.normalize_name(player["name"]), player["name"])
+    add_photos(pool_data["players"])
+    mark_namesakes(pool_data["players"])
+    pool_data["honourTitles"] = HONOUR_TITLES
+    pool_data["competitionTitles"] = COMPETITION_TITLES
+    folder = root / "players"
+    folder.mkdir(parents=True, exist_ok=True)
+    for number, chunk in enumerate(pool_data.pop("chunks")):
+        write_script(folder / f"{number}.js", f"Object.assign(window.CHUNKS, {to_json(chunk)});")
+    write_script(root / "pool.js", f"window.POOL = {to_json(pool_data)};")
+
+
 def build() -> dict:
     season = config.CURRENT_SEASON
     blocks = analysis.evaluate(season)
@@ -321,19 +339,7 @@ def build() -> dict:
     SITE.mkdir(exist_ok=True)
     payload = json.dumps(site_data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     (SITE / "data.js").write_text(f"window.DATA = {payload};\n", encoding="utf-8")
-    pool_data = everyone.export(season)
-    shorts = {data.normalize_name(name): value for name, value in SHORT_NAMES.items()}
-    for player in pool_data["players"]:
-        player["short"] = shorts.get(data.normalize_name(player["name"]), player["name"])
-    add_photos(pool_data["players"])
-    mark_namesakes(pool_data["players"])
-    pool_data["honourTitles"] = HONOUR_TITLES
-    pool_data["competitionTitles"] = COMPETITION_TITLES
-    folder = SITE / "players"
-    folder.mkdir(parents=True, exist_ok=True)
-    for number, chunk in enumerate(pool_data.pop("chunks")):
-        write_script(folder / f"{number}.js", f"Object.assign(window.CHUNKS, {to_json(chunk)});")
-    write_script(SITE / "pool.js", f"window.POOL = {to_json(pool_data)};")
+    write_pool(season, SITE)
     write_ball_page()
     return site_data
 

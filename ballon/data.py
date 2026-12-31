@@ -11,7 +11,12 @@ COUNTS = [
     "minutes", "goals", "assists", "pen_goals", "pens_taken", "shots", "xg", "npxg", "xa",
     "chances_created", "tackles", "interceptions", "recoveries", "fouls", "yellow", "red",
 ]
-
+# пасы, продвижение и оборона: нужны расчёту, в суммах на сайте не все
+EXTRA = [
+    "blocks", "clearances", "passes_cmp", "prog_passes", "prog_carries", "lost", "actions",
+    "aerials_won", "dribbled_past", "ppda_minutes",
+]
+SCORING = [*COUNTS, *EXTRA]
 
 FBREF_POSITIONS = {"FW": "F", "MF": "M", "DF": "D", "GK": "G"}
 
@@ -63,7 +68,7 @@ def current_players(
 
     if competitions is not None:
         apps = apps[apps["competition"].isin(competitions)]
-    table = apps.groupby("player_id")[COUNTS].sum()
+    table = apps.groupby("player_id")[SCORING].sum()
     table["matches"] = apps.groupby("player_id").size()
 
     league = totals[totals["competition"].isin(config.LEAGUES.values())]
@@ -76,12 +81,26 @@ def current_players(
 
 
 def current_appearances(season: str = config.CURRENT_SEASON) -> pd.DataFrame:
-    """Матчи нападающих по отдельности."""
-    path = config.RAW / season / "appearances.csv"
-    apps = read_csv(path, ["match_id", "player_id", "competition", *COUNTS])
+    """Матчи нападающих по отдельности, вместе с пасами, обороной и прессингом команды."""
+    folder = config.RAW / season
+    path = folder / "appearances.csv"
+    apps = read_csv(path, ["match_id", "player_id", "team_id", "competition", *COUNTS])
     if apps.duplicated(["match_id", "player_id"]).any():
         raise DataError(f"{path}: игрок дважды записан в одном матче")
-    return check_counts(apps, path.name)
+    check_counts(apps, path.name)
+
+    keys = ["match_id", "player_id"]
+    possession = ["passes_cmp", "prog_passes", "prog_carries", "lost", "actions"]
+    for name, columns in (("possession.csv", possession), ("defence.csv", ["aerials_won", "dribbled_past"])):
+        extra = read_csv(folder / name, [*keys, *columns])
+        apps = apps.merge(extra[[*keys, *columns]], on=keys, how="left")
+        apps[columns] = apps[columns].fillna(0)  # пары матчей расширенной статистики в источнике нет
+    teams = read_csv(folder / "team_possession.csv", ["match_id", "team_id", "possession", "ppda"])
+    apps = apps.merge(teams, on=["match_id", "team_id"], how="left")
+    apps["possession"] = apps["possession"].fillna(50)
+    # PPDA команды, взвешенный по минутам: после суммы делится на минуты игрока
+    apps["ppda_minutes"] = apps["ppda"].fillna(apps["ppda"].median()) * apps["minutes"]
+    return apps
 
 
 def past_players(season: str) -> pd.DataFrame:
@@ -92,13 +111,20 @@ def past_players(season: str) -> pd.DataFrame:
     if raw.empty:
         raise DataError(f"{path}: нет сезона {season}")
     check_counts(raw, path.name)
+    keys = ["season", "player", "born"]
+    extra = read_csv(config.DATA / "history" / "extra.csv", ["season", "player"])
+    extra = extra[extra["season"] == season].groupby(keys, dropna=False).sum(numeric_only=True)
 
     # один игрок в двух клубах за сезон - две строки
     raw = raw.assign(born=raw["born"].fillna(0)).sort_values("minutes", ascending=False)
+    extra = extra.reset_index().fillna({"born": 0}).drop(columns="season")
+    added = [column for column in EXTRA if column != "ppda_minutes"]  # прессинга в наборе нет
     grouped = raw.groupby(["player", "born"], sort=False)
     table = grouped[COUNTS].sum()
     table["position"] = grouped["position"].first()
     table = table.reset_index()
+    table = table.merge(extra, on=["player", "born"], how="left")
+    table[added] = table[added].fillna(0)
     table["league_minutes"] = table["minutes"]
     table["position"] = table["position"].str.split(",").str[0].map(FBREF_POSITIONS)
     table["forward"] = table["position"] == "F"

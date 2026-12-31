@@ -8,7 +8,7 @@ from dataclasses import asdict
 
 import pandas as pd
 
-from . import analysis, config, data, honours, model
+from . import adjust, analysis, config, data, honours, model
 
 # развилки расчёта, которые меняют игровые блоки; трофейные считаются из очков
 CHUNKS = 64    # матчи игроков лежат в стольких файлах, страница берёт только нужные
@@ -121,11 +121,13 @@ def export(season: str = config.CURRENT_SEASON) -> dict:
     nations = totals[totals["competition"] == "World Cup"].drop_duplicates("player_id").set_index("player_id")
 
     folder = config.RAW / season
-    matches = data.current_appearances(season)
+    # для проверки случайности нужны матчи с поправками, для сумм на странице - настоящие цифры
+    matches = adjust.appearances(season)
     matches = matches[matches["player_id"].isin(table.index)]
+    raw = data.current_players(None, season)
     shots = data.read_csv(folder / "shots.csv", ["player_id", "x", "y", "xg", "situation", "goal", "body"])
     cells = data.read_csv(folder / "heatmaps.csv", ["player_id", "x", "y", "actions", "matches"])
-    by_match = {pid: frame[data.COUNTS].round(2).to_numpy().tolist()
+    by_match = {pid: frame[data.SCORING].round(2).to_numpy().tolist()
                 for pid, frame in matches.groupby("player_id")}
     by_shot = {pid: frame for pid, frame in shots.groupby("player_id")}
     by_cell = {pid: frame for pid, frame in cells.groupby("player_id")}
@@ -145,7 +147,7 @@ def export(season: str = config.CURRENT_SEASON) -> dict:
             "leagueMinutes": int(table.at[player_id, "league_minutes"]),
             "points": [float(result["points"][code][player_id]) for code in result["references"]],
             "blocks": [result["blocks"][code].loc[player_id].round(3).tolist() for code in STAT_VARIANTS],
-            "totals": table.loc[player_id, ["matches", *data.COUNTS]].astype(float).round(3).tolist(),
+            "totals": raw.loc[player_id, ["matches", *data.SCORING]].astype(float).round(3).tolist(),
             "honours": own[["honour", "competition", "tier", "source"]].to_numpy().tolist(),
             "chunk": number % CHUNKS,
         })
@@ -164,13 +166,16 @@ def export(season: str = config.CURRENT_SEASON) -> dict:
 
     options = model.Options()
     season_table = analysis._table(season, None)
-    pools, pool_names = {}, {}
+    pools, pool_names, shown = {}, {}, {}
     for position in model.CURRENT_POSITIONS:
         pool = model.metrics(analysis.position_pool(season_table, position, options.min_minutes))
         pools[position] = {name: sorted(pool[name].round(3).tolist()) for name in model.METRICS}
-        # имена в том же порядке, что и голы с передачами: под точкой на странице видно, кто это
-        ordered = pool["npga_p90"].round(3).sort_values(kind="stable")
-        pool_names[position] = season_table.loc[ordered.index, "player"].tolist()
+        # под точкой на странице видно, кто это; точки - настоящие цифры, без поправок
+        raw.attrs["share"] = season_table.attrs["share"]
+        own = model.metrics(analysis.position_pool(raw, position, options.min_minutes))
+        ordered = own["npga_p90"].round(3).sort_values(kind="stable")
+        shown[position] = ordered.tolist()
+        pool_names[position] = raw.loc[ordered.index, "player"].tolist()
     return {
         "variants": STAT_VARIANTS,
         "statBlocks": model.STAT_BLOCKS + ["FairPlay"],
@@ -178,7 +183,8 @@ def export(season: str = config.CURRENT_SEASON) -> dict:
         "references": list(result["references"].values()),
         "honourPoints": honours.WEIGHTS,
         "individual": sorted(honours.INDIVIDUAL),
-        "counts": data.COUNTS,
+        "counts": data.SCORING,
+        "shown": shown,
         "pool": pools,
         "poolNames": pool_names,
         "players": players,

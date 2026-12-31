@@ -5,7 +5,8 @@ from itertools import combinations
 import numpy as np
 import pandas as pd
 
-from . import config, data, honours, model
+from . import adjust, config, data, honours, model
+from .aggregate import season_share
 from .model import Options
 
 SUBJECTS = ["Harry Kane", "Kylian Mbappé"]
@@ -17,9 +18,12 @@ CLUB_ONLY = (*config.LEAGUES.values(), *config.EUROPE.values())
 
 @cache
 def _table(season: str, competitions: tuple[str, ...] | None) -> pd.DataFrame:
-    if season == config.CURRENT_SEASON:
-        return data.current_players(None if competitions is None else set(competitions))
-    return data.past_players(season)
+    if season not in config.SEASONS:
+        return data.past_players(season)
+    table = adjust.season_table(None if competitions is None else set(competitions), season)
+    matches = data.read_csv(config.RAW / season / "matches.csv", ["competition", "home_id", "away_id"])
+    table.attrs["share"] = season_share(matches)  # пороги по минутам растут вместе с сезоном
+    return table
 
 
 def nominees(season: str) -> list[str]:
@@ -46,7 +50,8 @@ def candidates(season: str) -> list[str]:
 
 def position_pool(table: pd.DataFrame, position: str, min_minutes: int) -> pd.DataFrame:
     """С кем сравнивают игрока: все той же позиции, кто наиграл порог в лиге."""
-    return table[(table["position"] == position) & (table["league_minutes"] >= min_minutes)]
+    enough = table["league_minutes"] >= min_minutes * table.attrs.get("share", 1.0)
+    return table[(table["position"] == position) & enough]
 
 
 def positions(season: str, names: list[str]) -> pd.Series:
@@ -105,7 +110,7 @@ def scenarios() -> list[tuple[str, str, str, Options, dict]]:
         ("club", "data", "Без чемпионата мира", Options(competitions=CLUB_ONLY), base),
         ("pool900", "data", "Пул от 900 минут", Options(min_minutes=900), base),
         ("pool2000", "data", "Пул от 2000 минут", Options(min_minutes=2000), base),
-        ("by_value", "rules", "Шкала по величине, а не по месту", Options(by_value=True), base),
+        ("by_value", "rules", "Шкала только по величине", Options(by_value=True), base),
         ("per_action", "rules", "Фолы на оборонительное действие", Options(discipline_per_action=True), base),
         ("team_share", "rules", "Трофеи как доля от суммы двух", Options(team_share=True), base),
         ("minor", "rules", "С Суперкубком и призом лучшему игроку", Options(minor_honours=True), base),
@@ -155,7 +160,8 @@ def grid_stats(blocks: pd.DataFrame) -> pd.DataFrame:
     rows = []
     for result in np.arange(5, 30.1, 2.5):
         for creation in np.arange(5, 30.1, 2.5):
-            defence = stats_total - result - creation - base["Finishing"] - base["Volume"]
+            rest = base["Finishing"] + base["Volume"] + base["Possession"]
+            defence = stats_total - result - creation - rest
             if not 0 <= defence <= 15:
                 continue
             weights = {**base, "Result": result, "Creation": creation, "Defence": defence}
@@ -222,17 +228,17 @@ def bootstrap(samples: int = 5000, seed: int = 2026, weights: dict = model.WEIGH
     season = config.CURRENT_SEASON
     table = _table(season, None)
     team = evaluate(season, options)["Team"]
-    matches = data.current_appearances(season)
+    matches = adjust.appearances(season)
     rng = np.random.default_rng(seed)
 
     totals = {}
     for name in SUBJECTS:
         player = data.find_player(table, name)
         pool = model.metrics(position_pool(table, table.at[player, "position"], options.min_minutes), options)
-        rows = matches.loc[matches["player_id"] == player, data.COUNTS]
+        rows = matches.loc[matches["player_id"] == player, data.SCORING]
         values = rows.to_numpy(dtype=float)
         picks = rng.integers(0, len(values), size=(samples, len(values)))
-        resampled = pd.DataFrame(values[picks].sum(axis=1), columns=data.COUNTS)
+        resampled = pd.DataFrame(values[picks].sum(axis=1), columns=data.SCORING)
         scores = model.metric_scores(pool, model.metrics(resampled, options))
         blocks = model.block_scores(scores, pd.Series(team[name], index=resampled.index))
         totals[name] = model.score(blocks, weights)["Total"].to_numpy()

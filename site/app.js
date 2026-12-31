@@ -459,14 +459,14 @@ function renderHeadline() {
 const AXIS = {
   Result: L("Голы и передачи", "Goals, assists"), Creation: L("Создание", "Creation"),
   Finishing: L("Реализация", "Finishing"), Volume: L("Удары", "Shots"),
-  Defence: L("Оборона", "Defence"), Team: L("Трофеи", "Trophies"), FairPlay: L("Фейр-плей", "Fair play"),
+  Defence: L("Оборона", "Defence"), Possession: L("Владение", "Possession"), Team: L("Трофеи", "Trophies"), FairPlay: L("Фейр-плей", "Fair play"),
 };
 
 // для фразы «впереди в ...»
 const IN_BLOCK = {
   Result: L("голах и передачах", "goals and assists"), Creation: L("создании моментов", "chance creation"),
   Finishing: L("реализации", "finishing"), Volume: L("объёме ударов", "shot volume"),
-  Defence: L("обороне", "defence"), Team: L("трофеях", "trophies"), FairPlay: L("фейр-плее", "fair play"),
+  Defence: L("обороне", "defence"), Possession: L("владении мячом", "possession"), Team: L("трофеях", "trophies"), FairPlay: L("фейр-плее", "fair play"),
 };
 
 function renderRadar() {
@@ -1305,6 +1305,12 @@ const NUMBERS = [
   ["Defence", [
     [L("Отборы и перехваты на 90 минут", "Tackles and interceptions per 90"), (p) => p.rates.tackles_int_p90, 2, 1, L("отнял мяч или перехватил передачу", "won the ball or cut out a pass")],
     [L("Подборы на 90 минут", "Recoveries per 90"), (p) => p.rates.recoveries_p90, 2, 1, L("сколько раз подобрал ничейный мяч", "loose balls picked up")],
+    [L("Блоки и выносы на 90 минут", "Blocks and clearances per 90"), (p) => p.rates.block_clear_p90, 2, 1, L("закрыл удар или выбил мяч", "blocked a shot or cleared the ball")],
+  ]],
+  ["Possession", [
+    [L("Продвижения на 90 минут", "Progressions per 90"), (p) => p.rates.progression_p90, 2, 1, L("пасы и проходы с мячом заметно вперёд", "passes and carries well forward")],
+    [L("Точные пасы на 90 минут", "Completed passes per 90"), (p) => p.rates.passes_p90, 1, 1, L("в пересчёте на полный матч", "per full match")],
+    [L("Сохранение мяча, %", "Ball retention, %"), (p) => 100 * p.rates.retention, 1, 1, L("доля действий без потери", "share of actions without losing the ball")],
   ]],
   ["FairPlay", [
     [L("Фолы", "Fouls"), (p) => p.totals.fouls, 0, -1, L("чем меньше, тем лучше", "fewer is better")],
@@ -1315,7 +1321,7 @@ const NUMBERS = [
 // сравнение, как в телетрансляции: две полоски от середины навстречу игрокам
 function renderNumbers() {
   for (const [code, rows] of NUMBERS) {
-    const card = el("div", { className: `duel ${code ? "" : "duel-time"}` }, $("numbers"));
+    const card = el("div", { className: `duel ${code && code !== "FairPlay" ? "" : "duel-time"}` }, $("numbers"));
     el("h3", { text: code ? blockTitle[code] : L("Игровое время", "Playing time") }, card);
     const list = el("ul", {}, card);
     rows.forEach(([title, get, digits, better, hint], i) => {
@@ -1511,6 +1517,7 @@ function fillText() {
     noiseSamples: num(D.noise.samples, 0),
     noiseRange: L(`${side(low)} и ${side(high)}`, `${side(low)} and ${side(high)}`),
     pairs: all.model.pairs,
+    season: D.meta.season,
     statsPast: percent(earlier.stats.correct / earlier.stats.pairs),
   };
   for (const node of document.querySelectorAll("[data-fill]")) node.textContent = values[node.dataset.fill];

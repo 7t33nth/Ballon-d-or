@@ -8,7 +8,7 @@ from ballon import config, data, honours, model
 
 def make_table(rows: dict[str, dict[str, float]]) -> pd.DataFrame:
     """Таблица «игрок за сезон» из ручных строк, пропуски - нули."""
-    frame = pd.DataFrame(rows, dtype=float).T.fillna(0.0)
+    frame = pd.DataFrame(rows, dtype=float).T.reindex(columns=data.SCORING).fillna(0.0)
     frame.index.name = "player"
     return frame
 
@@ -66,7 +66,7 @@ def test_metrics_counts_and_per90():
 def test_metrics_zero_minutes():
     table = make_table({"Haaland": HAALAND_ROW, "Nobody": EMPTY_ROW})
     result = model.metrics(table)
-    assert (result.loc["Nobody"] == 0).all()
+    assert (result.loc["Nobody"].dropna() == 0).all()
 
 
 def test_metrics_expected_goals():
@@ -125,11 +125,11 @@ def test_normalize_weights_rejects():
 def test_score_total_is_sum_of_blocks():
     blocks = pd.DataFrame(
         {"Result": [50.0], "Creation": [100.0], "Finishing": [0.0], "Volume": [80.0],
-         "Defence": [20.0], "Team": [60.0], "FairPlay": [40.0]},
+         "Defence": [20.0], "Possession": [10.0], "Team": [60.0], "FairPlay": [40.0]},
         index=["p"],
     )
     points = model.score(blocks)
-    assert points.loc["p", "Result"] == pytest.approx(9.0)  # 50 * 18 / 100
+    assert points.loc["p", "Result"] == pytest.approx(8.5)  # 50 * 17 / 100
     assert points.loc["p", "Total"] == pytest.approx(points.loc["p", model.BLOCKS].sum())
 
 
@@ -260,3 +260,9 @@ def test_honours_load_duplicate(tmp_path, monkeypatch):
     row = "2025-26,Erling Haaland,league_title,Premier League,main,https://example.com/a"
     with pytest.raises(data.DataError):
         _write_honours(tmp_path, monkeypatch, [row, row])
+
+
+def test_blend_scale_is_half_rank_half_size():
+    pool = [0.0, 1.0, 10.0]
+    mixed = (model.percentile(pool, [1.0]) + model.value_scale(pool, [1.0])) / 2
+    assert model.blend_scale(pool, [1.0]) == pytest.approx(mixed)

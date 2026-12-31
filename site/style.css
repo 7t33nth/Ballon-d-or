@@ -273,6 +273,7 @@ details[open]:not(.closing) > summary::before { content: "−"; }
 .m-Finishing { --tone: color-mix(in srgb, var(--accent) 60%, var(--bg)); }
 .m-Volume { --tone: color-mix(in srgb, var(--accent) 44%, var(--bg)); }
 .m-Defence { --tone: color-mix(in srgb, var(--accent) 30%, var(--bg)); }
+.m-Possession { --tone: color-mix(in srgb, var(--accent) 18%, var(--bg)); }
 .m-Team { --tone: color-mix(in srgb, var(--accent) 35%, var(--ink)); }
 .m-FairPlay { --tone: repeating-linear-gradient(135deg, var(--accent) 0 2px, var(--bg) 2px 5px); }
 .mix { display: flex; gap: 2px; height: 16px; margin: 1.25rem 0 .5rem; }

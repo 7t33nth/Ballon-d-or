@@ -22,7 +22,8 @@
   function rates(totals) {
     const per90 = totals.minutes > 0 ? 90 / totals.minutes : 0;
     const goals = totals.goals - totals.pen_goals;
-    const shots = Math.max(totals.shots - totals.pens_taken, Math.ceil(goals));
+    const shots = Math.max(totals.shots - totals.pens_taken, goals);
+    const faced = totals.tackles + totals.dribbled_past;
     const offences = totals.fouls + 3 * totals.yellow + 9 * totals.red;
     return {
       npga_p90: (goals + totals.assists) * per90,
@@ -34,6 +35,13 @@
       tackles_int_p90: (totals.tackles + totals.interceptions) * per90,
       recoveries_p90: totals.recoveries * per90,
       discipline_p90: offences * per90,
+      block_clear_p90: (totals.blocks + totals.clearances) * per90,
+      aerials_won_p90: totals.aerials_won * per90,
+      tackle_share: faced > 0 ? totals.tackles / faced : 0,
+      progression_p90: (totals.prog_passes + totals.prog_carries) * per90,
+      passes_p90: totals.passes_cmp * per90,
+      retention: totals.actions > 0 ? 1 - totals.lost / totals.actions : 0,
+      team_ppda: totals.minutes > 0 ? totals.ppda_minutes / totals.minutes : 0,
     };
   }
 
@@ -54,9 +62,13 @@
     Creation: ["xa_p90", "chances_p90"],
     Finishing: ["conversion", "overperformance"],
     Volume: ["shots_p90"],
-    Defence: ["tackles_int_p90", "recoveries_p90"],
+    Defence: ["tackles_int_p90", "recoveries_p90", "block_clear_p90", "aerials_won_p90", "tackle_share",
+      "team_ppda"],
+    Possession: ["progression_p90", "passes_p90", "retention"],
     FairPlay: ["discipline_p90"],
   };
+
+  const LOWER_IS_BETTER = ["discipline_p90", "team_ppda"];
 
   function statBlocks(pool, totals) {
     const own = rates(totals);
@@ -70,8 +82,12 @@
         const left = below(values, value, false);
         const right = below(values, value, true);
         const rank = ((left + right + (right > left ? 1 : 0)) * 50) / values.length;
-        // меньше фолов значит лучше
-        sum += name === "discipline_p90" ? 100 - rank : rank;
+        const low = values[0];
+        const high = values[values.length - 1];
+        const size = high > low ? Math.min(100, Math.max(0, (100 * (value - low)) / (high - low))) : 50;
+        // пополам место и величина; где меньше значит лучше, шкала переворачивается
+        const mixed = (rank + size) / 2;
+        sum += LOWER_IS_BETTER.includes(name) ? 100 - mixed : mixed;
       }
       result[block] = sum / metrics.length;
     }
@@ -283,7 +299,8 @@
       const rows = [];
       for (let result = 5; result <= 30; result += 2.5) {
         for (let creation = 5; creation <= 30; creation += 2.5) {
-          const defence = statSum - result - creation - D.weights.Finishing - D.weights.Volume;
+          const rest = D.weights.Finishing + D.weights.Volume + D.weights.Possession;
+          const defence = statSum - result - creation - rest;
           // оборона может выйти не больше чем на 10 выше своего веса
           if (defence < 0 || defence > D.weights.Defence + 10) continue;
           const own = { ...D.weights, Result: result, Creation: creation, Defence: defence };
@@ -304,7 +321,7 @@
       ...D,
       players: [...cards, ...others],
       positions: chosen.map((p) => p.position),
-      poolNpga: POOL.pool[chosen[0].position].npga_p90,
+      poolNpga: POOL.shown[chosen[0].position],
       meta: { ...D.meta, pool: POOL.pool[chosen[0].position].npga_p90.length },
       scenarios,
       flip: flipWeights(),
