@@ -169,7 +169,7 @@
     const MAJOR = {
       stats: [100, 0, 0], team: [0, 100, 0], fairplay: [0, 0, 100],
       equal: trophies ? [1, 1, 1] : [1, 0, 1],
-      no_fairplay: [55, 45, 0], no_team: [70, 0, 30],
+      no_fairplay: [65, 35, 0], no_team: [80, 0, 20],
     };
     // без трофеев эти варианты не отличаются от основного расчёта или не имеют смысла
     const ABOUT_TROPHIES = ["team_share", "minor", "trophies", "team", "no_fairplay", "no_team"];

@@ -5,23 +5,23 @@ import numpy as np
 import pandas as pd
 
 WEIGHTS = {
-    "Result": 17,
-    "Creation": 13,
-    "Finishing": 8,
+    "Result": 20,
+    "Creation": 16,
+    "Finishing": 10,
     "Volume": 3,
-    "Defence": 5,
-    "Possession": 4,
+    "Defence": 6,
+    "Possession": 5,
     "Team": 30,
-    "FairPlay": 20,
+    "FairPlay": 10,
 }
 STAT_BLOCKS = ["Result", "Creation", "Finishing", "Volume", "Defence", "Possession"]
-# у всех позиций те же три критерия 50/30/20, но статистика поделена по-своему
+# у всех позиций те же три критерия 60/30/10, но статистика поделена по-своему
 _STATS = {
-    "CF": (17, 13, 8, 3, 5, 4),
-    "W": (13, 17, 6, 4, 4, 6),
-    "M": (8, 13, 2, 1, 14, 12),
-    "FB": (5, 12, 1, 2, 22, 8),
-    "CB": (3, 7, 1, 1, 30, 8),
+    "CF": (20, 16, 10, 3, 6, 5),
+    "W": (16, 20, 7, 5, 5, 7),
+    "M": (10, 16, 2, 1, 17, 14),
+    "FB": (6, 14, 1, 2, 27, 10),
+    "CB": (4, 8, 1, 1, 36, 10),
 }
 CURRENT_POSITIONS = list(_STATS)
 POSITION_WEIGHTS = {

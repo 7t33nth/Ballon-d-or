@@ -129,7 +129,7 @@ def test_score_total_is_sum_of_blocks():
         index=["p"],
     )
     points = model.score(blocks)
-    assert points.loc["p", "Result"] == pytest.approx(8.5)  # 50 * 17 / 100
+    assert points.loc["p", "Result"] == pytest.approx(10.0)  # 50 * 20 / 100
     assert points.loc["p", "Total"] == pytest.approx(points.loc["p", model.BLOCKS].sum())
 
 
@@ -141,7 +141,7 @@ def test_score_all_blocks_100():
 def test_major_weights_keep_proportions():
     weights = model.major_weights(stats=25.0, team=30.0, fairplay=20.0)
     for block in model.STAT_BLOCKS:
-        assert weights[block] == pytest.approx(25.0 * model.WEIGHTS[block] / 50)
+        assert weights[block] == pytest.approx(25.0 * model.WEIGHTS[block] / 60)
     assert weights["Team"] == pytest.approx(30.0)
     assert weights["FairPlay"] == pytest.approx(20.0)
 

@@ -119,8 +119,8 @@ def scenarios() -> list[tuple[str, str, str, Options, dict]]:
         ("team", "weights", "Только трофеи и награды", Options(), major(0, 100, 0)),
         ("fairplay", "weights", "Только фейр-плей", Options(), major(0, 0, 100)),
         ("equal", "weights", "Три критерия поровну", Options(), major(1, 1, 1)),
-        ("no_fairplay", "weights", "Без фейр-плея (55/45/0)", Options(), major(55, 45, 0)),
-        ("no_team", "weights", "Без трофеев (70/0/30)", Options(), major(70, 0, 30)),
+        ("no_fairplay", "weights", "Без фейр-плея (65/35/0)", Options(), major(65, 35, 0)),
+        ("no_team", "weights", "Без трофеев (80/0/20)", Options(), major(80, 0, 20)),
     ]
 
 
@@ -142,9 +142,9 @@ def run_scenarios() -> pd.DataFrame:
 
 def grid_major(blocks: pd.DataFrame) -> pd.DataFrame:
     rows = []
-    for stats in np.arange(40, 60.1, 2.5):
+    for fairplay in np.arange(0, 20.1, 2.5):
         for team in np.arange(20, 40.1, 2.5):
-            fairplay = 100 - stats - team
+            stats = 100 - team - fairplay
             kane, mbappe = _totals(blocks, model.major_weights(stats, team, fairplay))
             rows.append({
                 "stats_w": stats, "team_w": team, "fairplay_w": fairplay,
@@ -162,7 +162,7 @@ def grid_stats(blocks: pd.DataFrame) -> pd.DataFrame:
         for creation in np.arange(5, 30.1, 2.5):
             rest = base["Finishing"] + base["Volume"] + base["Possession"]
             defence = stats_total - result - creation - rest
-            if not 0 <= defence <= 15:
+            if not 0 <= defence <= base["Defence"] + 10:
                 continue
             weights = {**base, "Result": result, "Creation": creation, "Defence": defence}
             kane, mbappe = _totals(blocks, weights)

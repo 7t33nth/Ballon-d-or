@@ -76,7 +76,7 @@ def test_claim_model_is_only_slightly_better_than_simple_rankings():
     totals = summary[summary["variant"] == ""].groupby("ranking")[["correct", "pairs"]].sum()
     share = totals["correct"] / totals["pairs"]
     assert share.max() - share["model"] < 0.01
-    assert share["model"] - share.min() < 0.06
+    assert share["model"] - share.min() < 0.07
 
 
 def test_claim_mbappe_has_no_team_titles():

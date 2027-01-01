@@ -215,7 +215,7 @@ const PRESETS = [
   [L("Как в модели", "Model weights"), { ...D.weights }],
   [L("Только статистика", "Stats only"), major(100, 0, 0)],
   ...(BALL ? [
-    [L("Без трофеев", "No trophies"), major(70, 0, 30)],
+    [L("Без трофеев", "No trophies"), major(80, 0, 20)],
     [L("Критерии поровну", "Equal criteria"), major(100 / 3, 100 / 3, 100 / 3)],
   ] : [
     [L("Игра и дисциплина поровну", "Play and discipline equal"), major(50, 0, 50)],
@@ -1346,7 +1346,8 @@ function renderNumbers() {
   }
 }
 
-// поле целиком, атака слева направо; клетки из источника: 16 вдоль и 12 поперёк
+// поле целиком, атака слева направо; клетки из источника: 16 вдоль и 12 поперёк,
+// поперёк отсчёт идёт от правой бровки атакующего, поэтому на экране он снизу вверх
 function renderHeatmaps() {
   for (const key of KEYS) {
     const map = D.heatmaps[byKey[key].name];
@@ -1360,7 +1361,7 @@ function renderHeatmaps() {
     const h = 68 / 12;
     for (const [cx, cy, actions] of map.cells) {
       const cell = svg("rect", {
-        class: "touch", x: cx * w, y: cy * h, width: w - 0.25, height: h - 0.25,
+        class: "touch", x: cx * w, y: (11 - cy) * h, width: w - 0.25, height: h - 0.25,
         "fill-opacity": (0.08 + 0.92 * (actions / max) ** 0.8).toFixed(2),
       }, field);
       addTip(cell, L(`${actions} ${plural(actions, "действие", "действия", "действий")} за сезон`, `${actions} actions this season`));
@@ -1580,8 +1581,8 @@ function renderSeasons() {
   const note = $("season-note");
   note.hidden = false;
   note.textContent = L(
-    `Сезон ещё идёт: матчи по ${date(D.meta.lastDate)}, сравнение с игроками, у которых в чемпионате от ${num(D.meta.poolMinutes, 0)} минут. Баллы будут заметно меняться, трофеев пока нет.`,
-    `The season is still on: matches up to ${date(D.meta.lastDate)}, compared with players who have ${num(D.meta.poolMinutes, 0)}+ league minutes. Scores will move a lot, and there are no trophies yet.`,
+    `Сезон ещё идёт: матчи по ${date(D.meta.lastDate)}, без кубков стран (их матчей в источнике нет), сравнение с игроками, у которых в чемпионате от ${num(D.meta.poolMinutes, 0)} минут. Баллы будут заметно меняться, трофеев пока нет.`,
+    `The season is still on: matches up to ${date(D.meta.lastDate)}, domestic cups not included (the source has no such matches), compared with players who have ${num(D.meta.poolMinutes, 0)}+ league minutes. Scores will move a lot, and there are no trophies yet.`,
   );
   $("trophies").hidden = true;
   document.querySelector('#nav a[href="#trophies"]').hidden = true;
