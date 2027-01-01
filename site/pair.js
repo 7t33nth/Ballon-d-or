@@ -118,7 +118,11 @@
     // у пары из разных позиций веса усредняются, у одной позиции берутся как есть
     const weights = Object.fromEntries(Object.keys(base.weights).map((code) =>
       [code, (POOL.weights[chosen[0].position][code] + POOL.weights[chosen[1].position][code]) / 2]));
-    if (!trophies) delete weights.Team;
+    if (!trophies) {
+      delete weights.Team;
+      // без трофеев дисциплина всё равно весит ровно десятую часть итога, остальное у игры
+      weights.FairPlay = base.statBlocks.reduce((sum, code) => sum + weights[code], 0) / 9;
+    }
     const blockList = base.blocks.filter((b) => trophies || b.code !== "Team");
     const D = { ...base, weights, blocks: blockList };
     const codes = D.blocks.map((b) => b.code);
