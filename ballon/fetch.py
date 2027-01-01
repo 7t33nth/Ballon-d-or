@@ -13,8 +13,9 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from . import config
 from .api import ApiError, NotFound, PitchAPI, QuotaExceeded
 
-# всё, что читает ballon.aggregate по каждому матчу
-PARTS = ("players", "events", "lineups", "shots", "heatmaps", "advanced", "advanced/players")
+# всё, что источник отдаёт по матчу: часть читает ballon.aggregate, остальное копится впрок
+PARTS = ("players", "events", "lineups", "shots", "heatmaps", "advanced", "advanced/players",
+         "stats", "players/halves", "advanced/network/full", "momentum")
 
 
 def match_list(api: PitchAPI, competition_id: str, api_season: str, refresh: bool) -> list[dict]:

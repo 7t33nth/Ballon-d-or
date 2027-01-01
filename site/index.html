@@ -44,6 +44,8 @@
         <p data-only="compare" class="lede" data-i18n="lede">Я собрал стобалльную модель Sofist для сравнения футболистов по критериям France Football:
           игра и честная игра. Трофеи показаны отдельно и в балл не входят. Выберите двух из <span data-fill="choices"></span> полевых игроков и посмотрите, кто выше
           и почему.</p>
+        <div class="season-switch" id="season-switch" data-only="compare" role="group" aria-label="Сезон" data-i18n-label="seasonLabel" hidden></div>
+        <p class="season-note" id="season-note" data-only="compare" hidden></p>
         <h1 data-only="ball" data-i18n="ballTitle">Кейн или Мбаппе</h1>
         <p data-only="ball" class="lede" data-i18n="ballLede">«Золотой мяч» 2026 достался Кейну: <span id="votes"></span>. Я посчитал обоих своей
           моделью по критериям France Football, с трофеями, и проверил, согласна ли она.</p>
@@ -362,7 +364,6 @@
 <div class="tip" id="tip" role="tooltip" hidden></div>
 <noscript><p class="noscript">Без JavaScript цифры и графики не отрисуются. <span lang="en">Figures and charts need JavaScript.</span></p></noscript>
 <script src="data.js"></script>
-<script src="pool.js"></script>
 <script src="pair.js"></script>
 <script src="en.js"></script>
 <script src="boot.js"></script>

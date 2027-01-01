@@ -10,7 +10,7 @@ import textwrap
 
 import pandas as pd
 
-from . import analysis, config, data, everyone, honours, model
+from . import aggregate, analysis, config, data, everyone, honours, model
 
 SITE = config.ROOT / "site"
 
@@ -252,6 +252,24 @@ def write_ball_page() -> None:
     write_script(SITE / "kane-mbappe.html", page.replace(marker, '<body data-page="ball">').rstrip("\n"))
 
 
+def season_label(season: str) -> str:
+    return season.replace("-", "/")
+
+
+def season_meta(season: str) -> dict:
+    """Что идущий сезон меняет на странице сравнения."""
+    matches = data.read_csv(config.RAW / season / "matches.csv",
+                            ["date", "competition", "home_id", "away_id"])
+    return {
+        "season": season_label(season),
+        "matches": len(matches),
+        "firstDate": matches["date"].min(),
+        "lastDate": matches["date"].max(),
+        "poolMinutes": int(round(config.POOL_MIN_MINUTES * aggregate.season_share(matches), -1)),
+        "live": True,
+    }
+
+
 def write_pool(season: str, root) -> None:
     """Всё для сравнения любой пары за сезон: pool.js и матчи игроков в players/."""
     pool_data = everyone.export(season)
@@ -262,6 +280,8 @@ def write_pool(season: str, root) -> None:
     mark_namesakes(pool_data["players"])
     pool_data["honourTitles"] = HONOUR_TITLES
     pool_data["competitionTitles"] = COMPETITION_TITLES
+    if season == config.LIVE_SEASON:
+        pool_data["meta"] = season_meta(season)
     folder = root / "players"
     folder.mkdir(parents=True, exist_ok=True)
     for number, chunk in enumerate(pool_data.pop("chunks")):
@@ -297,7 +317,9 @@ def build() -> dict:
     matches = data.read_csv(config.RAW / season / "matches.csv", ["date", "competition"])
     pool = analysis.position_pool(table, "CF", config.POOL_MIN_MINUTES)
 
+    live = (config.RAW / config.LIVE_SEASON / "matches.csv").exists()
     site_data = {
+        "live": season_label(config.LIVE_SEASON) if live else None,
         "meta": {
             "season": "2025/26",
             "matches": len(matches),
@@ -340,6 +362,8 @@ def build() -> dict:
     payload = json.dumps(site_data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     (SITE / "data.js").write_text(f"window.DATA = {payload};\n", encoding="utf-8")
     write_pool(season, SITE)
+    if live:
+        write_pool(config.LIVE_SEASON, SITE / "live")
     write_ball_page()
     return site_data
 

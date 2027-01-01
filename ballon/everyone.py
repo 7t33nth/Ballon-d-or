@@ -35,6 +35,8 @@ def team_titles(season: str) -> pd.DataFrame:
         frames.append(played[["player_id", "player"]].assign(
             honour=title.honour, competition=title.competition, source=title.source
         ))
+    if not frames:  # сезон ещё идёт
+        return pd.DataFrame(columns=["player_id", "player", "honour", "competition", "source"])
     result = pd.concat(frames, ignore_index=True).drop_duplicates(["player_id", "honour"])
     # в domestic_cup турнир записан по лиге клуба, на странице это просто кубок страны
     result.loc[result["honour"] == "domestic_cup", "competition"] = "Кубок страны"
@@ -59,7 +61,7 @@ def awards(season: str, players: pd.DataFrame) -> pd.DataFrame:
     titles = titles[titles["player_id"].isin(players.index)]
     known = set(zip(manual["player_id"], manual["honour"], strict=True))
     new = [(row.player_id, row.honour) not in known for row in titles.itertuples()]
-    titles = titles[new].assign(tier="main")
+    titles = titles[pd.Series(new, index=titles.index, dtype=bool)].assign(tier="main")
 
     columns = ["player_id", "honour", "competition", "tier", "source"]
     return pd.concat([manual[columns], titles[columns]], ignore_index=True)
@@ -95,11 +97,13 @@ def evaluate(season: str = config.CURRENT_SEASON) -> dict:
     rows = awards(season, table)
 
     # 100 за трофеи получает лучший из кандидатов сезона, как в основном расчёте
-    candidates = [data.find_player(table, name) for name in analysis.candidates(season)]
+    # пока голосования нет, трофеи ни с кем не сравниваются
+    voted = season == config.CURRENT_SEASON
+    candidates = [data.find_player(table, name) for name in analysis.candidates(season)] if voted else []
     points, references = {}, {}
     for code, minor, individual in (("base", False, True), ("minor", True, True), ("trophies", False, False)):
         points[code] = honour_points(rows, table.index, minor, individual)
-        references[code] = float(points[code][candidates].max())
+        references[code] = float(points[code][candidates].max()) if candidates else 1.0
     return {
         "table": table,
         "blocks": blocks,

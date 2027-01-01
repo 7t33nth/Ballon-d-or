@@ -137,7 +137,8 @@
     const blocks = chosen.map((p) => blocksOf(p, "base"));
 
     function card(player) {
-      const found = D.players.find((c) => c.name === player.name);
+      // в другом сезоне места в голосовании и короткие имена прошлых номинантов не годятся
+      const found = POOL.meta ? null : D.players.find((c) => c.name === player.name);
       const totals = totalsOf(player);
       return {
         id: player.id,
@@ -312,7 +313,7 @@
     }
 
     const cards = chosen.map(card);
-    const others = D.players
+    const others = (POOL.meta ? [] : D.players)
       .filter((c) => !chosen.some((p) => p.name === c.name))
       .map((c) => ({ ...c, subject: false }));
     const byName = (get) => Object.fromEntries(chosen.map((p) => [p.name, get(p)]));
@@ -322,7 +323,7 @@
       players: [...cards, ...others],
       positions: chosen.map((p) => p.position),
       poolNpga: POOL.shown[chosen[0].position],
-      meta: { ...D.meta, pool: POOL.pool[chosen[0].position].npga_p90.length },
+      meta: { ...D.meta, ...POOL.meta, pool: POOL.pool[chosen[0].position].npga_p90.length },
       scenarios,
       flip: flipWeights(),
       space: weightSpace(),
@@ -335,8 +336,8 @@
         cells: p.heat ? p.heat.cells : [],
       })),
       profiles: {
-        ...D.profiles,
-        ...Object.fromEntries(chosen.filter((p) => !D.profiles[p.name])
+        ...(POOL.meta ? {} : D.profiles),
+        ...Object.fromEntries(chosen.filter((p) => POOL.meta || !D.profiles[p.name])
           .map((p) => [p.name, { player: p.name, club: p.team, country: p.country }])),
       },
     };

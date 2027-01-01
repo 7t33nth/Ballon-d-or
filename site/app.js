@@ -1556,6 +1556,37 @@ function fillText() {
 }
 
 // статичный текст написан по-русски прямо в index.html, английский лежит в en.js
+// переключатель сезонов и честная оговорка, что идущий сезон неполный
+function renderSeasons() {
+  if (BALL || !window.DATA.live) return;
+  const box = $("season-switch");
+  box.hidden = false;
+  for (const season of [window.DATA.live, window.DATA.meta.season]) {
+    const title = season === window.DATA.live ? `${season} · ${L("идёт", "in progress")}` : season;
+    const button = el("button", { type: "button", text: title }, box);
+    button.setAttribute("aria-pressed", String(season === D.meta.season));
+    button.addEventListener("click", () => {
+      if (window.self !== window.top) {
+        try { sessionStorage.setItem("season", season); } catch (e) { /* память закрыта */ }
+        window.location.reload();
+        return;
+      }
+      const url = new URL(window.location.href);
+      url.searchParams.set("season", season);
+      window.location.assign(url);
+    });
+  }
+  if (!D.meta.live) return;
+  const note = $("season-note");
+  note.hidden = false;
+  note.textContent = L(
+    `Сезон ещё идёт: матчи по ${date(D.meta.lastDate)}, сравнение с игроками, у которых в чемпионате от ${num(D.meta.poolMinutes, 0)} минут. Баллы будут заметно меняться, трофеев пока нет.`,
+    `The season is still on: matches up to ${date(D.meta.lastDate)}, compared with players who have ${num(D.meta.poolMinutes, 0)}+ league minutes. Scores will move a lot, and there are no trophies yet.`,
+  );
+  $("trophies").hidden = true;
+  document.querySelector('#nav a[href="#trophies"]').hidden = true;
+}
+
 function translatePage() {
   document.documentElement.lang = LANG;
   document.title = BALL ? `${NAME} · ${L("Кейн или Мбаппе", "Kane or Mbappé")}`
@@ -1604,7 +1635,8 @@ renderHeadline();
 renderRadar();
 renderDots();
 setupViews();
-renderHonours();
+renderSeasons();
+if (!D.meta.live) renderHonours(); // в идущем сезоне трофеев ещё нет
 renderGaps();
 renderFacts();
 renderScenarios();
