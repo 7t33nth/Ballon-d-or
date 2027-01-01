@@ -1116,7 +1116,7 @@ function renderFormula() {
 function renderSwarm() {
   const mixed = Boolean(D.positions) && D.positions[0] !== D.positions[1];
   const positions = D.positions || ["CF", "CF"];
-  const pools = positions.map((position) => POOL.pool[position].npga_p90);
+  const pools = positions.map((position) => POOL.shown[position]);
   // шкала общая, чтобы две картинки можно было сравнивать на глаз
   const max = Math.max(...pools.flat(), ...KEYS.map((key) => byKey[key].rates.npga_p90)) * 1.04;
   // называем группу прямо: «позиция Винисиуса» читателю ничего не говорит
@@ -1152,8 +1152,14 @@ function renderSwarm() {
 }
 
 function swarm(position, keys, max) {
-  const values = POOL.pool[position].npga_p90;
-  const names = POOL.poolNames[position];
+  // настоящие цифры в том же порядке, что и имена; POOL.pool здесь не годится: там значения с поправками
+  const everyone = POOL.shown[position];
+  const chosen = keys.map((key) => ({ name: byKey[key].name, value: byKey[key].rates.npga_p90 }));
+  // свою точку выбранный игрок в общей куче не занимает: он уже нарисован большой
+  const own = new Set(chosen.map((c) => POOL.poolNames[position]
+    .findIndex((name, i) => name === c.name && Math.abs(everyone[i] - c.value) < 0.001)));
+  const values = everyone.filter((_, i) => !own.has(i));
+  const names = POOL.poolNames[position].filter((_, i) => !own.has(i));
   const x = (v) => 12 + (v / max) * 576;
   const stacks = new Map();
   const dots = values.map((v) => {
@@ -1165,7 +1171,7 @@ function swarm(position, keys, max) {
   const height = Math.max(...stacks.values()) * 7 + 30 * keys.length;
   const box = svg("svg", {
     viewBox: `0 0 600 ${height + 30}`, role: "img",
-    "aria-label": L(`Голы и передачи на матч у ${values.length} игроков. `, `Goals and assists per match for ${values.length} players. `)
+    "aria-label": L(`Голы и передачи на матч у ${everyone.length} игроков. `, `Goals and assists per match for ${everyone.length} players. `)
       + keys.map((key) => `${SHORT[key]}: ${num(byKey[key].rates.npga_p90, 2)}`).join(", "),
   }, $("swarm"));
   for (const [cx, level] of dots) svg("circle", { cx, cy: height - 4 - level * 7, r: 3 }, box);
@@ -1190,6 +1196,11 @@ function swarm(position, keys, max) {
   // точки мелкие, поэтому берётся ближайшая к указателю, а не только та, в которую попали
   addTip(box, (event) => {
     const at = new DOMPoint(event.clientX, event.clientY).matrixTransform(box.getScreenCTM().inverse());
+    const big = chosen.find((c) => Math.hypot(at.x - x(c.value), at.y - (height - 4)) < 8);
+    if (big) {
+      mark.setAttribute("visibility", "hidden");
+      return `${big.name}: ${num(big.value, 2)}`;
+    }
     let best = -1;
     let near = 12;
     dots.forEach(([cx, level], i) => {
