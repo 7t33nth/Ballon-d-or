@@ -128,8 +128,8 @@
       [code, (POOL.weights[chosen[0].position][code] + POOL.weights[chosen[1].position][code]) / 2]));
     if (!trophies) {
       delete weights.Team;
-      // без трофеев дисциплина всё равно весит ровно десятую часть итога, остальное у игры
-      weights.FairPlay = base.statBlocks.reduce((sum, code) => sum + weights[code], 0) / 9;
+      // без трофеев доля дисциплины в итоге одна для всех позиций, остальное у игры
+      weights.FairPlay = (base.statBlocks.reduce((sum, code) => sum + weights[code], 0) * POOL.fairplay) / (100 - POOL.fairplay);
     }
     const blockList = base.blocks.filter((b) => trophies || b.code !== "Team");
     const D = { ...base, weights, blocks: blockList };

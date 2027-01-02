@@ -201,6 +201,7 @@ def export(season: str = config.CURRENT_SEASON) -> dict:
     return {
         "variants": STAT_VARIANTS,
         "statBlocks": model.STAT_BLOCKS + ["FairPlay"],
+        "fairplay": model.COMPARE_FAIRPLAY,
         "weights": {position: model.POSITION_WEIGHTS[position] for position in model.CURRENT_POSITIONS},
         "references": list(result["references"].values()),
         "honourPoints": honours.WEIGHTS,

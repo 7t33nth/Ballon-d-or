@@ -123,7 +123,7 @@ window.EN = {
   "labTextApart": "If you value parts of the game more or less than I do, move the sliders. The score updates at once; the verdict above stays.",
   "step4Apart": "Build six scores",
   "step4TextApart": "The numbers add up into six blocks: five about play and one about discipline.",
-  "step5TextApart": "Play gives 90 points out of 100 and fair play 10. Within play the model splits the weight differently: goals and assists matter most for centre-forwards, wingers and full-backs get more weight on chance creation, midfielders on creation and defending, centre-backs on defending. For a pair from different groups the two are averaged. You can change the weights <a href=\"#lab\">above</a>.",
+  "step5TextApart": "Play gives 94 points out of 100 and fair play 6. Within play the model splits the weight differently: goals and assists matter most for centre-forwards, wingers and full-backs get more weight on chance creation, midfielders on creation and defending, centre-backs on defending. For a pair from different groups the two are averaged. You can change the weights <a href=\"#lab\">above</a>.",
   "step6TextApart": "The block score is multiplied by its share, the six results are added up. Here is the score of <span data-name=\"kane\"></span>.",
   "pointsTitleApart": "Trophy points in the table",
   "pointsTextApart": "A league title, the Champions League, the World Cup and a continental tournament give 3 points, a domestic cup and the Europa League 2. The Golden Shoe and a tournament top scorer prize are worth 3, a league top scorer prize 2. These points do not count towards the total.",
