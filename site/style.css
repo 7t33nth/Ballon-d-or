@@ -564,14 +564,17 @@ footer p { max-width: none; }
 .form-chart .band { fill: var(--tone); opacity: .13; }
 .form-chart circle { fill: var(--tone); stroke: var(--bg); stroke-width: 2; }
 .form-chart rect.played { fill: var(--tone); }
-.form-chart rect.bench { fill: color-mix(in srgb, var(--tone) 35%, var(--bg)); }
-.form-chart rect.absent { fill: none; stroke: var(--other); stroke-width: 1; }
-.form-chart rect.hurt { fill: var(--ink); }
+.form-chart .bench { fill: none; stroke: var(--tone); stroke-width: 1.5; }
+.form-chart .absent { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.form-chart .hurt { fill: none; stroke: var(--ink); stroke-width: 3; }
+@media (max-width: 40rem) { .form-chart .hurt { stroke-width: 2; } }
+.form-chart .who { fill: var(--ink); font-weight: 600; }
 .form-key { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: .5rem 0 0; font-size: .85rem; color: var(--muted); }
 .form-key span::before { content: ""; display: inline-block; width: .35rem; height: .8rem; margin-right: .45rem; vertical-align: -.1rem; background: var(--muted); }
-.form-key .bench::before { background: color-mix(in srgb, var(--muted) 35%, var(--bg)); }
-.form-key .hurt::before { background: var(--ink); }
-.form-key .absent::before { background: none; border: 1px solid var(--other); }
+.form-key .bench::before { width: .6rem; height: .6rem; box-sizing: border-box; background: none; border: 1.5px solid var(--muted); border-radius: 50%; vertical-align: 0; }
+.form-key .absent::before, .form-key .hurt::before { width: auto; height: auto; background: none; font: 700 1.1rem/1 var(--text); }
+.form-key .absent::before { content: "×"; }
+.form-key .hurt::before { content: "+"; color: var(--ink); }
 .absence { margin: .6rem 0 0; padding-left: .6rem; border-left: 3px solid var(--tone, var(--kane)); font-size: .9rem; color: var(--ink); }
 .absence strong { display: block; }
 .player.mbappe .absence { border-left-color: var(--mbappe); }

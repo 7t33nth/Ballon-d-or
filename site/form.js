@@ -115,12 +115,18 @@
     const path = (points) => points.map(([px, py], i) => `${i ? "L" : "M"}${px.toFixed(1)} ${py.toFixed(1)}`).join("");
 
     // подсказка по ближайшей дате: что было у каждого из двоих
-    function hover({ chart, x }, points, describe) {
+    function hover({ chart, x }, points, describe, strip = []) {
       const line = svg("line", { class: "cross", y1: 10, y2: PLOT, visibility: "hidden" }, chart);
       const marks = Object.fromEntries(KEYS.map((key) => [key, svg("circle", { class: key, r: 4.5, visibility: "hidden" }, chart)]));
       const hide = () => [line, ...Object.values(marks)].forEach((node) => node.setAttribute("visibility", "hidden"));
       addTip(chart, (event) => {
-        const at = new DOMPoint(event.clientX, event.clientY).matrixTransform(chart.getScreenCTM().inverse()).x;
+        const { x: at, y: height } = new DOMPoint(event.clientX, event.clientY).matrixTransform(chart.getScreenCTM().inverse());
+        if (strip.length && height > PLOT + 34) { // под графиком: один конкретный матч
+          hide();
+          const rest = strip.filter((m) => height > m.top - 20 && height <= m.top + 30);
+          const one = rest.length && rest.reduce((best, m) => (Math.abs(m.x - at) < Math.abs(best.x - at) ? m : best));
+          return one && Math.abs(one.x - at) < 14 ? one.text : null;
+        }
         const all = KEYS.flatMap((key) => points[key]);
         if (!all.length || at < LEFT - 8) { hide(); return null; }
         const near = all.reduce((best, p) => (Math.abs(p.x - at) < Math.abs(best.x - at) ? p : best));
@@ -141,6 +147,53 @@
       chart.addEventListener("pointerleave", hide);
     }
 
+    // матчи клуба под графиком: столбик на матч, высота - минуты; пропуски отмечены значками
+    function drawMatches({ chart, x }, key, top, strip) {
+      const HEIGHT = 22;
+      const games = rows[key].map(match);
+      const at = games.map((g) => x(day(g.date)));
+      const gap = Math.min(...at.slice(1).map((v, i) => v - at[i]).filter((v) => v > 0), 12);
+      const wide = Math.max(2, Math.min(8, gap * 0.7));
+      const arm = Math.max(2, Math.min(4, gap * 0.4));
+      const floor = top + HEIGHT;
+      const count = { played: 0, bench: 0, absent: 0, hurt: 0 };
+      let last = null;
+      svg("line", { class: "grid", x1: LEFT, x2: W - RIGHT, y1: floor, y2: floor }, chart);
+      games.forEach((game, i) => {
+        if (game.played) last = game.date;
+        const hurt = window.CHUNKS[byKey[key].id].reasons.some((r) => r.kind === "injury" && r.last_played === last);
+        const state = game.played ? "played" : game.minutes === BENCH ? "bench" : hurt ? "hurt" : "absent";
+        count[state] += 1;
+        const mid = floor - 6;
+        if (state === "played") {
+          const tall = Math.max(3, (Math.min(game.minutes, 90) / 90) * HEIGHT);
+          svg("rect", { class: `${key} played`, x: at[i] - wide / 2, y: floor - tall, width: wide, height: tall }, chart);
+        } else if (state === "bench") {
+          svg("circle", { class: `${key} bench`, cx: at[i], cy: mid, r: arm }, chart);
+        } else {
+          svg("path", { class: state, d: state === "hurt"
+            ? `M${at[i] - arm} ${mid}h${2 * arm}M${at[i]} ${mid - arm}v${2 * arm}`
+            : `M${at[i] - arm} ${mid - arm}l${2 * arm} ${2 * arm}m0 ${-2 * arm}l${-2 * arm} ${2 * arm}` }, chart);
+        }
+        const what = {
+          played: L(`${game.minutes} мин, голы и передачи ${game.goals}`, `${game.minutes} min, goals and assists ${game.goals}`),
+          bench: L("весь матч в запасе", "unused substitute"),
+          absent: L("не в заявке", "not in the squad"),
+          hurt: L("пропустил из-за травмы", "missed through injury"),
+        }[state];
+        strip.push({ x: at[i], top, text: `${SHORT[key]}\n${shortDate(game.date)}, ${tr(game.rival)}: ${what}` });
+      });
+      if (count.hurt) $("form-hurt").hidden = false;
+      const label = svg("text", { x: LEFT, y: top - 7 }, chart);
+      svg("tspan", { class: "who", text: SHORT[key] }, label);
+      svg("tspan", { text: [
+        L(`: играл в ${count.played} из ${games.length}`, `: played ${count.played} of ${games.length}`),
+        count.bench && L(`запас ${count.bench}`, `bench ${count.bench}`),
+        count.absent && L(`не в заявке ${count.absent}`, `not in squad ${count.absent}`),
+        count.hurt && L(`травма ${count.hurt}`, `injured ${count.hurt}`),
+      ].filter(Boolean).join(", ") }, label);
+    }
+
     function drawForm() {
       const parts = Object.fromEntries(KEYS.map((key) => [key, rolling(rows[key])]));
       const values = KEYS.flatMap((key) => parts[key].flat().map((p) => p.value));
@@ -158,10 +211,14 @@
 
       const end = day(dates[dates.length - 1]) + 4;
       const area = frame($("form-chart"), {
-        max, step: max > 1.5 ? 0.5 : 0.25, until: end, extra: 46, digits: 2,
+        max, step: max > 1.5 ? 0.5 : 0.25, until: end, extra: 124, digits: 2,
         label: KEYS.map((key) => `${SHORT[key]}: ${now[key] === undefined ? "–" : num(now[key], 2)}`).join(", "),
       });
       const points = {};
+      const strip = [];
+      svg("text", { class: "who", x: LEFT, y: PLOT + 44, text: narrow
+        ? L("Матчи клуба: чем выше, тем больше минут", "Club matches: taller means more minutes")
+        : L("Матчи клуба: по столбику на матч, чем выше, тем больше минут на поле", "Club matches: one bar per match, taller means more minutes played") }, area.chart);
       KEYS.forEach((key, side) => {
         points[key] = parts[key].flat().map((p) => ({ ...p, x: area.x(day(p.date)), y: area.y(p.value) }));
         for (const part of parts[key]) {
@@ -169,20 +226,11 @@
           // отрезок из одного матча линией не виден
           if (part.length === 1) svg("circle", { class: key, r: 3, cx: area.x(day(part[0].date)), cy: area.y(part[0].value) }, area.chart);
         }
-        // полоса матчей клуба: играл, сидел в запасе, не попал в заявку
-        const top = PLOT + 36 + side * 20;
-        let last = null;
-        for (const game of rows[key].map(match)) {
-          if (game.played) last = game.date;
-          const hurt = window.CHUNKS[byKey[key].id].reasons.some((r) => r.kind === "injury" && r.last_played === last);
-          const state = game.played ? "played" : game.minutes === BENCH ? "bench" : hurt ? "hurt" : "absent";
-          if (state === "hurt") $("form-hurt").hidden = false;
-          svg("rect", { class: `${key} ${state}`, x: area.x(day(game.date)) - 2, y: top, width: 4, height: 13 }, area.chart);
-        }
+        drawMatches(area, key, PLOT + 72 + side * 50, strip);
       });
       hover(area, points, (p) => L(
         `${num(p.value, 2)} за 90 минут\n${shortDate(p.date)}, ${tr(p.rival)}: ${p.minutes} мин, голы и передачи ${p.goals}`,
-        `${num(p.value, 2)} per 90\n${shortDate(p.date)}, ${tr(p.rival)}: ${p.minutes} min, goals and assists ${p.goals}`));
+        `${num(p.value, 2)} per 90\n${shortDate(p.date)}, ${tr(p.rival)}: ${p.minutes} min, goals and assists ${p.goals}`), strip);
 
       const back = KEYS.some((key) => ["CB", "FB"].includes(player(byKey[key].name).position));
       $("form-source").textContent = L(
