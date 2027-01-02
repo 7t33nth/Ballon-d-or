@@ -41,9 +41,9 @@ def test_rows_tell_bench_from_absence_and_follow_transfer():
         "team_id": ["a", "b"], "minutes": [90, 45], "goals": [1, 0], "assists": [1, 0], "xg": [0.5, 0.1], "xa": [0.25, 0],
     })
     schedule = dict(iter(form.team_matches(matches).groupby("team_id")))
-    rows = form.player_rows(own, schedule, {"m1"}, {"m3": 61.5})
+    rows = form.player_rows(own, schedule, {"m1"}, {"m3": 61.5}, {"m3": 58.0})
     assert [(row[0][-2:], row[2], *row[3:]) for row in rows] == [
-        ("01", "C", form.BENCH, 0, 0, None), ("08", "B", 90, 2, 0.75, None), ("15", "C", 45, 0, 0.1, 61.5)]
+        ("01", "C", form.BENCH, 0, 0, None, None), ("08", "B", 90, 2, 0.75, None, None), ("15", "C", 45, 0, 0.1, 61.5, 58.0)]
 
 
 def test_single_miss_is_not_an_absence():
@@ -113,3 +113,18 @@ def test_form_score_is_the_model_score_within_the_role():
     played = pd.read_csv(config.RAW / season / "appearances.csv", usecols=["player_id", "minutes"])
     played = played[played["minutes"] > 0].groupby("player_id").size()
     assert all(len(own) == played[pid] for pid, own in scores.items())
+
+def test_score_projection_holds_about_eight_of_ten():
+    """Границы прогноза балла (site/form.js, outlook) на середине прошлого сезона."""
+    season = config.CURRENT_SEASON
+    ids = pd.read_csv(config.RAW / season / "appearances.csv", usecols=["player_id"])["player_id"].unique()
+    scores = analysis.form_scores(season, ids, window=1000)
+    dates = pd.read_csv(config.RAW / season / "matches.csv").set_index("match_id")["date"].str[:10]
+    cut, part = "2026-01-03", 0.49   # середина сезона: прошла половина дней
+    inside = []
+    for own in scores.values():
+        before = [value for match, value in own.items() if dates[match] < cut]
+        if len(before) >= 5 and len(own) >= len(before) + 5:
+            width = min(50 * ((1 - part) / len(before)) ** 0.5, 18)
+            inside.append(abs(list(own.values())[-1] - before[-1]) <= width)
+    assert len(inside) > 1000 and 0.75 < sum(inside) / len(inside) < 0.9

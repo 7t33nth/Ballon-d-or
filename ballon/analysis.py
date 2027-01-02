@@ -154,8 +154,10 @@ def stat_scores(season: str, index: pd.Index, options: Options) -> pd.DataFrame:
 FORM_MATCHES = 10
 
 
-def form_scores(season: str, ids) -> dict[str, dict[str, float]]:
+def form_scores(season: str, ids, window: int = FORM_MATCHES) -> dict[str, dict[str, float]]:
     """Балл игрока в своей роли по последним матчам: игрок -> матч -> балл.
+
+    С window больше числа матчей это балл сезона на день каждого матча.
 
     Считается как балл сравнения (веса модели, без трофеев), пул - сезонный.
     """
@@ -170,7 +172,7 @@ def form_scores(season: str, ids) -> dict[str, dict[str, float]]:
     for role, own in matches.groupby(matches["player_id"].map(groups)):
         position = role_position(role)
         pool = role_pool(table, groups, role, Options().min_minutes)
-        sums = own.groupby("player_id")[data.SCORING].rolling(FORM_MATCHES, min_periods=1).sum().droplevel(0)
+        sums = own.groupby("player_id")[data.SCORING].rolling(window, min_periods=1).sum().droplevel(0)
         last = own.loc[sums.index]
         blocks = model.rate(
             model.metrics(pool), model.metrics(sums), (pool["minutes"], sums["minutes"]),
