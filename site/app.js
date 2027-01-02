@@ -316,7 +316,7 @@ function absenceNote(own, body) {
   const back = !reason.until ? "" : reason.until > D.meta.end
     ? L(" До конца сезона, скорее всего, не сыграет.", " Unlikely to play again this season.")
     : L(` Вернётся примерно ${date(reason.until)}.`, ` Expected back around ${date(reason.until)}.`);
-  note.append(` ${L("Пропустил", "Missed")} ${matches}${since}`.replace(/\.?$/, `.${back} `));
+  note.append(` ${L("Пропустил", "Missed")} ${matches}${since}.${back} `.replace(/\.\./g, "."));
   el("a", { href: reason.source, target: "_blank", rel: "noopener", text: L("Источник", "Source") }, note);
 }
 
