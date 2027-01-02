@@ -51,6 +51,8 @@ jobs:
           [[ "$k" != *[[:space:]]* ]] || fail "содержит пробел или перенос строки"
           [[ "$k" != *[\"\']* ]] || fail "содержит кавычки"
           [[ "$k" == pk_live_* || "$k" == pk_test_* ]] || fail "начинается не с pk_live_: это не ключ PitchAPI"
+          code=$(curl -s -o /tmp/answer -w '%{http_code}' -H "X-API-KEY: $k" https://api.pitchapi.dev/v1/leagues)
+          [ "$code" = 200 ] || { head -c 300 /tmp/answer; echo; fail "не принят PitchAPI (HTTP $code)"; }
 
       - name: Скачать новые матчи и пересобрать таблицы
         env:
