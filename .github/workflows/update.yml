@@ -39,6 +39,19 @@ jobs:
           token: ${{ secrets.DATA_TOKEN }}
           path: data/cache
 
+      # сам ключ не печатается: только что с ним не так
+      - name: Проверить вид ключа PitchAPI
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+        run: |
+          fail() { echo "::error::Секрет PITCHAPI_KEY $1"; exit 1; }
+          k="$PITCHAPI_KEY"
+          echo "Длина значения: ${#k}"
+          [ -n "$k" ] || fail "пуст"
+          [[ "$k" != *[[:space:]]* ]] || fail "содержит пробел или перенос строки"
+          [[ "$k" != *[\"\']* ]] || fail "содержит кавычки"
+          [[ "$k" == pk_live_* || "$k" == pk_test_* ]] || fail "начинается не с pk_live_: это не ключ PitchAPI"
+
       - name: Скачать новые матчи и пересобрать таблицы
         env:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
