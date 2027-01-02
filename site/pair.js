@@ -41,7 +41,6 @@
       progression_p90: (totals.prog_passes + totals.prog_carries) * per90,
       passes_p90: totals.passes_cmp * per90,
       retention: totals.actions > 0 ? 1 - totals.lost / totals.actions : 0,
-      team_ppda: totals.minutes > 0 ? totals.ppda_minutes / totals.minutes : 0,
     };
   }
 
@@ -61,34 +60,44 @@
     Result: ["npga_p90"],
     Creation: ["xa_p90", "chances_p90"],
     Volume: ["shots_p90"],
-    Defence: ["tackles_int_p90", "recoveries_p90", "block_clear_p90", "aerials_won_p90",
-      "team_ppda"],
+    Defence: ["tackles_int_p90", "recoveries_p90", "block_clear_p90", "aerials_won_p90"],
     Possession: ["progression_p90", "passes_p90", "retention", "dribbles_p90", "fouled_p90"],
     FairPlay: ["discipline_p90"],
   };
 
-  const LOWER_IS_BETTER = ["discipline_p90", "team_ppda"];
+  const LOWER_IS_BETTER = ["discipline_p90"];
 
-  function statBlocks(pool, totals) {
+  // пополам место в пуле и величина между худшим и лучшим
+  function blend(values, value) {
+    const left = below(values, value, false);
+    const right = below(values, value, true);
+    const rank = ((left + right + (right > left ? 1 : 0)) * 50) / values.length;
+    const low = values[0];
+    const high = values[values.length - 1];
+    const size = high > low ? Math.min(100, Math.max(0, (100 * (value - low)) / (high - low))) : 50;
+    return (rank + size) / 2;
+  }
+
+  // group - пул роли из pool.js, names - порядок метрик в его mean и k
+  function statBlocks(group, names, totals) {
     const own = rates(totals);
     const result = {};
     for (const [block, metrics] of Object.entries(BLOCK_METRICS)) {
       let sum = 0;
+      let total = 0;
       for (const name of metrics) {
-        const values = pool[name];
+        // поправка на малое время: подмешиваются минуты «среднего игрока»
+        const at = names.indexOf(name);
+        const share = totals.minutes / (totals.minutes + group.k[at]);
         // значения пула округлены в pool.js, свои округляются так же
-        const value = Math.round(own[name] * 1e3) / 1e3;
-        const left = below(values, value, false);
-        const right = below(values, value, true);
-        const rank = ((left + right + (right > left ? 1 : 0)) * 50) / values.length;
-        const low = values[0];
-        const high = values[values.length - 1];
-        const size = high > low ? Math.min(100, Math.max(0, (100 * (value - low)) / (high - low))) : 50;
-        // пополам место и величина; где меньше значит лучше, шкала переворачивается
-        const mixed = (rank + size) / 2;
-        sum += LOWER_IS_BETTER.includes(name) ? 100 - mixed : mixed;
+        const value = Math.round((share * own[name] + (1 - share) * group.mean[at]) * 1e3) / 1e3;
+        // где меньше значит лучше, шкала переворачивается
+        const mixed = blend(group.metrics[name], value);
+        const weight = group.weights[name] || 1;
+        sum += weight * (LOWER_IS_BETTER.includes(name) ? 100 - mixed : mixed);
+        total += weight;
       }
-      result[block] = sum / metrics.length;
+      result[block] = blend(group.blocks[block], Math.round((sum / total) * 1e6) / 1e6);
     }
     return result;
   }
@@ -271,7 +280,7 @@
             const match = player.matches[Math.floor(next() * player.matches.length)];
             for (let c = 0; c < counts.length; c += 1) sums[counts[c]] += match[c];
           }
-          const own = statBlocks(POOL.pool[player.position], sums);
+          const own = statBlocks(POOL.pool[player.role], POOL.metrics, sums);
           if (trophies) own.Team = blocks[side].Team;
           result[i] = score(own, D.weights);
         }
@@ -327,7 +336,7 @@
       players: [...cards, ...others],
       positions: chosen.map((p) => p.position),
       poolNpga: POOL.shown[chosen[0].position],
-      meta: { ...D.meta, ...POOL.meta, pool: POOL.pool[chosen[0].position].npga_p90.length },
+      meta: { ...D.meta, ...POOL.meta, pool: POOL.shown[chosen[0].position].length },
       scenarios,
       flip: flipWeights(),
       space: weightSpace(),

@@ -157,7 +157,7 @@ def test_stored_ids_logic():
          "midfield_starts": 0, "defence_starts": 0, "fullback_starts": 0, "keeper_starts": 4},
     ])
     result = aggregate.stored_ids(totals, roles)
-    # p2 играл достаточно, p3 вратарь, Кейн и Мбаппе нужны всегда
+    # p1 не набрал минут, p2 играл достаточно, p3 вратарь, Кейн и Мбаппе нужны всегда
     expected = {"p2", config.KANE, config.MBAPPE}
     assert result == expected
 

@@ -36,12 +36,16 @@ BLOCK_METRICS = {
     "Result": ["npga_p90"],
     "Creation": ["xa_p90", "chances_p90"],
     "Volume": ["shots_p90"],
-    "Defence": ["tackles_int_p90", "recoveries_p90", "block_clear_p90", "aerials_won_p90", "team_ppda"],
+    "Defence": ["tackles_int_p90", "recoveries_p90", "block_clear_p90", "aerials_won_p90"],
     "Possession": ["progression_p90", "passes_p90", "retention", "dribbles_p90", "fouled_p90"],
     "FairPlay": ["discipline_p90"],
 }
 METRICS = [metric for names in BLOCK_METRICS.values() for metric in names]
-LOWER_IS_BETTER = {"discipline_p90", "team_ppda"}
+LOWER_IS_BETTER = {"discipline_p90"}
+# метрики, которые на позиции весят меньше остальных в своём блоке: объём отборов и
+# подборов у центрального защитника говорит о стиле команды не меньше, чем о нём самом
+METRIC_WEIGHTS = {"CB": {"tackles_int_p90": 0.5, "recoveries_p90": 0.5}}
+METRIC_WEIGHTS["D"] = METRIC_WEIGHTS["CB"]
 YELLOW_AS_FOULS = 3
 RED_AS_FOULS = 9
 
@@ -97,9 +101,6 @@ def metrics(table: pd.DataFrame, options: Options = Options()) -> pd.DataFrame:
         result[name] = table[column] * per90 if column in table else np.nan
         if column in table:
             result[name] = result[name].fillna(0)
-    # в прошлых сезонах прессинга нет: колонка остаётся пустой и в блок не входит
-    ppda = table["ppda_minutes"] if "ppda_minutes" in table else np.nan
-    result["team_ppda"] = ppda / minutes
     return result
 
 
@@ -143,6 +144,44 @@ def metric_scores(pool: pd.DataFrame, players: pd.DataFrame, by_value: bool = Fa
     return result
 
 
+def shrink(values: pd.DataFrame, minutes: pd.Series, mean: pd.Series, k: pd.Series) -> pd.DataFrame:
+    """Поправка на малое время: к метрике подмешивается k минут «среднего игрока» пула.
+
+    Чем хуже метрика повторяется между половинами сезона, тем больше k.
+    """
+    result = values.copy()
+    for name in k.index:
+        weight = minutes / (minutes + k[name])
+        result[name] = weight * values[name] + (1 - weight) * mean[name]
+    return result
+
+
+def metric_blocks(percentiles: pd.DataFrame, position: str) -> pd.DataFrame:
+    """Игровые блоки: взвешенное среднее метрик. Метрики, которой в сезоне нет, не считаются."""
+    own = METRIC_WEIGHTS.get(position, {})
+    result = pd.DataFrame(index=percentiles.index)
+    for block in [*STAT_BLOCKS, "FairPlay"]:
+        values = percentiles[BLOCK_METRICS[block]]
+        weights = pd.Series({name: own.get(name, 1.0) for name in values.columns})
+        result[block] = values.mul(weights).sum(axis=1) / values.notna().mul(weights).sum(axis=1)
+    return result
+
+
+def rate(pool: pd.DataFrame, players: pd.DataFrame, minutes: tuple[pd.Series, pd.Series], position: str,
+         k: pd.Series, by_value: bool = False) -> pd.DataFrame:
+    """Игровые блоки игроков одной роли относительно её пула.
+
+    pool и players - метрики, minutes - их минуты в том же порядке. Блок ещё раз
+    переводится в шкалу пула: иначе блок из пяти метрик «сжат» против блока из одной.
+    """
+    mean = pool.mean()
+    pool, players = shrink(pool, minutes[0], mean, k), shrink(players, minutes[1], mean, k)
+    reference = metric_blocks(metric_scores(pool, pool, by_value), position)
+    own = metric_blocks(metric_scores(pool, players, by_value), position)
+    scale = value_scale if by_value else blend_scale
+    return pd.DataFrame({block: scale(reference[block], own[block]) for block in own}, index=players.index)
+
+
 def team_scores(points: pd.Series, reference: pd.Series | None = None, share: bool = False) -> pd.Series:
     """Очки за трофеи в шкалу 0-100.
 
@@ -156,14 +195,9 @@ def team_scores(points: pd.Series, reference: pd.Series | None = None, share: bo
     return 100 * points / scale
 
 
-def block_scores(percentiles: pd.DataFrame, team: pd.Series) -> pd.DataFrame:
-    result = pd.DataFrame(index=percentiles.index)
-    for block in BLOCKS:
-        if block == "Team":
-            result[block] = team.reindex(percentiles.index)
-        else:
-            result[block] = percentiles[BLOCK_METRICS[block]].mean(axis=1)
-    return result
+def block_scores(stats: pd.DataFrame, team: pd.Series) -> pd.DataFrame:
+    """Все семь блоков: игровые из rate и трофеи."""
+    return stats.assign(Team=team.reindex(stats.index))[BLOCKS]
 
 
 def weights_for(position: str, weights: dict[str, float] = WEIGHTS) -> dict[str, float]:

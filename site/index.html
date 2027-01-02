@@ -60,6 +60,8 @@
       <figure class="chart result">
         <figcaption>
           <strong id="headline"></strong>
+          <span data-i18n="scoreMeans">Балл показывает, насколько игрок выделяется среди своей роли.</span>
+          <span id="defence-note" data-i18n="defenceNote" hidden>Оборона защитника измеряет объём действий. Позиционную игру модель не видит.</span>
           <span data-i18n="scaleUnit">Перевес в баллах модели. Влево впереди <span data-name="kane">Кейн</span>, вправо <span data-name="mbappe">Мбаппе</span>.</span>
         </figcaption>
         <div class="scale" id="scale" aria-hidden="true"></div>
@@ -82,7 +84,7 @@
       <figure class="chart">
         <figcaption>
           <strong id="stats-claim"></strong>
-          <span data-i18n="statsUnit">Оценка блока от 0 до 100 показывает, где игрок стоит среди игроков той же позиции из пяти сильнейших лиг, сыгравших в чемпионате хотя бы <span data-fill="poolMinutes"></span> минут. Пополам учтены место и величина отрыва, поправлено на силу соперника. <span data-only="ball">У трофеев шкала своя: 100 получает лучший из номинантов.</span></span>
+          <span data-i18n="statsUnit">Оценка блока от 0 до 100 показывает, где игрок стоит среди игроков своей роли из пяти сильнейших лиг, сыгравших в чемпионате хотя бы <span data-fill="poolMinutes"></span> минут. Полузащитники делятся на опорных, центральных и атакующих. Пополам учтены место и величина отрыва, поправлено на силу соперника, а у тех, кто играл мало, показатели подтянуты к среднему по роли. <span data-only="ball">У трофеев шкала своя: 100 получает лучший из номинантов.</span></span>
         </figcaption>
         <div class="legend"><span class="key kane" data-name="kane"></span><span class="key mbappe" data-name="mbappe"></span></div>
         <div id="radar"></div>
@@ -246,7 +248,7 @@
   <section data-only="ball" id="past" aria-labelledby="past-title">
     <div class="wrap">
       <h2 id="past-title" data-i18n="pastTitle">Угадывает ли модель голосование</h2>
-      <p data-i18n="pastText">Я посчитал той же моделью полевых игроков из первой десятки за пять сезонов, каждого по меркам его позиции. Выберите сезон, чтобы увидеть, кто какое место занял на самом деле и куда его поставила модель. За четыре прошлых сезона у меня есть только матчи чемпионатов, без прессинга и поправки на соперника.</p>
+      <p data-i18n="pastText">Я посчитал той же моделью полевых игроков из первой десятки за пять сезонов, каждого по меркам его позиции. Выберите сезон, чтобы увидеть, кто какое место занял на самом деле и куда его поставила модель. За четыре прошлых сезона у меня есть только матчи чемпионатов, без поправки на соперника и без деления полузащитников по ролям.</p>
       <div class="seasons" id="seasons" role="group" aria-label="Сезон" data-i18n-label="seasonLabel"></div>
       <figure class="chart season-view" id="season-view"></figure>
 
@@ -279,7 +281,7 @@
           <div class="formula" id="formula"></div>
         </li>
         <li>
-          <h3 data-i18n="step3">Сравнить с игроками той же позиции</h3>
+          <h3 data-i18n="step3">Сравнить с игроками той же роли</h3>
           <p id="swarm-text"></p>
           <div class="swarm" id="swarm"></div>
         </li>
@@ -317,7 +319,7 @@
         <div><dt data-i18n="limit2">Силу соперников по ходу сезона</dt><dd data-i18n="limit2Text">Сила клуба посчитана одним числом за весь сезон по результатам, лиги связаны только еврокубками.</dd></div>
         <div data-only="ball"><dt data-i18n="limit3">Споры об xG</dt><dd data-i18n="limit3Text">Для Кейна в Бундеслиге PitchAPI даёт npxG 18,2, а Understat 21,2. В сумме по 60 тысячам ударов xG PitchAPI расходится с голами меньше чем на 2%.</dd></div>
         <div data-only="compare"><dt data-i18n="limit3">Споры об xG</dt><dd data-i18n="limit3Apart">Разные источники считают ожидаемые голы по-разному, я беру цифры PitchAPI. В сумме по 60 тысячам ударов они расходятся с голами меньше чем на 2%.</dd></div>
-        <div><dt data-i18n="limit4">Оборону всерьёз</dt><dd data-i18n="limit4Text">Прессинг известен только по команде целиком, кто именно давил на соперника, данные не говорят.</dd></div>
+        <div><dt data-i18n="limit4">Оборону всерьёз</dt><dd data-i18n="limit4Text">Модель считает действия: отборы, блоки, выигранные мячи наверху. Как защитник выбирает позицию, в данных нет, и в балл это не входит.</dd></div>
         <div><dt data-i18n="limit5">Отрыв лидеров</dt><dd data-i18n="limit5Text">Место и величина отрыва весят пополам, это тоже мой выбор.</dd></div>
         <div data-only="ball"><dt data-i18n="limit6">Симпатии голосующих</dt><dd data-i18n="limit6Text">Репутация игрока в модель не входит.</dd></div>
         <div data-only="compare"><dt data-i18n="limit6Apart">Репутацию</dt><dd data-i18n="limit6TextApart">Известность и прошлые заслуги игрока на балл не влияют.</dd></div>

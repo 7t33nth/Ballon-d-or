@@ -60,16 +60,90 @@ def positions(season: str, names: list[str]) -> pd.Series:
     return pd.Series([table.at[data.find_player(table, name), "position"] for name in names], index=names)
 
 
+@cache
+def reliability() -> pd.DataFrame:
+    """Сколько минут «среднего» подмешивать к метрике (k в model.shrink), по позициям.
+
+    Считается по законченному сезону: насколько метрика игрока в первой его
+    половине совпадает с метрикой во второй.
+    """
+    season = config.CURRENT_SEASON
+    matches = adjust.appearances(season)
+    dates = data.read_csv(config.RAW / season / "matches.csv", ["match_id", "date"]).set_index("match_id")
+    date = matches["match_id"].map(dates["date"])
+    middle = date.sort_values().iloc[len(date) // 2]
+    masks = (date < middle, date >= middle)
+    halves = [matches[mask].groupby("player_id")[data.SCORING].sum() for mask in masks]
+    position = data.current_players(None, season)["position"]
+    first, second = (model.metrics(half) for half in halves)
+    regular = [half.index[half["minutes"] >= 450] for half in halves]
+    played = regular[0].intersection(regular[1])
+    result = {}
+    for code in model.CURRENT_POSITIONS:
+        ids = played[position.reindex(played) == code]
+        typical = float(np.median(np.r_[halves[0].loc[ids, "minutes"], halves[1].loc[ids, "minutes"]]))
+        agreement = pd.Series({m: first.loc[ids, m].corr(second.loc[ids, m]) for m in model.METRICS})
+        agreement = agreement.fillna(0.05).clip(0.05, 0.98)
+        result[code] = typical * (1 - agreement) / agreement
+    result = pd.DataFrame(result)
+    # в прошлых сезонах позиция грубее: F, M, D
+    return result.assign(F=result["CF"], D=result["CB"])
+
+
+@cache
+def midfield_roles(season: str) -> pd.Series:
+    """DM, CM или AM для полузащитников: по месту в расстановке и по тому, где они касаются мяча.
+
+    Границы - трети тех полузащитников, кто наиграл достаточно.
+    """
+    table = _table(season, None)
+    folder = config.RAW / season
+    cells = data.read_csv(folder / "heatmaps.csv", ["player_id", "x", "actions"])
+    cells = cells.assign(sum=cells["x"] * cells["actions"]).groupby("player_id")[["sum", "actions"]].sum()
+    start = pd.read_csv(folder / "roles.csv").set_index("player_id")["start_x"]
+    own = table[table["position"] == "M"]
+    depth = pd.DataFrame({
+        "start": start.reindex(own.index),
+        "touches": (cells["sum"] / cells["actions"]).reindex(own.index),
+    }).dropna(subset=["touches"])
+    enough = own.loc[depth.index, "league_minutes"] >= config.STORE_MIN_MINUTES * table.attrs["share"]
+    base = depth[enough].fillna(depth[enough].mean())
+    z = (depth.fillna(depth[enough].mean()) - base.mean()) / base.std()
+    low, high = np.quantile(((base - base.mean()) / base.std()).sum(axis=1), [1 / 3, 2 / 3])
+    total = z.sum(axis=1)
+    return pd.Series(np.select([total <= low, total >= high], ["DM", "AM"], "CM"), index=depth.index)
+
+
+def roles(season: str) -> pd.Series:
+    """С кем сравнивают каждого: позиция, а у полузащитников ещё и роль в центре поля."""
+    result = _table(season, None)["position"].copy()
+    if season in config.SEASONS:
+        midfield = midfield_roles(season)
+        result.loc[result == "M"] = midfield.reindex(result.index[result == "M"]).fillna("CM")
+    return result
+
+
+def role_position(role: str) -> str:
+    return "M" if role in ("DM", "CM", "AM") else role
+
+
+def role_pool(table: pd.DataFrame, groups: pd.Series, role: str, min_minutes: int) -> pd.DataFrame:
+    enough = table["league_minutes"] >= min_minutes * table.attrs.get("share", 1.0)
+    return table[(groups.reindex(table.index) == role) & enough]
+
+
 def stat_scores(season: str, index: pd.Index, options: Options) -> pd.DataFrame:
-    """Метрики 0-100: каждый сравнивается с игроками своей позиции."""
+    """Игровые блоки 0-100: каждый сравнивается с игроками своей роли."""
     table = _table(season, options.competitions)
-    own = _table(season, None)["position"]
-    table = table.assign(position=own.reindex(table.index))
+    groups = roles(season)
+    k = reliability()
     frames = []
-    for position, players in table.loc[index].groupby("position"):
-        pool = position_pool(table, position, options.min_minutes)
-        frames.append(model.metric_scores(
-            model.metrics(pool, options), model.metrics(players, options), options.by_value
+    for role, players in table.loc[index].groupby(groups.reindex(index)):
+        pool = role_pool(table, groups, role, options.min_minutes)
+        position = role_position(role)
+        frames.append(model.rate(
+            model.metrics(pool, options), model.metrics(players, options),
+            (pool["minutes"], players["minutes"]), position, k[position], options.by_value,
         ))
     return pd.concat(frames).loc[index]
 
@@ -227,6 +301,7 @@ def bootstrap(samples: int = 5000, seed: int = 2026, weights: dict = model.WEIGH
     options = Options()
     season = config.CURRENT_SEASON
     table = _table(season, None)
+    groups = roles(season)
     team = evaluate(season, options)["Team"]
     matches = adjust.appearances(season)
     rng = np.random.default_rng(seed)
@@ -234,12 +309,14 @@ def bootstrap(samples: int = 5000, seed: int = 2026, weights: dict = model.WEIGH
     totals = {}
     for name in SUBJECTS:
         player = data.find_player(table, name)
-        pool = model.metrics(position_pool(table, table.at[player, "position"], options.min_minutes), options)
+        pool = role_pool(table, groups, groups[player], options.min_minutes)
+        position = role_position(groups[player])
         rows = matches.loc[matches["player_id"] == player, data.SCORING]
         values = rows.to_numpy(dtype=float)
         picks = rng.integers(0, len(values), size=(samples, len(values)))
         resampled = pd.DataFrame(values[picks].sum(axis=1), columns=data.SCORING)
-        scores = model.metric_scores(pool, model.metrics(resampled, options))
+        scores = model.rate(model.metrics(pool, options), model.metrics(resampled, options),
+                            (pool["minutes"], resampled["minutes"]), position, reliability()[position])
         blocks = model.block_scores(scores, pd.Series(team[name], index=resampled.index))
         totals[name] = model.score(blocks, weights)["Total"].to_numpy()
 

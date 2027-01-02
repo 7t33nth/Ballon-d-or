@@ -506,6 +506,24 @@ p_02Npbi,m_3ej2Ls,Serie A,17,100.07,26.0,0.05,FromCorner,False,Header
 p_02Npbi,m_3fCB3w,Conference League,82,82.94,43.93,0.03,FromCorner,False,LeftFoot
 p_02Npbi,m_4TaPhb,Serie A,9,97.28,29.21,0.09,FromCorner,False,LeftFoot
 p_02Npbi,m_4TaPhb,Serie A,58,102.25,45.12,0.07,FromCorner,False,LeftFoot
+p_02hOxN,m_0H95Q9,Ligue 1,90,85.06,40.3,0.05,RegularPlay,False,LeftFoot
+p_02hOxN,m_1AGwHt,Ligue 1,28,73.7,31.1,0.01,RegularPlay,False,RightFoot
+p_02hOxN,m_1AGwHt,Ligue 1,60,92.0,47.29,0.03,FromCorner,False,RightFoot
+p_02hOxN,m_1N0C6U,World Cup,84,86.25,48.55,0.02,RegularPlay,False,RightFoot
+p_02hOxN,m_1O974g,Ligue 1,90,86.46,34.69,0.12,RegularPlay,False,RightFoot
+p_02hOxN,m_1k7Ns4,Ligue 1,90,95.06,45.61,0.15,RegularPlay,False,RightFoot
+p_02hOxN,m_2fyJ0S,Europa League,53,77.64,31.64,0.04,FastBreak,False,RightFoot
+p_02hOxN,m_2fyJ0S,Europa League,79,97.18,47.71,0.03,SetPiece,False,LeftFoot
+p_02hOxN,m_33YIQ6,Ligue 1,21,80.01,45.61,0.03,RegularPlay,False,RightFoot
+p_02hOxN,m_3SWyAT,Ligue 1,56,95.35,41.83,0.48,FastBreak,True,LeftFoot
+p_02hOxN,m_3SWyAT,Ligue 1,67,86.67,36.06,0.09,RegularPlay,False,RightFoot
+p_02hOxN,m_3SWyAT,Ligue 1,81,86.67,35.22,0.09,RegularPlay,False,RightFoot
+p_02hOxN,m_3UrNF9,Europa League,40,94.1,47.57,0.08,RegularPlay,False,LeftFoot
+p_02hOxN,m_3n1Jwm,Europa League,23,87.32,28.2,0.04,RegularPlay,False,LeftFoot
+p_02hOxN,m_4R1fZJ,World Cup,16,84.29,30.49,0.13,RegularPlay,False,RightFoot
+p_02hOxN,m_4R1fZJ,World Cup,33,81.7,33.62,0.05,RegularPlay,False,RightFoot
+p_02hOxN,m_4R1fZJ,World Cup,53,81.02,42.29,0.04,RegularPlay,False,LeftFoot
+p_02hOxN,m_4R1fZJ,World Cup,60,83.5,40.55,0.05,FromCorner,False,RightFoot
 p_02iv5F,m_0s1dbp,Premier League,45,101.97,21.27,0.03,RegularPlay,False,RightFoot
 p_02iv5F,m_1C6ALs,Premier League,26,96.41,37.72,0.64,RegularPlay,True,LeftFoot
 p_02iv5F,m_1H43GA,Premier League,35,92.2,19.09,0.02,RegularPlay,False,RightFoot
@@ -873,6 +891,15 @@ p_04rEhB,m_39DgJV,Serie A,38,77.87,23.02,0.01,SetPiece,False,LeftFoot
 p_04rEhB,m_3I53qs,Serie A,36,76.85,28.79,0.02,RegularPlay,False,LeftFoot
 p_04rEhB,m_3qDWz3,Serie A,45,94.96,58.03,0.01,IndividualPlay,False,RightFoot
 p_04rEhB,m_4CASAY,Serie A,67,78.54,18.53,0.02,RegularPlay,False,RightFoot
+p_05369X,m_0J7cAi,Serie A,3,87.64,47.71,0.03,SetPiece,False,LeftFoot
+p_05369X,m_0J7cAi,Serie A,42,81.13,51.71,0.02,RegularPlay,False,LeftFoot
+p_05369X,m_0tUhuD,Europa League,12,84.96,44.0,0.02,FromCorner,False,LeftFoot
+p_05369X,m_0tUhuD,Europa League,53,82.48,40.89,0.03,FromCorner,False,LeftFoot
+p_05369X,m_1fCi8m,Serie A,7,91.0,51.29,0.03,RegularPlay,False,LeftFoot
+p_05369X,m_1fCi8m,Serie A,26,77.3,30.8,0.02,SetPiece,False,LeftFoot
+p_05369X,m_1fCi8m,Serie A,54,85.39,50.38,0.02,RegularPlay,False,LeftFoot
+p_05369X,m_26IXAY,Serie A,21,96.61,45.12,0.03,RegularPlay,False,LeftFoot
+p_05369X,m_4bY6u0,Serie A,5,82.37,44.63,0.05,FreeKick,False,LeftFoot
 p_05CSqY,m_12wEC8,Premier League,15,90.5,49.68,0.03,RegularPlay,False,RightFoot
 p_05CSqY,m_12wEC8,Premier League,30,100.64,40.89,0.13,RegularPlay,False,LeftFoot
 p_05CSqY,m_1C0q2j,Premier League,53,83.95,46.87,0.01,RegularPlay,False,RightFoot
@@ -2162,6 +2189,13 @@ p_0CKDCO,m_32V3v8,Champions League,70,95.45,28.88,0.19,RegularPlay,False,RightFo
 p_0CKDCO,m_33nCKL,LaLiga,53,95.35,37.76,0.11,RegularPlay,False,RightFoot
 p_0CKDCO,m_3Fzdzq,LaLiga,26,91.9,34.69,0.07,RegularPlay,False,RightFoot
 p_0CKDCO,m_3Fzdzq,LaLiga,60,93.5,26.05,0.1,RegularPlay,False,RightFoot
+p_0CTVlu,m_0y6n6s,Bundesliga,90,98.73,40.39,0.09,RegularPlay,False,RightFoot
+p_0CTVlu,m_2DqGOX,Champions League,49,96.89,27.45,0.03,RegularPlay,False,Header
+p_0CTVlu,m_2MyXPS,Bundesliga,41,89.6,37.67,0.1,ThrowInSetPiece,False,RightFoot
+p_0CTVlu,m_2Zgatm,Champions League,38,94.77,30.28,0.22,RegularPlay,False,LeftFoot
+p_0CTVlu,m_3mjLEj,Bundesliga,62,92.9,36.9,0.18,ThrowInSetPiece,False,RightFoot
+p_0CTVlu,m_4I0nKA,Bundesliga,12,93.8,40.55,0.14,RegularPlay,False,RightFoot
+p_0CTVlu,m_4d92n1,Bundesliga,59,89.7,34.0,0.06,RegularPlay,False,LeftFoot
 p_0CgEhq,m_02yw1R,Serie A,90,96.8,31.87,0.43,FastBreak,False,RightFoot
 p_0CgEhq,m_0DT7Sn,Serie A,8,98.05,30.3,0.08,FromCorner,False,Header
 p_0CgEhq,m_0MltDc,Serie A,86,97.67,44.14,0.07,RegularPlay,True,LeftFoot
@@ -2198,6 +2232,30 @@ p_0CsuGl,m_4WapaT,LaLiga,16,70.21,52.41,0.02,RegularPlay,False,RightFoot
 p_0CsuGl,m_4cDaOU,LaLiga,29,99.21,35.6,0.18,SetPiece,False,Header
 p_0CsuGl,m_4cDaOU,LaLiga,38,74.71,53.18,0.02,RegularPlay,False,RightFoot
 p_0CsuGl,m_4cDaOU,LaLiga,87,96.8,30.95,0.05,FromCorner,False,Header
+p_0D2xEn,m_09Ushx,Bundesliga,80,95.64,44.98,0.11,RegularPlay,False,RightFoot
+p_0D2xEn,m_0FYTbP,Bundesliga,90,99.31,43.16,0.06,FromCorner,False,LeftFoot
+p_0D2xEn,m_0eGcDy,Europa League,30,101.87,25.42,0.05,FromCorner,False,RightFoot
+p_0D2xEn,m_0eGcDy,Europa League,66,93.3,43.58,0.15,RegularPlay,False,RightFoot
+p_0D2xEn,m_0eGcDy,Europa League,90,92.6,45.12,0.01,FromCorner,False,RightFoot
+p_0D2xEn,m_19hFb2,Bundesliga,17,84.06,49.54,0.03,RegularPlay,False,RightFoot
+p_0D2xEn,m_1KMVIL,Bundesliga,77,87.0,32.4,0.06,RegularPlay,False,RightFoot
+p_0D2xEn,m_1KMVIL,Bundesliga,90,96.51,35.6,0.12,RegularPlay,False,LeftFoot
+p_0D2xEn,m_1ZHIPg,Bundesliga,13,95.74,20.15,0.02,RegularPlay,False,RightFoot
+p_0D2xEn,m_1ZHIPg,Bundesliga,14,91.0,32.86,0.05,ThrowInSetPiece,True,RightFoot
+p_0D2xEn,m_1ZHIPg,Bundesliga,27,80.8,22.6,0.01,SetPiece,False,RightFoot
+p_0D2xEn,m_1l5QWp,Europa League,75,91.9,45.89,0.04,RegularPlay,False,RightFoot
+p_0D2xEn,m_2HKzJs,Bundesliga,64,91.3,43.3,0.06,RegularPlay,False,LeftFoot
+p_0D2xEn,m_2wdO5S,Europa League,2,90.7,36.06,0.15,RegularPlay,False,RightFoot
+p_0D2xEn,m_2wdO5S,Europa League,36,99.69,47.29,0.2,RegularPlay,False,RightFoot
+p_0D2xEn,m_2wdO5S,Europa League,38,83.61,22.88,0.03,RegularPlay,False,LeftFoot
+p_0D2xEn,m_3JsGHI,Bundesliga,7,83.16,35.98,0.05,SetPiece,False,LeftFoot
+p_0D2xEn,m_3b4c0Z,Bundesliga,34,90.1,33.24,0.05,SetPiece,False,RightFoot
+p_0D2xEn,m_3b4c0Z,Bundesliga,90,81.36,39.12,0.02,FromCorner,False,RightFoot
+p_0D2xEn,m_3b4c0Z,Bundesliga,90,83.5,42.0,0.01,FromCorner,False,LeftFoot
+p_0D2xEn,m_3xqJlt,Europa League,47,98.44,42.7,0.19,RegularPlay,False,LeftFoot
+p_0D2xEn,m_3xqJlt,Europa League,47,96.22,34.92,0.16,RegularPlay,False,RightFoot
+p_0D2xEn,m_4AnWRr,Bundesliga,80,94.0,23.51,0.07,RegularPlay,False,RightFoot
+p_0D2xEn,m_4AnWRr,Bundesliga,86,98.44,44.98,0.07,RegularPlay,False,LeftFoot
 p_0DXEYs,m_0MQi4m,Serie A,27,85.28,48.41,0.01,SetPiece,False,LeftFoot
 p_0DXEYs,m_0YWsNY,Serie A,20,80.8,38.37,0.05,RegularPlay,False,LeftFoot
 p_0DXEYs,m_0by6bg,Serie A,38,91.9,34.53,0.02,RegularPlay,False,Header
@@ -2672,6 +2730,21 @@ p_0H0bgx,m_3rFd6T,Bundesliga,36,102.25,32.63,0.41,ThrowInSetPiece,True,LeftFoot
 p_0H0bgx,m_4E1Uss,Bundesliga,8,96.22,41.95,0.16,FastBreak,False,LeftFoot
 p_0H0bgx,m_4E1Uss,Bundesliga,13,97.09,31.41,0.13,RegularPlay,False,RightFoot
 p_0H0bgx,m_4HDnyM,Bundesliga,31,93.8,39.21,0.03,RegularPlay,False,Header
+p_0HXyAn,m_0AaXaZ,Conference League,39,98.25,29.63,0.18,FastBreak,False,RightFoot
+p_0HXyAn,m_0AaXaZ,Conference League,53,92.9,30.29,0.09,RegularPlay,False,RightFoot
+p_0HXyAn,m_0NubAm,Serie A,79,87.32,36.52,0.05,ThrowInSetPiece,False,RightFoot
+p_0HXyAn,m_0NubAm,Serie A,79,87.32,48.13,0.02,RegularPlay,False,RightFoot
+p_0HXyAn,m_0qSQkF,Serie A,51,80.68,32.02,0.03,FastBreak,False,RightFoot
+p_0HXyAn,m_3A8vWN,Serie A,1,87.32,36.44,0.04,RegularPlay,False,RightFoot
+p_0HXyAn,m_3A8vWN,Serie A,56,87.0,38.96,0.02,FromCorner,False,RightFoot
+p_0HXyAn,m_3A8vWN,Serie A,76,86.89,33.77,0.06,FromCorner,False,RightFoot
+p_0HXyAn,m_3FQtFy,Conference League,81,96.03,44.84,0.15,FastBreak,False,RightFoot
+p_0HXyAn,m_3KML81,Serie A,84,80.57,25.82,0.04,RegularPlay,False,RightFoot
+p_0HXyAn,m_3fCB3w,Conference League,28,98.15,41.66,0.14,RegularPlay,False,RightFoot
+p_0HXyAn,m_3fCB3w,Conference League,39,90.8,45.54,0.04,RegularPlay,False,RightFoot
+p_0HXyAn,m_3fCB3w,Conference League,45,81.7,43.44,0.03,RegularPlay,False,RightFoot
+p_0HXyAn,m_4KxCbG,Serie A,90,99.31,22.25,0.62,RegularPlay,False,RightFoot
+p_0HXyAn,m_4TaPhb,Serie A,85,98.82,33.31,0.18,RegularPlay,False,Header
 p_0HYXz5,m_00eaPv,Ligue 1,19,77.3,42.58,0.01,RegularPlay,False,LeftFoot
 p_0HYXz5,m_00eaPv,Ligue 1,59,93.0,30.24,0.09,RegularPlay,False,RightFoot
 p_0HYXz5,m_0E0z88,Ligue 1,9,91.0,23.44,0.07,RegularPlay,False,RightFoot
@@ -3470,6 +3543,40 @@ p_0MNvVq,m_2qgBcf,Serie A,90,87.21,36.9,0.02,FromCorner,True,RightFoot
 p_0MNvVq,m_3Xr5bJ,Serie A,31,93.6,44.56,0.03,RegularPlay,False,RightFoot
 p_0MNvVq,m_3YCcyh,Serie A,35,98.73,21.55,0.01,RegularPlay,False,Header
 p_0MNvVq,m_3oix3b,Europa League,30,86.67,23.44,0.04,RegularPlay,False,LeftFoot
+p_0MONrE,m_02O7cH,LaLiga,90,96.32,47.71,0.1,FastBreak,False,LeftFoot
+p_0MONrE,m_08IACz,Champions League,68,93.9,42.7,0.04,RegularPlay,False,LeftFoot
+p_0MONrE,m_08IACz,Champions League,89,98.34,35.98,0.2,FromCorner,False,Header
+p_0MONrE,m_0FimC9,World Cup,84,101.3,41.37,0.1,RegularPlay,False,LeftFoot
+p_0MONrE,m_0VjItF,Champions League,74,96.51,38.03,0.09,RegularPlay,False,LeftFoot
+p_0MONrE,m_0VjItF,Champions League,75,100.64,34.84,0.21,FromCorner,False,Header
+p_0MONrE,m_0fplYH,LaLiga,53,100.07,42.58,0.32,FastBreak,False,LeftFoot
+p_0MONrE,m_0lboNh,LaLiga,7,91.3,30.95,0.14,ThrowInSetPiece,False,LeftFoot
+p_0MONrE,m_0vZ9sc,LaLiga,83,103.96,30.8,0.83,RegularPlay,True,LeftFoot
+p_0MONrE,m_1L2OKT,Champions League,64,98.25,34.84,0.12,RegularPlay,False,Header
+p_0MONrE,m_1QoE99,LaLiga,32,98.05,45.12,0.04,RegularPlay,False,LeftFoot
+p_0MONrE,m_1b6Wi9,LaLiga,12,96.22,44.84,0.28,RegularPlay,False,LeftFoot
+p_0MONrE,m_1b6Wi9,LaLiga,17,97.96,33.16,0.39,RegularPlay,True,RightFoot
+p_0MONrE,m_1b6Wi9,LaLiga,27,92.0,42.06,0.12,FastBreak,False,LeftFoot
+p_0MONrE,m_1zP481,LaLiga,77,95.54,37.43,0.07,RegularPlay,False,LeftFoot
+p_0MONrE,m_2BDn2j,World Cup,32,92.6,21.13,0.05,RegularPlay,False,LeftFoot
+p_0MONrE,m_2BDn2j,World Cup,66,100.45,29.21,0.13,RegularPlay,False,Header
+p_0MONrE,m_2SsLls,LaLiga,85,79.33,30.95,0.03,RegularPlay,False,LeftFoot
+p_0MONrE,m_2SsLls,LaLiga,89,87.21,48.98,0.03,RegularPlay,False,LeftFoot
+p_0MONrE,m_2SsLls,LaLiga,90,93.3,29.38,0.37,RegularPlay,False,LeftFoot
+p_0MONrE,m_2mrXnW,World Cup,35,96.99,47.22,0.03,RegularPlay,False,LeftFoot
+p_0MONrE,m_2mrXnW,World Cup,41,96.22,36.14,0.06,SetPiece,False,Header
+p_0MONrE,m_2mrXnW,World Cup,65,92.0,42.18,0.15,FastBreak,False,LeftFoot
+p_0MONrE,m_2v3nkA,Champions League,19,101.87,46.17,0.04,FastBreak,False,LeftFoot
+p_0MONrE,m_2v3nkA,Champions League,49,83.95,40.55,0.03,RegularPlay,True,LeftFoot
+p_0MONrE,m_2vCYYT,LaLiga,20,79.67,36.9,0.03,RegularPlay,False,LeftFoot
+p_0MONrE,m_2vCYYT,LaLiga,41,94.77,31.56,0.63,FastBreak,False,RightFoot
+p_0MONrE,m_3mKHMk,LaLiga,58,95.25,35.22,0.05,SetPiece,False,Header
+p_0MONrE,m_3mKHMk,LaLiga,90,94.1,28.54,0.03,RegularPlay,False,Header
+p_0MONrE,m_44Po4g,Champions League,75,84.17,48.41,0.01,RegularPlay,False,LeftFoot
+p_0MONrE,m_4OTRRl,Champions League,33,96.61,39.71,0.08,RegularPlay,False,LeftFoot
+p_0MONrE,m_4PzyUM,World Cup,10,94.48,39.71,0.25,RegularPlay,False,LeftFoot
+p_0MONrE,m_4PzyUM,World Cup,11,93.9,41.23,0.07,RegularPlay,False,LeftFoot
+p_0MONrE,m_4ViWRn,Champions League,56,90.8,36.9,0.07,RegularPlay,True,LeftFoot
 p_0Mef4j,m_02oyIR,Ligue 1,17,89.9,30.95,0.06,RegularPlay,False,RightFoot
 p_0Mef4j,m_02oyIR,Ligue 1,29,78.43,45.12,0.01,RegularPlay,False,RightFoot
 p_0Mef4j,m_02oyIR,Ligue 1,47,87.64,22.88,0.04,RegularPlay,False,RightFoot
@@ -4366,6 +4473,60 @@ p_0R2q1p,m_4CASAY,Serie A,38,94.0,34.0,0.79,Penalty,True,RightFoot
 p_0R2q1p,m_4bi8j8,Serie A,45,94.19,27.78,0.03,SetPiece,False,Header
 p_0R2q1p,m_4ezFfK,Serie A,2,100.73,37.51,0.45,RegularPlay,False,LeftFoot
 p_0R2q1p,m_4fYgMA,Serie A,9,92.5,44.14,0.03,RegularPlay,False,LeftFoot
+p_0R6E5t,m_0MtaNQ,Serie A,86,87.53,30.24,0.08,RegularPlay,False,RightFoot
+p_0R6E5t,m_0z55wH,Serie A,20,86.46,32.78,0.04,RegularPlay,False,RightFoot
+p_0R6E5t,m_0z55wH,Serie A,37,94.96,35.91,0.04,RegularPlay,False,Header
+p_0R6E5t,m_0z55wH,Serie A,45,96.12,32.63,0.05,FromCorner,False,Header
+p_0R6E5t,m_0z55wH,Serie A,55,77.87,44.77,0.02,RegularPlay,False,RightFoot
+p_0R6E5t,m_0z55wH,Serie A,80,79.22,35.98,0.04,RegularPlay,False,RightFoot
+p_0R6E5t,m_2DJp8V,Serie A,79,81.02,45.61,0.03,RegularPlay,False,RightFoot
+p_0R6E5t,m_2k06Sj,Europa League,23,96.7,32.78,0.06,FromCorner,False,Header
+p_0R6E5t,m_2k06Sj,Europa League,28,92.0,23.72,0.06,RegularPlay,False,RightFoot
+p_0R6E5t,m_4ehA4B,LaLiga,56,83.61,45.89,0.04,RegularPlay,False,RightFoot
+p_0R6E5t,m_4ehA4B,LaLiga,68,80.12,37.66,0.04,RegularPlay,False,RightFoot
+p_0RQJnC,m_00j72P,Premier League,17,89.9,47.92,0.05,FastBreak,False,RightFoot
+p_0RQJnC,m_00j72P,Premier League,25,84.17,30.57,0.06,RegularPlay,False,RightFoot
+p_0RQJnC,m_00j72P,Premier League,45,82.71,37.68,0.05,RegularPlay,False,RightFoot
+p_0RQJnC,m_00j72P,Premier League,45,94.19,39.55,0.11,FastBreak,False,RightFoot
+p_0RQJnC,m_00j72P,Premier League,53,96.7,46.87,0.05,RegularPlay,False,LeftFoot
+p_0RQJnC,m_0f5pg5,World Cup,16,94.0,43.37,0.1,FastBreak,False,RightFoot
+p_0RQJnC,m_0f5pg5,World Cup,46,95.25,38.28,0.42,RegularPlay,False,RightFoot
+p_0RQJnC,m_0is5BY,Premier League,90,87.53,38.96,0.12,FreeKick,False,RightFoot
+p_0RQJnC,m_0qKphk,Premier League,40,96.61,30.22,0.17,RegularPlay,True,RightFoot
+p_0RQJnC,m_0qKphk,Premier League,59,92.5,39.38,0.08,RegularPlay,False,RightFoot
+p_0RQJnC,m_0qKphk,Premier League,59,82.71,42.87,0.05,RegularPlay,False,RightFoot
+p_0RQJnC,m_0vkiI7,Premier League,22,91.4,39.88,0.06,RegularPlay,False,RightFoot
+p_0RQJnC,m_0vkiI7,Premier League,41,76.85,40.39,0.02,RegularPlay,False,RightFoot
+p_0RQJnC,m_0xMZpv,Premier League,6,97.47,34.38,0.12,RegularPlay,True,RightFoot
+p_0RQJnC,m_0xMZpv,Premier League,35,97.96,43.93,0.13,RegularPlay,False,RightFoot
+p_0RQJnC,m_1MmCnY,Premier League,90,95.64,29.63,0.1,RegularPlay,True,RightFoot
+p_0RQJnC,m_1VSOL0,Premier League,22,81.58,49.19,0.04,FreeKick,False,RightFoot
+p_0RQJnC,m_1VSOL0,Premier League,48,95.74,18.67,0.06,RegularPlay,False,RightFoot
+p_0RQJnC,m_1W23uX,Premier League,88,101.87,27.45,0.15,RegularPlay,False,RightFoot
+p_0RQJnC,m_1gPFfR,World Cup,27,87.0,46.03,0.04,RegularPlay,False,RightFoot
+p_0RQJnC,m_1gPFfR,World Cup,47,77.08,30.49,0.02,SetPiece,False,RightFoot
+p_0RQJnC,m_1gPFfR,World Cup,50,87.0,43.58,0.06,FastBreak,False,RightFoot
+p_0RQJnC,m_2TvoBL,Premier League,28,97.47,25.42,0.05,FromCorner,False,LeftFoot
+p_0RQJnC,m_2zhbml,Premier League,90,92.6,32.25,0.05,FromCorner,False,RightFoot
+p_0RQJnC,m_3AFRrJ,Premier League,10,101.21,49.12,0.02,RegularPlay,False,LeftFoot
+p_0RQJnC,m_3AFRrJ,Premier League,18,84.51,48.55,0.02,RegularPlay,False,RightFoot
+p_0RQJnC,m_3AFRrJ,Premier League,28,94.39,30.32,0.61,RegularPlay,False,RightFoot
+p_0RQJnC,m_3Ahwf1,Premier League,89,94.77,22.25,0.04,RegularPlay,False,RightFoot
+p_0RQJnC,m_3PVRrV,Champions League,62,93.0,40.22,0.32,RegularPlay,False,RightFoot
+p_0RQJnC,m_3RRgk9,World Cup,45,102.72,48.41,0.05,RegularPlay,False,RightFoot
+p_0RQJnC,m_3RRgk9,World Cup,48,94.1,36.44,0.21,RegularPlay,False,RightFoot
+p_0RQJnC,m_3RRgk9,World Cup,59,94.48,22.39,0.09,FastBreak,False,RightFoot
+p_0RQJnC,m_3RRgk9,World Cup,65,89.8,42.81,0.06,RegularPlay,False,RightFoot
+p_0RQJnC,m_3RRgk9,World Cup,84,90.2,35.3,0.07,FromCorner,False,RightFoot
+p_0RQJnC,m_3drpcl,World Cup,68,85.82,47.92,0.04,RegularPlay,False,RightFoot
+p_0RQJnC,m_3oJNIf,Premier League,90,96.8,29.72,0.13,RegularPlay,False,Header
+p_0RQJnC,m_3qopPs,Champions League,89,83.95,52.48,0.01,SetPiece,False,RightFoot
+p_0RQJnC,m_427dmc,Premier League,90,87.32,43.16,0.09,FreeKick,False,RightFoot
+p_0RQJnC,m_4GyCKd,Premier League,75,86.25,33.77,0.07,FastBreak,False,RightFoot
+p_0RQJnC,m_4Ul6fD,Premier League,40,95.64,47.15,0.04,RegularPlay,False,LeftFoot
+p_0RQJnC,m_4Ul6fD,Premier League,53,98.25,28.96,0.09,RegularPlay,False,RightFoot
+p_0RQJnC,m_4Ul6fD,Premier League,62,92.6,48.41,0.04,RegularPlay,False,RightFoot
+p_0RQJnC,m_4Ul6fD,Premier League,62,102.06,39.63,0.12,RegularPlay,False,LeftFoot
 p_0RVJ4S,m_089bvL,LaLiga,52,100.07,33.31,0.52,RegularPlay,True,LeftFoot
 p_0RVJ4S,m_0E886p,LaLiga,10,96.32,34.23,0.28,FastBreak,True,Header
 p_0RVJ4S,m_0E886p,LaLiga,42,86.67,41.06,0.02,FromCorner,False,LeftFoot
@@ -4677,6 +4838,24 @@ p_0TJGUZ,m_44MMHS,Ligue 1,22,76.4,41.95,0.02,RegularPlay,False,LeftFoot
 p_0TJGUZ,m_44MMHS,Ligue 1,56,82.48,43.58,0.03,RegularPlay,False,LeftFoot
 p_0TJGUZ,m_4RJZXw,Ligue 1,42,78.32,42.29,0.02,RegularPlay,False,LeftFoot
 p_0TJGUZ,m_4cu3JI,Ligue 1,31,75.39,37.66,0.02,RegularPlay,False,LeftFoot
+p_0TUZtz,m_05XZbZ,Ligue 1,36,83.84,19.45,0.03,RegularPlay,False,RightFoot
+p_0TUZtz,m_13GzFK,Ligue 1,19,77.3,27.28,0.01,SetPiece,False,RightFoot
+p_0TUZtz,m_13GzFK,Ligue 1,89,92.0,20.57,0.04,RegularPlay,False,RightFoot
+p_0TUZtz,m_1jUg7U,Ligue 1,89,86.03,30.95,0.05,RegularPlay,False,LeftFoot
+p_0TUZtz,m_1x2cfq,Ligue 1,90,92.2,26.17,0.05,RegularPlay,False,LeftFoot
+p_0TUZtz,m_28Hrkb,Europa League,75,83.5,21.13,0.03,RegularPlay,False,RightFoot
+p_0TUZtz,m_2YHqur,Europa League,65,80.91,20.15,0.01,FromCorner,False,RightFoot
+p_0TUZtz,m_2YHqur,Europa League,81,79.78,24.0,0.02,FromCorner,False,RightFoot
+p_0TUZtz,m_2YHqur,Europa League,83,91.8,15.87,0.02,RegularPlay,False,LeftFoot
+p_0TUZtz,m_2ZKEZK,Europa League,42,91.3,15.31,0.02,RegularPlay,False,RightFoot
+p_0TUZtz,m_2g0xUI,Ligue 1,4,100.45,26.52,0.19,RegularPlay,False,Header
+p_0TUZtz,m_2g0xUI,Ligue 1,54,81.7,25.53,0.04,RegularPlay,False,RightFoot
+p_0TUZtz,m_2g0xUI,Ligue 1,70,96.8,18.11,0.02,RegularPlay,False,RightFoot
+p_0TUZtz,m_3BXa8X,Europa League,45,89.1,29.55,0.03,FromCorner,False,RightFoot
+p_0TUZtz,m_3vcRq4,Europa League,82,74.04,31.71,0.01,FromCorner,False,RightFoot
+p_0TUZtz,m_43JqmT,Ligue 1,22,76.52,18.39,0.01,SetPiece,False,RightFoot
+p_0TUZtz,m_47wBGZ,Europa League,69,82.48,21.69,0.02,FromCorner,False,RightFoot
+p_0TUZtz,m_47wBGZ,Europa League,78,81.7,25.36,0.03,RegularPlay,False,RightFoot
 p_0TYoEy,m_050hL1,Europa League,85,84.29,24.07,0.03,RegularPlay,False,RightFoot
 p_0TYoEy,m_1CXpzk,Serie A,33,96.89,27.95,0.11,FromCorner,False,RightFoot
 p_0TYoEy,m_2qgBcf,Serie A,90,96.89,33.47,0.06,FromCorner,False,Header
@@ -4926,6 +5105,30 @@ p_0W7pVb,m_1OvLWh,Ligue 1,87,96.12,31.64,0.04,FromCorner,False,Header
 p_0W7pVb,m_1S5XLV,Ligue 1,22,95.25,30.22,0.11,FromCorner,True,LeftFoot
 p_0W7pVb,m_1qbUnX,Ligue 1,13,95.45,24.96,0.05,SetPiece,False,RightFoot
 p_0W7pVb,m_4CTsod,Ligue 1,4,12.3,34.84,0.0,RegularPlay,True,Header
+p_0W9SKZ,m_02A0gu,Ligue 1,1,93.2,40.89,0.06,RegularPlay,False,RightFoot
+p_0W9SKZ,m_02A0gu,Ligue 1,43,95.06,47.43,0.03,ThrowInSetPiece,False,LeftFoot
+p_0W9SKZ,m_02A0gu,Ligue 1,57,97.76,45.61,0.05,RegularPlay,False,LeftFoot
+p_0W9SKZ,m_02oyIR,Ligue 1,44,96.41,44.14,0.09,SetPiece,False,LeftFoot
+p_0W9SKZ,m_178zK8,Europa League,37,87.64,37.66,0.04,RegularPlay,False,RightFoot
+p_0W9SKZ,m_2S75VS,Ligue 1,90,80.68,47.5,0.03,RegularPlay,False,RightFoot
+p_0W9SKZ,m_2T0mEP,Ligue 1,6,89.7,31.33,0.05,RegularPlay,False,LeftFoot
+p_0W9SKZ,m_2T0mEP,Ligue 1,10,96.89,45.12,0.28,RegularPlay,False,LeftFoot
+p_0W9SKZ,m_2T0mEP,Ligue 1,24,96.8,29.38,0.27,RegularPlay,True,RightFoot
+p_0W9SKZ,m_2T0mEP,Ligue 1,33,92.7,42.93,0.08,FastBreak,False,RightFoot
+p_0W9SKZ,m_2T0mEP,Ligue 1,86,90.8,44.56,0.08,RegularPlay,False,RightFoot
+p_0W9SKZ,m_2hWKbo,Ligue 1,54,94.1,47.85,0.04,RegularPlay,False,RightFoot
+p_0W9SKZ,m_2hWKbo,Ligue 1,83,97.47,41.23,0.43,RegularPlay,False,LeftFoot
+p_0W9SKZ,m_3A9QeM,Ligue 1,40,85.49,46.45,0.03,RegularPlay,False,RightFoot
+p_0W9SKZ,m_3A9QeM,Ligue 1,45,90.7,43.58,0.07,RegularPlay,False,RightFoot
+p_0W9SKZ,m_3DCySR,Ligue 1,75,96.03,26.05,0.47,FastBreak,False,RightFoot
+p_0W9SKZ,m_43JqmT,Ligue 1,16,96.89,47.29,0.07,RegularPlay,False,LeftFoot
+p_0W9SKZ,m_43JqmT,Ligue 1,52,79.22,43.58,0.01,RegularPlay,False,RightFoot
+p_0W9SKZ,m_43JqmT,Ligue 1,69,94.1,47.71,0.02,RegularPlay,False,LeftFoot
+p_0W9SKZ,m_4QCFXr,Ligue 1,25,95.93,36.9,0.59,RegularPlay,True,RightFoot
+p_0W9SKZ,m_4gKkj5,Europa League,3,90.5,36.82,0.07,RegularPlay,False,RightFoot
+p_0W9SKZ,m_4gKkj5,Europa League,47,94.0,44.84,0.04,RegularPlay,False,RightFoot
+p_0W9SKZ,m_4gKkj5,Europa League,51,95.25,42.81,0.26,RegularPlay,False,LeftFoot
+p_0W9SKZ,m_4gKkj5,Europa League,59,88.9,42.29,0.06,RegularPlay,False,RightFoot
 p_0WM4rv,m_0BgRIM,Premier League,42,84.51,36.75,0.03,RegularPlay,False,RightFoot
 p_0WM4rv,m_0kFZDr,LaLiga,89,95.25,35.6,0.04,FromCorner,True,Header
 p_0WM4rv,m_0kFZDr,LaLiga,90,89.8,48.06,0.03,RegularPlay,False,LeftFoot
@@ -5406,6 +5609,12 @@ p_0YmfyR,m_4GESfY,LaLiga,52,95.54,30.95,0.05,RegularPlay,False,Header
 p_0YmfyR,m_4GESfY,LaLiga,56,87.32,39.29,0.04,RegularPlay,False,LeftFoot
 p_0YmfyR,m_4UxG0O,LaLiga,76,67.51,43.93,0.03,RegularPlay,False,RightFoot
 p_0YmfyR,m_4UxG0O,LaLiga,90,97.28,40.13,0.05,RegularPlay,False,Header
+p_0Z6AiA,m_14feOi,Europa League,52,101.97,37.95,0.36,RegularPlay,False,LeftFoot
+p_0Z6AiA,m_1IzBm7,LaLiga,40,99.88,37.13,0.14,FromCorner,False,Header
+p_0Z6AiA,m_1IzBm7,LaLiga,45,91.7,42.35,0.08,RegularPlay,False,LeftFoot
+p_0Z6AiA,m_1QoE99,LaLiga,58,96.7,30.26,0.06,FromCorner,False,Header
+p_0Z6AiA,m_2mgluZ,LaLiga,39,101.59,29.55,0.13,FromCorner,False,Header
+p_0Z6AiA,m_3blaKl,LaLiga,49,94.96,32.09,0.05,SetPiece,False,Header
 p_0ZIPCl,m_02O7cH,LaLiga,45,87.64,35.07,0.07,RegularPlay,False,RightFoot
 p_0ZIPCl,m_02O7cH,LaLiga,57,85.71,32.32,0.1,RegularPlay,True,RightFoot
 p_0ZIPCl,m_02O7cH,LaLiga,63,91.0,43.58,0.14,FastBreak,False,LeftFoot
@@ -5661,6 +5870,12 @@ p_0aMBb4,m_33tM0s,Champions League,32,97.96,29.72,0.21,RegularPlay,False,Header
 p_0aMBb4,m_33tM0s,Champions League,64,94.77,19.3,0.03,RegularPlay,False,RightFoot
 p_0aMBb4,m_3Dr0sm,Premier League,45,76.85,31.56,0.01,FromCorner,False,RightFoot
 p_0aMBb4,m_3tA8DI,Premier League,27,81.25,21.34,0.03,RegularPlay,False,RightFoot
+p_0aRMJc,m_0KGvBN,Champions League,25,83.27,37.28,0.06,RegularPlay,False,LeftFoot
+p_0aRMJc,m_0KGvBN,Champions League,48,85.82,34.92,0.04,FromCorner,True,RightFoot
+p_0aRMJc,m_1p3tPk,LaLiga,45,81.58,47.36,0.02,FromCorner,False,RightFoot
+p_0aRMJc,m_24rkt3,LaLiga,42,81.92,34.53,0.06,RegularPlay,False,RightFoot
+p_0aRMJc,m_3W7iOW,Champions League,90,96.51,30.34,0.05,FromCorner,False,Header
+p_0aRMJc,m_4RVGoC,Champions League,63,91.8,40.39,0.04,RegularPlay,False,LeftFoot
 p_0am1ep,m_03AVLb,Ligue 1,40,97.86,24.7,0.01,FromCorner,False,Header
 p_0am1ep,m_03AVLb,Ligue 1,55,98.34,34.69,0.15,FromCorner,False,LeftFoot
 p_0am1ep,m_03AVLb,Ligue 1,58,76.52,43.86,0.01,RegularPlay,False,LeftFoot
@@ -6404,6 +6619,51 @@ p_0hSwTd,m_4NnoNn,Champions League,15,90.8,37.71,0.1,RegularPlay,False,RightFoot
 p_0hSwTd,m_4NnoNn,Champions League,45,78.99,33.85,0.07,FreeKick,False,RightFoot
 p_0hSwTd,m_4NnoNn,Champions League,54,96.32,37.73,0.08,FromCorner,False,RightFoot
 p_0hSwTd,m_4NnoNn,Champions League,66,96.03,37.73,0.12,RegularPlay,False,Header
+p_0hYbAb,m_0HAL7J,Champions League,68,93.8,44.98,0.04,RegularPlay,False,RightFoot
+p_0hYbAb,m_0grw4P,Champions League,85,84.85,30.29,0.03,RegularPlay,False,RightFoot
+p_0hYbAb,m_0grw4P,Champions League,89,95.25,38.12,0.06,RegularPlay,False,LeftFoot
+p_0hYbAb,m_0ksxnB,Bundesliga,18,102.16,21.97,0.04,FromCorner,False,RightFoot
+p_0hYbAb,m_0ksxnB,Bundesliga,48,96.12,41.66,0.16,RegularPlay,False,RightFoot
+p_0hYbAb,m_0ksxnB,Bundesliga,54,97.76,39.55,0.14,RegularPlay,False,Header
+p_0hYbAb,m_0lctzj,Champions League,44,87.32,32.55,0.11,RegularPlay,False,LeftFoot
+p_0hYbAb,m_0lctzj,Champions League,44,93.8,47.43,0.04,RegularPlay,False,RightFoot
+p_0hYbAb,m_0lctzj,Champions League,45,83.05,45.75,0.02,RegularPlay,False,RightFoot
+p_0hYbAb,m_0umxao,Bundesliga,88,89.8,34.99,0.11,FastBreak,False,RightFoot
+p_0hYbAb,m_0xsvNK,Bundesliga,44,97.09,43.04,0.33,RegularPlay,False,LeftFoot
+p_0hYbAb,m_0xsvNK,Bundesliga,64,87.86,34.08,0.04,FromCorner,False,RightFoot
+p_0hYbAb,m_0y6n6s,Bundesliga,14,96.22,35.6,0.14,RegularPlay,False,LeftFoot
+p_0hYbAb,m_0y6n6s,Bundesliga,38,86.89,44.14,0.02,RegularPlay,False,RightFoot
+p_0hYbAb,m_0y6n6s,Bundesliga,48,91.9,27.11,0.05,RegularPlay,False,RightFoot
+p_0hYbAb,m_1AenMk,Bundesliga,90,85.82,35.75,0.04,RegularPlay,False,LeftFoot
+p_0hYbAb,m_1N0C6U,World Cup,18,85.17,42.58,0.04,RegularPlay,False,RightFoot
+p_0hYbAb,m_1N0C6U,World Cup,42,84.85,44.28,0.02,FromCorner,False,LeftFoot
+p_0hYbAb,m_1mIyYt,Bundesliga,84,89.2,41.71,0.04,RegularPlay,False,RightFoot
+p_0hYbAb,m_1mIyYt,Bundesliga,90,98.44,34.69,0.15,RegularPlay,False,Header
+p_0hYbAb,m_2LuV4q,Bundesliga,66,98.73,44.7,0.05,RegularPlay,False,LeftFoot
+p_0hYbAb,m_2LuV4q,Bundesliga,68,78.88,34.08,0.04,FastBreak,False,RightFoot
+p_0hYbAb,m_2LuV4q,Bundesliga,80,103.2,32.17,0.93,RegularPlay,True,RightFoot
+p_0hYbAb,m_2buTGP,Bundesliga,45,83.84,45.89,0.03,RegularPlay,False,RightFoot
+p_0hYbAb,m_2lzFSB,Bundesliga,85,87.64,29.72,0.05,RegularPlay,False,LeftFoot
+p_0hYbAb,m_2wF1mD,World Cup,6,90.6,37.74,0.17,RegularPlay,False,RightFoot
+p_0hYbAb,m_2wF1mD,World Cup,7,92.6,43.16,0.04,RegularPlay,False,RightFoot
+p_0hYbAb,m_2wF1mD,World Cup,47,98.92,22.88,0.07,RegularPlay,True,RightFoot
+p_0hYbAb,m_31T57q,Bundesliga,9,95.64,22.46,0.06,FastBreak,False,RightFoot
+p_0hYbAb,m_31T57q,Bundesliga,28,95.45,42.7,0.19,FastBreak,False,RightFoot
+p_0hYbAb,m_31T57q,Bundesliga,45,101.02,26.34,0.09,RegularPlay,False,RightFoot
+p_0hYbAb,m_35c8ap,Bundesliga,82,93.9,30.33,0.09,RegularPlay,False,RightFoot
+p_0hYbAb,m_35c8ap,Bundesliga,83,97.67,46.31,0.09,RegularPlay,False,LeftFoot
+p_0hYbAb,m_35c8ap,Bundesliga,87,86.25,30.34,0.12,RegularPlay,False,RightFoot
+p_0hYbAb,m_39GbUr,Bundesliga,66,94.96,21.2,0.05,RegularPlay,False,LeftFoot
+p_0hYbAb,m_3FdV0K,Bundesliga,57,94.0,34.0,0.79,Penalty,True,RightFoot
+p_0hYbAb,m_3FdV0K,Bundesliga,70,86.25,28.45,0.02,FromCorner,False,LeftFoot
+p_0hYbAb,m_3FdV0K,Bundesliga,90,91.0,32.7,0.08,RegularPlay,False,RightFoot
+p_0hYbAb,m_3O4aIg,Champions League,12,100.07,32.4,0.28,RegularPlay,False,RightFoot
+p_0hYbAb,m_3O4aIg,Champions League,58,102.06,26.52,0.36,RegularPlay,True,RightFoot
+p_0hYbAb,m_3TH1qC,World Cup,35,92.1,44.49,0.03,RegularPlay,False,LeftFoot
+p_0hYbAb,m_4Tc4Zv,Bundesliga,9,100.83,35.83,0.55,RegularPlay,True,Header
+p_0hYbAb,m_4Tc4Zv,Bundesliga,27,93.6,36.59,0.22,RegularPlay,False,RightFoot
+p_0hYbAb,m_4Tc4Zv,Bundesliga,42,88.6,33.31,0.08,RegularPlay,False,RightFoot
+p_0hYbAb,m_4YJ24U,Champions League,67,102.16,34.61,0.88,RegularPlay,True,RightFoot
 p_0hoHSY,m_064gJF,Bundesliga,85,97.57,32.09,0.1,RegularPlay,False,Header
 p_0hoHSY,m_0MGqzl,Bundesliga,30,101.4,30.28,0.29,RegularPlay,False,Header
 p_0hoHSY,m_0MGqzl,Bundesliga,36,57.38,30.33,0.02,RegularPlay,False,RightFoot
@@ -6573,6 +6833,17 @@ p_0i4lOF,m_3msroG,Premier League,38,85.82,46.17,0.02,RegularPlay,False,LeftFoot
 p_0i4lOF,m_3msroG,Premier League,83,97.76,40.05,0.04,RegularPlay,False,Header
 p_0i4lOF,m_3oVAGV,Premier League,58,97.09,32.55,0.07,FromCorner,False,Header
 p_0i4lOF,m_4PdqfQ,Premier League,40,95.35,25.19,0.01,FromCorner,False,Header
+p_0iImKx,m_0wh3kn,Serie A,62,80.46,22.46,0.01,FromCorner,False,RightFoot
+p_0iImKx,m_1D6OcY,Serie A,45,84.51,39.21,0.06,RegularPlay,False,RightFoot
+p_0iImKx,m_1D6OcY,Serie A,53,79.22,30.29,0.02,FromCorner,False,RightFoot
+p_0iImKx,m_1rJwgq,Conference League,76,94.1,39.21,0.06,FromCorner,False,RightFoot
+p_0iImKx,m_1tvi1w,Conference League,58,96.89,39.88,0.36,FromCorner,False,LeftFoot
+p_0iImKx,m_21kJtH,Serie A,90,103.39,26.34,0.04,RegularPlay,False,Header
+p_0iImKx,m_24v58j,Serie A,87,83.16,40.39,0.04,RegularPlay,False,RightFoot
+p_0iImKx,m_3YSWO3,Serie A,2,86.14,44.56,0.02,RegularPlay,False,RightFoot
+p_0iImKx,m_4VeQpy,Conference League,76,95.54,41.95,0.1,RegularPlay,False,RightFoot
+p_0iImKx,m_4YnOnY,Serie A,67,77.42,26.34,0.02,FromCorner,False,RightFoot
+p_0iImKx,m_4YnOnY,Serie A,72,94.87,23.23,0.04,RegularPlay,False,LeftFoot
 p_0iJX6r,m_06vXyd,Serie A,12,101.97,43.44,0.23,RegularPlay,True,RightFoot
 p_0iJX6r,m_06vXyd,Serie A,76,86.57,35.45,0.04,RegularPlay,False,RightFoot
 p_0iJX6r,m_0FimC9,World Cup,48,89.5,35.3,0.05,RegularPlay,False,LeftFoot
@@ -6619,6 +6890,32 @@ p_0iPk01,m_35vfZq,Champions League,77,99.88,21.55,0.01,FromCorner,False,Header
 p_0iPk01,m_3DsIcw,Bundesliga,67,93.9,49.54,0.03,SetPiece,True,RightFoot
 p_0iPk01,m_45dlLy,Bundesliga,29,98.34,21.83,0.01,ThrowInSetPiece,False,Header
 p_0iPk01,m_4bvETw,Bundesliga,69,95.83,35.45,0.08,SetPiece,False,Header
+p_0icooh,m_0ERCJd,Europa League,7,98.73,48.91,0.05,FromCorner,False,RightFoot
+p_0icooh,m_0ERCJd,Europa League,45,93.9,32.25,0.19,RegularPlay,False,RightFoot
+p_0icooh,m_0ERCJd,Europa League,51,88.5,38.79,0.09,RegularPlay,False,RightFoot
+p_0icooh,m_0ERCJd,Europa League,80,86.46,45.12,0.02,RegularPlay,False,RightFoot
+p_0icooh,m_0ERCJd,Europa League,80,97.09,24.21,0.3,RegularPlay,False,RightFoot
+p_0icooh,m_0Yk8DI,Europa League,85,91.7,44.98,0.08,RegularPlay,False,RightFoot
+p_0icooh,m_2HGsed,Europa League,25,98.34,36.44,0.35,RegularPlay,True,Header
+p_0icooh,m_2HGsed,Europa League,42,94.48,40.22,0.28,RegularPlay,False,RightFoot
+p_0icooh,m_2HGsed,Europa League,46,92.0,29.88,0.06,SetPiece,False,RightFoot
+p_0icooh,m_2HGsed,Europa League,52,99.88,30.27,0.37,RegularPlay,False,RightFoot
+p_0icooh,m_2IA2sJ,Europa League,34,94.87,22.25,0.06,FastBreak,False,RightFoot
+p_0icooh,m_2IA2sJ,Europa League,65,91.8,22.32,0.27,RegularPlay,False,RightFoot
+p_0icooh,m_2Jf8Sg,Premier League,70,85.06,44.0,0.02,RegularPlay,False,RightFoot
+p_0icooh,m_2aRJjG,Premier League,69,103.39,44.28,0.04,RegularPlay,False,RightFoot
+p_0icooh,m_2aRJjG,Premier League,69,101.4,39.21,0.25,RegularPlay,False,RightFoot
+p_0icooh,m_2g8Fmc,Premier League,61,88.8,34.84,0.1,RegularPlay,False,RightFoot
+p_0icooh,m_2hKDc1,Premier League,7,95.64,21.34,0.01,FromCorner,False,RightFoot
+p_0icooh,m_304v9J,Premier League,87,89.9,46.03,0.02,RegularPlay,False,RightFoot
+p_0icooh,m_3Dr0sm,Premier League,86,84.85,45.26,0.03,RegularPlay,False,RightFoot
+p_0icooh,m_3PGyNV,Europa League,90,87.21,43.72,0.04,RegularPlay,False,RightFoot
+p_0icooh,m_3Yh6Hx,Europa League,21,95.25,44.98,0.07,RegularPlay,False,RightFoot
+p_0icooh,m_3Yh6Hx,Europa League,30,86.25,41.48,0.05,RegularPlay,False,RightFoot
+p_0icooh,m_3coxmx,Europa League,61,90.7,43.86,0.03,RegularPlay,False,RightFoot
+p_0icooh,m_4McelU,Premier League,65,95.54,47.01,0.02,FromCorner,False,RightFoot
+p_0icooh,m_4ctrBK,Premier League,88,94.19,19.87,0.04,RegularPlay,False,RightFoot
+p_0icooh,m_4f5B97,Premier League,7,93.3,26.63,0.09,RegularPlay,False,LeftFoot
 p_0iikMO,m_0Ae5Wf,Ligue 1,84,82.82,24.42,0.02,RegularPlay,False,LeftFoot
 p_0iikMO,m_0E0z88,Ligue 1,42,82.82,29.72,0.04,RegularPlay,False,RightFoot
 p_0iikMO,m_0GOOfq,Ligue 1,39,82.94,33.31,0.07,FastBreak,False,LeftFoot
@@ -7333,6 +7630,25 @@ p_0mETS0,m_41gcw4,Bundesliga,37,89.4,32.32,0.08,FromCorner,False,LeftFoot
 p_0mETS0,m_41gcw4,Bundesliga,48,97.76,42.76,0.03,RegularPlay,False,Header
 p_0mETS0,m_4WxXzF,Bundesliga,15,90.2,45.12,0.02,FromCorner,False,LeftFoot
 p_0mETS0,m_4WxXzF,Bundesliga,54,78.99,40.55,0.03,RegularPlay,False,LeftFoot
+p_0mGX6m,m_09sboV,Europa League,66,99.78,51.85,0.02,RegularPlay,False,LeftFoot
+p_0mGX6m,m_09sboV,Europa League,90,91.1,36.9,0.2,RegularPlay,False,RightFoot
+p_0mGX6m,m_0KLus6,Bundesliga,33,92.5,49.47,0.03,RegularPlay,False,RightFoot
+p_0mGX6m,m_0KLus6,Bundesliga,48,87.21,20.43,0.02,FromCorner,False,RightFoot
+p_0mGX6m,m_0xlvzd,Europa League,84,87.21,43.58,0.04,RegularPlay,True,RightFoot
+p_0mGX6m,m_0xlvzd,Europa League,89,90.9,36.44,0.13,RegularPlay,False,RightFoot
+p_0mGX6m,m_15TBDb,Bundesliga,3,98.92,36.59,0.2,RegularPlay,False,RightFoot
+p_0mGX6m,m_15TBDb,Bundesliga,39,95.25,38.45,0.17,FastBreak,False,RightFoot
+p_0mGX6m,m_1N9Xiv,Europa League,63,76.4,47.71,0.01,RegularPlay,False,RightFoot
+p_0mGX6m,m_1uPrHn,Bundesliga,19,100.73,36.14,0.58,RegularPlay,True,LeftFoot
+p_0mGX6m,m_2ERF2m,Bundesliga,26,95.93,37.71,0.07,RegularPlay,False,RightFoot
+p_0mGX6m,m_2LKR81,Bundesliga,45,82.48,47.22,0.03,FastBreak,False,LeftFoot
+p_0mGX6m,m_3coxmx,Europa League,21,87.32,42.29,0.05,RegularPlay,False,RightFoot
+p_0mGX6m,m_3coxmx,Europa League,64,90.2,34.53,0.13,RegularPlay,False,RightFoot
+p_0mGX6m,m_3coxmx,Europa League,80,96.61,31.94,0.09,RegularPlay,False,Header
+p_0mGX6m,m_3k5Xid,Europa League,11,87.21,37.36,0.05,RegularPlay,False,LeftFoot
+p_0mGX6m,m_3k5Xid,Europa League,57,94.77,39.21,0.17,RegularPlay,True,RightFoot
+p_0mGX6m,m_3k5Xid,Europa League,64,86.25,47.15,0.03,RegularPlay,False,RightFoot
+p_0mGX6m,m_4gKkj5,Europa League,12,96.61,42.81,0.19,RegularPlay,False,RightFoot
 p_0mYaPQ,m_0nisQj,Europa League,63,96.8,28.71,0.24,RegularPlay,False,RightFoot
 p_0mYaPQ,m_1siSPm,Europa League,37,90.2,34.23,0.03,FromCorner,False,RightFoot
 p_0mYaPQ,m_40THTT,Ligue 1,17,77.3,33.08,0.03,FromCorner,False,RightFoot
@@ -7527,6 +7843,50 @@ p_0nWmNM,m_4bTSL9,World Cup,58,94.29,28.96,0.52,RegularPlay,True,RightFoot
 p_0nWmNM,m_4byolw,Premier League,2,91.3,23.3,0.05,RegularPlay,False,RightFoot
 p_0nWmNM,m_4byolw,Premier League,90,100.64,59.01,0.03,FreeKick,False,RightFoot
 p_0nWmNM,m_4byolw,Premier League,90,89.9,19.09,0.03,RegularPlay,False,RightFoot
+p_0noAr9,m_0A2hDi,Premier League,19,95.74,34.08,0.19,RegularPlay,False,LeftFoot
+p_0noAr9,m_0SK0zH,Premier League,42,94.68,20.5,0.02,RegularPlay,False,RightFoot
+p_0noAr9,m_0SK0zH,Premier League,51,86.25,35.3,0.04,RegularPlay,False,LeftFoot
+p_0noAr9,m_0kLiyr,Premier League,66,95.74,36.59,0.34,RegularPlay,False,LeftFoot
+p_0noAr9,m_0mf3Ty,Champions League,16,94.96,24.96,0.12,RegularPlay,True,LeftFoot
+p_0noAr9,m_0mf3Ty,Champions League,72,86.46,33.39,0.11,RegularPlay,False,LeftFoot
+p_0noAr9,m_0mf3Ty,Champions League,82,96.12,23.65,0.05,RegularPlay,False,RightFoot
+p_0noAr9,m_1VHMg2,Premier League,60,91.7,30.95,0.08,RegularPlay,False,LeftFoot
+p_0noAr9,m_1XA73E,Champions League,53,96.8,22.6,0.1,RegularPlay,False,RightFoot
+p_0noAr9,m_1XA73E,Champions League,62,97.09,37.2,0.14,RegularPlay,False,RightFoot
+p_0noAr9,m_1pDDYz,Premier League,82,94.68,50.45,0.02,RegularPlay,False,LeftFoot
+p_0noAr9,m_1pDDYz,Premier League,83,95.64,23.58,0.06,RegularPlay,False,RightFoot
+p_0noAr9,m_1qXldb,Premier League,58,94.48,27.11,0.36,FastBreak,False,LeftFoot
+p_0noAr9,m_1vRKND,Premier League,27,100.64,22.11,0.05,FastBreak,False,RightFoot
+p_0noAr9,m_1vRKND,Premier League,34,93.5,37.77,0.26,RegularPlay,True,LeftFoot
+p_0noAr9,m_1vRKND,Premier League,43,98.54,22.04,0.09,FastBreak,False,RightFoot
+p_0noAr9,m_1vRKND,Premier League,57,85.28,19.23,0.03,RegularPlay,False,LeftFoot
+p_0noAr9,m_1vncf6,Premier League,26,90.2,22.6,0.05,RegularPlay,False,LeftFoot
+p_0noAr9,m_1vncf6,Premier League,27,87.96,42.93,0.04,FromCorner,False,LeftFoot
+p_0noAr9,m_2nnonc,Premier League,36,95.16,29.04,0.03,RegularPlay,False,Header
+p_0noAr9,m_2nnonc,Premier League,45,92.0,20.71,0.02,RegularPlay,False,LeftFoot
+p_0noAr9,m_2nnonc,Premier League,50,92.3,41.6,0.09,FastBreak,False,LeftFoot
+p_0noAr9,m_2nnonc,Premier League,64,86.46,37.43,0.06,RegularPlay,False,RightFoot
+p_0noAr9,m_2qXhdQ,Premier League,73,92.6,32.7,0.29,RegularPlay,False,LeftFoot
+p_0noAr9,m_2w79yJ,Premier League,84,93.6,20.29,0.04,RegularPlay,False,LeftFoot
+p_0noAr9,m_2w79yJ,Premier League,90,101.4,30.42,0.37,RegularPlay,True,RightFoot
+p_0noAr9,m_3Iyp12,Champions League,51,95.93,22.32,0.07,RegularPlay,False,LeftFoot
+p_0noAr9,m_3Iyp12,Champions League,55,98.92,23.44,0.06,RegularPlay,True,RightFoot
+p_0noAr9,m_3Qv1uX,Premier League,18,94.77,30.22,0.09,RegularPlay,False,RightFoot
+p_0noAr9,m_3Qv1uX,Premier League,19,83.05,20.29,0.03,RegularPlay,False,LeftFoot
+p_0noAr9,m_3cIgpq,Champions League,79,96.51,31.25,0.34,FastBreak,False,Header
+p_0noAr9,m_3o1gyl,Premier League,11,91.9,23.86,0.06,RegularPlay,False,LeftFoot
+p_0noAr9,m_3o1gyl,Premier League,13,94.0,22.53,0.04,RegularPlay,False,RightFoot
+p_0noAr9,m_45NJGU,Premier League,8,89.9,25.71,0.04,RegularPlay,False,LeftFoot
+p_0noAr9,m_45NJGU,Premier League,12,95.74,22.39,0.05,RegularPlay,False,RightFoot
+p_0noAr9,m_45NJGU,Premier League,15,94.68,24.84,0.1,RegularPlay,False,LeftFoot
+p_0noAr9,m_4Xxnkg,Champions League,26,89.2,20.15,0.04,RegularPlay,False,LeftFoot
+p_0noAr9,m_4Xxnkg,Champions League,45,94.0,34.0,0.79,Penalty,True,LeftFoot
+p_0noAr9,m_4Xxnkg,Champions League,70,97.96,45.05,0.07,RegularPlay,False,LeftFoot
+p_0noAr9,m_4Xxnkg,Champions League,74,71.45,41.77,0.03,FreeKick,False,LeftFoot
+p_0noAr9,m_4Xxnkg,Champions League,74,98.05,33.77,0.46,SetPiece,False,LeftFoot
+p_0noAr9,m_4Xxnkg,Champions League,76,87.53,43.04,0.08,FastBreak,False,LeftFoot
+p_0noAr9,m_4Xxnkg,Champions League,77,90.1,17.62,0.03,RegularPlay,False,LeftFoot
+p_0noAr9,m_4Xxnkg,Champions League,83,96.99,31.71,0.17,RegularPlay,False,LeftFoot
 p_0ntBCy,m_0DSNWO,Serie A,42,96.22,35.68,0.07,ThrowInSetPiece,False,Header
 p_0ntBCy,m_0DSNWO,Serie A,47,95.83,30.49,0.04,FromCorner,False,Header
 p_0ntBCy,m_0DSNWO,Serie A,67,94.77,34.46,0.06,SetPiece,False,Header
@@ -7551,6 +7911,8 @@ p_0ntBCy,m_4bVd52,Serie A,34,95.25,37.66,0.05,SetPiece,False,Header
 p_0ntBCy,m_4eSHhT,Serie A,26,91.1,34.0,0.02,FromCorner,False,Header
 p_0ntBCy,m_4eSHhT,Serie A,28,97.67,35.6,0.17,FromCorner,False,Header
 p_0ntBCy,m_4eSHhT,Serie A,68,97.38,30.34,0.06,FromCorner,False,Header
+p_0oYd8r,m_0a9wqf,Premier League,63,100.83,26.0,0.04,FromCorner,False,Header
+p_0oYd8r,m_1vncf6,Premier League,27,103.29,40.89,0.06,FromCorner,False,Header
 p_0ofOv0,m_03njpl,Premier League,49,87.21,36.9,0.08,RegularPlay,False,RightFoot
 p_0ofOv0,m_03njpl,Premier League,71,101.78,23.44,0.04,RegularPlay,False,RightFoot
 p_0ofOv0,m_03njpl,Premier League,75,94.58,29.38,0.08,RegularPlay,False,LeftFoot
@@ -10241,6 +10603,49 @@ p_11dUny,m_3DCySR,Ligue 1,57,79.67,22.88,0.02,FromCorner,False,LeftFoot
 p_11dUny,m_3yZ1hB,Ligue 1,44,84.17,37.71,0.03,RegularPlay,False,RightFoot
 p_11dUny,m_3yZ1hB,Ligue 1,62,94.19,45.75,0.03,RegularPlay,False,LeftFoot
 p_11dUny,m_4cRQyD,Ligue 1,75,99.88,46.31,0.07,RegularPlay,False,LeftFoot
+p_121RVM,m_0AFscD,Bundesliga,81,94.96,31.18,0.24,RegularPlay,False,RightFoot
+p_121RVM,m_0AFscD,Bundesliga,90,100.45,41.95,0.17,RegularPlay,True,LeftFoot
+p_121RVM,m_0KOijR,Bundesliga,43,90.8,33.92,0.13,RegularPlay,False,RightFoot
+p_121RVM,m_0Q5g7o,Bundesliga,12,93.3,30.05,0.05,RegularPlay,False,Header
+p_121RVM,m_0Q5g7o,Bundesliga,18,91.4,34.53,0.14,RegularPlay,False,RightFoot
+p_121RVM,m_0Q5g7o,Bundesliga,45,93.3,47.71,0.05,SetPiece,False,RightFoot
+p_121RVM,m_0Q5g7o,Bundesliga,45,96.51,37.58,0.06,SetPiece,False,Header
+p_121RVM,m_0Uj3zt,Champions League,87,101.02,22.39,0.1,RegularPlay,True,RightFoot
+p_121RVM,m_0v5Pet,Bundesliga,89,85.92,43.72,0.02,RegularPlay,False,RightFoot
+p_121RVM,m_16mG9Q,Bundesliga,87,96.22,35.6,0.29,RegularPlay,True,RightFoot
+p_121RVM,m_1BwmIk,Bundesliga,79,91.6,29.38,0.14,FastBreak,False,RightFoot
+p_121RVM,m_1HOrv4,Champions League,10,80.68,37.2,0.02,RegularPlay,False,RightFoot
+p_121RVM,m_1HOrv4,Champions League,41,96.51,33.85,0.13,SetPiece,False,Header
+p_121RVM,m_1HOrv4,Champions League,47,84.62,37.78,0.05,RegularPlay,False,RightFoot
+p_121RVM,m_1m27l2,Bundesliga,90,91.9,21.97,0.07,FastBreak,False,RightFoot
+p_121RVM,m_1uPrHn,Bundesliga,66,91.1,43.04,0.06,RegularPlay,False,RightFoot
+p_121RVM,m_1uPrHn,Bundesliga,79,89.9,40.05,0.09,RegularPlay,False,RightFoot
+p_121RVM,m_2Pr709,Champions League,40,100.16,22.25,0.09,RegularPlay,False,RightFoot
+p_121RVM,m_2Pr709,Champions League,54,84.51,45.12,0.03,RegularPlay,False,RightFoot
+p_121RVM,m_2Pr709,Champions League,56,100.64,37.66,0.24,RegularPlay,False,Header
+p_121RVM,m_2Pr709,Champions League,57,96.51,36.44,0.1,RegularPlay,False,Header
+p_121RVM,m_2Pr709,Champions League,66,94.19,41.37,0.55,RegularPlay,False,RightFoot
+p_121RVM,m_2TDNCx,Bundesliga,3,92.3,24.96,0.05,IndividualPlay,False,RightFoot
+p_121RVM,m_2TDNCx,Bundesliga,55,103.96,41.43,0.04,FastBreak,False,Header
+p_121RVM,m_2TDNCx,Bundesliga,80,93.4,34.15,0.03,RegularPlay,False,Header
+p_121RVM,m_2k3V6A,Bundesliga,67,98.25,33.62,0.31,RegularPlay,False,Header
+p_121RVM,m_2k3V6A,Bundesliga,80,97.96,37.76,0.09,SetPiece,False,RightFoot
+p_121RVM,m_2wSLOK,Bundesliga,90,95.35,33.47,0.1,FromCorner,False,RightFoot
+p_121RVM,m_31N3Z5,Bundesliga,85,98.54,46.03,0.06,FastBreak,False,LeftFoot
+p_121RVM,m_3Us1Tj,Champions League,74,94.77,36.9,0.17,RegularPlay,False,LeftFoot
+p_121RVM,m_4OTRRl,Champions League,82,94.0,34.0,0.79,Penalty,False,RightFoot
+p_121RVM,m_4R8veJ,Bundesliga,88,98.63,35.45,0.31,RegularPlay,False,RightFoot
+p_121RVM,m_4WxXzF,Bundesliga,66,97.18,20.43,0.06,RegularPlay,False,RightFoot
+p_121RVM,m_4WxXzF,Bundesliga,66,97.38,23.72,0.1,RegularPlay,False,RightFoot
+p_128Ya0,m_0RzVJW,Premier League,43,101.02,40.39,0.08,FromCorner,False,Header
+p_128Ya0,m_0sJ5Pr,Premier League,45,97.57,32.93,0.09,FromCorner,False,Header
+p_128Ya0,m_10RqWJ,World Cup,80,97.09,35.14,0.12,SetPiece,False,Header
+p_128Ya0,m_1MmCnY,Premier League,28,101.97,34.69,0.35,FromCorner,False,LeftFoot
+p_128Ya0,m_1MmCnY,Premier League,83,93.0,29.63,0.01,FromCorner,False,Header
+p_128Ya0,m_33mkP2,Premier League,87,96.7,36.59,0.05,FromCorner,False,Header
+p_128Ya0,m_35sZSf,Champions League,5,99.5,30.34,0.17,FromCorner,False,LeftFoot
+p_128Ya0,m_35sZSf,Champions League,79,96.22,33.31,0.06,RegularPlay,False,Header
+p_128Ya0,m_3AFRrJ,Premier League,48,95.06,41.6,0.14,RegularPlay,False,LeftFoot
 p_12KBfW,m_0RHpFf,LaLiga,73,98.63,31.87,0.19,RegularPlay,False,LeftFoot
 p_12KBfW,m_0YGDXV,LaLiga,61,79.56,44.56,0.01,RegularPlay,False,LeftFoot
 p_12KBfW,m_0o44Yp,LaLiga,47,89.9,32.86,0.1,RegularPlay,False,RightFoot
@@ -10546,6 +10951,33 @@ p_134XyJ,m_3VpRQo,LaLiga,61,95.54,23.3,0.02,FromCorner,False,RightFoot
 p_134XyJ,m_403esQ,Serie A,27,93.9,36.59,0.02,FromCorner,False,Header
 p_134XyJ,m_4BpTaO,Serie A,45,95.93,34.23,0.07,ThrowInSetPiece,False,Header
 p_134XyJ,m_4cTPXD,Serie A,58,75.5,23.3,0.02,RegularPlay,False,LeftFoot
+p_13TeSG,m_0vY7UM,Premier League,76,84.85,17.27,0.01,RegularPlay,False,RightFoot
+p_13TeSG,m_1C6ALs,Premier League,73,88.29,47.43,0.02,RegularPlay,False,RightFoot
+p_13TeSG,m_1dB0Mk,Europa League,47,96.89,46.59,0.11,RegularPlay,False,LeftFoot
+p_13TeSG,m_1jQlgg,Premier League,58,83.84,26.29,0.02,RegularPlay,False,RightFoot
+p_13TeSG,m_1jQlgg,Premier League,83,92.9,31.64,0.06,RegularPlay,False,RightFoot
+p_13TeSG,m_1jQlgg,Premier League,90,86.46,34.15,0.04,RegularPlay,False,RightFoot
+p_13TeSG,m_1pWqTx,Europa League,90,83.16,35.3,0.03,RegularPlay,False,RightFoot
+p_13TeSG,m_1pWqTx,Europa League,90,86.46,32.63,0.13,RegularPlay,False,RightFoot
+p_13TeSG,m_2FcCqs,Premier League,58,78.32,48.06,0.01,RegularPlay,False,RightFoot
+p_13TeSG,m_2o61aL,Europa League,16,82.37,46.73,0.03,RegularPlay,False,RightFoot
+p_13TeSG,m_2o61aL,Europa League,54,6.66,36.9,0.0,RegularPlay,True,RightFoot
+p_13TeSG,m_2o61aL,Europa League,56,101.02,44.0,0.03,ThrowInSetPiece,False,Header
+p_13TeSG,m_2o61aL,Europa League,83,100.64,35.75,0.25,RegularPlay,False,Header
+p_13TeSG,m_36vzAY,Premier League,62,90.5,33.01,0.03,RegularPlay,False,Header
+p_13TeSG,m_3OoMXE,Premier League,79,100.73,30.29,0.15,FromCorner,False,LeftFoot
+p_13TeSG,m_3pR6Ht,Europa League,26,94.29,37.13,0.37,RegularPlay,False,LeftFoot
+p_13TeSG,m_3pR6Ht,Europa League,32,98.25,30.87,0.09,FromCorner,False,Header
+p_13TeSG,m_3pR6Ht,Europa League,52,81.36,35.83,0.02,RegularPlay,True,LeftFoot
+p_13TeSG,m_3pR6Ht,Europa League,86,96.51,30.72,0.04,FromCorner,False,Header
+p_13TeSG,m_3wfJ2l,Europa League,16,102.53,32.25,0.39,FromCorner,False,Header
+p_13TeSG,m_3wfJ2l,Europa League,46,90.4,29.88,0.11,RegularPlay,False,LeftFoot
+p_13TeSG,m_456ERm,Premier League,90,99.31,27.61,0.11,FromCorner,False,Header
+p_13TeSG,m_47jUkJ,Europa League,38,99.5,37.78,0.13,RegularPlay,False,Header
+p_13TeSG,m_4UCgxz,Europa League,27,90.3,30.95,0.05,ThrowInSetPiece,True,RightFoot
+p_13TeSG,m_4UCgxz,Europa League,44,99.21,36.9,0.33,FromCorner,False,Header
+p_13TeSG,m_4UCgxz,Europa League,58,95.93,41.89,0.03,FromCorner,False,RightFoot
+p_13TeSG,m_4UCgxz,Europa League,69,83.61,34.84,0.03,RegularPlay,False,RightFoot
 p_13eOCu,m_0NNXbi,Champions League,90,95.45,36.21,0.32,RegularPlay,False,LeftFoot
 p_13eOCu,m_0Z4lMM,Premier League,68,95.74,30.3,0.03,FromCorner,False,Header
 p_13eOCu,m_0aQZpr,Premier League,11,91.0,41.31,0.04,RegularPlay,False,LeftFoot
@@ -11985,6 +12417,14 @@ p_1DD7nu,m_2iRXYX,Premier League,26,85.82,26.4,0.03,SetPiece,False,RightFoot
 p_1DD7nu,m_2iRXYX,Premier League,84,83.61,31.41,0.03,FromCorner,False,RightFoot
 p_1DD7nu,m_2qkesJ,Premier League,21,86.25,22.39,0.06,ThrowInSetPiece,False,RightFoot
 p_1DD7nu,m_33mkP2,Premier League,30,90.4,21.83,0.04,RegularPlay,False,RightFoot
+p_1DJL1T,m_0EtGPW,Serie A,21,98.05,38.62,0.04,FromCorner,False,Header
+p_1DJL1T,m_0EtGPW,Serie A,38,99.02,37.51,0.12,SetPiece,False,Header
+p_1DJL1T,m_0UyMb1,Europa League,37,95.06,31.87,0.03,FromCorner,False,Header
+p_1DJL1T,m_0UyMb1,Europa League,51,91.9,34.99,0.06,SetPiece,False,RightFoot
+p_1DJL1T,m_11vUqp,Serie A,57,95.83,37.7,0.03,FromCorner,False,Header
+p_1DJL1T,m_38RZZw,Serie A,71,97.67,25.82,0.04,FromCorner,False,Header
+p_1DJL1T,m_3xk0EQ,Europa League,45,95.74,35.75,0.04,FromCorner,False,Header
+p_1DJL1T,m_49shDm,Serie A,39,101.11,32.86,0.51,SetPiece,False,Header
 p_1DYxFg,m_0LjmSn,Serie A,25,78.21,51.36,0.02,RegularPlay,False,RightFoot
 p_1DYxFg,m_0aZcv1,Serie A,29,95.74,33.62,0.12,RegularPlay,False,RightFoot
 p_1DYxFg,m_0aZcv1,Serie A,89,89.8,29.3,0.16,FastBreak,False,RightFoot
@@ -12843,6 +13283,22 @@ p_1HHZzz,m_2LJ55Y,LaLiga,11,91.7,33.16,0.03,SetPiece,False,Header
 p_1HHZzz,m_2zvqRU,LaLiga,76,86.46,23.02,0.02,SetPiece,False,RightFoot
 p_1HHZzz,m_3blaKl,LaLiga,13,96.8,30.49,0.05,FromCorner,False,Header
 p_1HHZzz,m_3blaKl,LaLiga,45,70.66,52.34,0.02,RegularPlay,False,LeftFoot
+p_1HKozr,m_0EtGPW,Serie A,85,86.25,23.72,0.04,RegularPlay,False,LeftFoot
+p_1HKozr,m_0EtGPW,Serie A,90,95.35,41.48,0.01,FromCorner,False,Header
+p_1HKozr,m_0Yk8DI,Europa League,81,96.22,30.42,0.08,FromCorner,False,Header
+p_1HKozr,m_0zFuVQ,Serie A,90,75.73,44.56,0.01,RegularPlay,False,RightFoot
+p_1HKozr,m_1BkWeS,Serie A,33,87.1,32.02,0.11,RegularPlay,False,LeftFoot
+p_1HKozr,m_1czVlA,Europa League,34,82.03,29.63,0.01,SetPiece,False,RightFoot
+p_1HKozr,m_2GsD7r,Serie A,28,95.64,30.95,0.05,SetPiece,False,Header
+p_1HKozr,m_2GsD7r,Serie A,30,97.96,36.29,0.09,FromCorner,False,Header
+p_1HKozr,m_2YpUvh,Serie A,32,97.38,37.2,0.07,FromCorner,False,Header
+p_1HKozr,m_2YpUvh,Serie A,74,78.21,32.7,0.01,RegularPlay,False,LeftFoot
+p_1HKozr,m_3Fk124,Serie A,90,92.0,31.71,0.05,ThrowInSetPiece,False,LeftFoot
+p_1HKozr,m_3POGfU,Serie A,21,90.9,23.3,0.02,RegularPlay,False,RightFoot
+p_1HKozr,m_3SEJYQ,Europa League,59,95.74,32.4,0.04,FromCorner,False,Header
+p_1HKozr,m_3kVvHE,Serie A,79,102.25,29.21,0.15,FromCorner,False,Header
+p_1HKozr,m_4G8O0p,Serie A,89,96.8,36.36,0.07,FromCorner,False,Header
+p_1HKozr,m_4fiwB0,Serie A,31,100.64,33.39,0.59,FromCorner,True,LeftFoot
 p_1Hb4kD,m_02MdQ1,Premier League,45,87.0,22.6,0.04,RegularPlay,False,RightFoot
 p_1Hb4kD,m_02MdQ1,Premier League,48,102.25,28.45,0.13,RegularPlay,True,LeftFoot
 p_1Hb4kD,m_02MdQ1,Premier League,75,86.78,24.35,0.09,FreeKick,True,RightFoot
@@ -13622,6 +14078,36 @@ p_1LqpX3,m_4WxXzF,Bundesliga,16,98.34,34.15,0.47,FromCorner,True,RightFoot
 p_1LqpX3,m_4WxXzF,Bundesliga,40,94.96,41.48,0.12,RegularPlay,False,RightFoot
 p_1LqpX3,m_4bvETw,Bundesliga,33,78.88,38.45,0.02,RegularPlay,False,RightFoot
 p_1LqpX3,m_4bvETw,Bundesliga,90,92.3,34.84,0.54,RegularPlay,False,RightFoot
+p_1MCzs8,m_0IWt1N,Serie A,65,82.37,21.97,0.01,FromCorner,False,RightFoot
+p_1MCzs8,m_0IWt1N,Serie A,73,90.1,42.58,0.04,FromCorner,False,RightFoot
+p_1MCzs8,m_0IWt1N,Serie A,82,91.7,37.51,0.05,RegularPlay,False,RightFoot
+p_1MCzs8,m_0SXajM,Europa League,10,90.8,45.26,0.04,RegularPlay,False,RightFoot
+p_1MCzs8,m_0SXajM,Europa League,29,94.39,47.71,0.06,RegularPlay,False,RightFoot
+p_1MCzs8,m_0YHRaL,Serie A,86,94.19,22.88,0.17,IndividualPlay,False,RightFoot
+p_1MCzs8,m_0aaz4J,Serie A,63,95.35,32.25,0.05,RegularPlay,False,Header
+p_1MCzs8,m_0aaz4J,Serie A,90,94.68,42.58,0.09,RegularPlay,False,RightFoot
+p_1MCzs8,m_0jfuHV,Serie A,68,87.64,42.24,0.1,FreeKick,False,RightFoot
+p_1MCzs8,m_1CXpzk,Serie A,90,98.05,22.25,0.25,FastBreak,True,RightFoot
+p_1MCzs8,m_1LvbyZ,Serie A,58,102.82,43.72,0.1,RegularPlay,False,LeftFoot
+p_1MCzs8,m_1OXb8i,Europa League,68,98.92,45.61,0.06,RegularPlay,False,RightFoot
+p_1MCzs8,m_1OXb8i,Europa League,83,91.4,30.95,0.25,FastBreak,True,RightFoot
+p_1MCzs8,m_1OXb8i,Europa League,90,88.18,42.29,0.08,FastBreak,False,RightFoot
+p_1MCzs8,m_1OXb8i,Europa League,90,90.9,18.67,0.03,RegularPlay,False,RightFoot
+p_1MCzs8,m_1X9Lhm,Europa League,38,91.2,30.49,0.22,RegularPlay,False,LeftFoot
+p_1MCzs8,m_1X9Lhm,Europa League,51,86.89,39.71,0.07,RegularPlay,False,RightFoot
+p_1MCzs8,m_1X9Lhm,Europa League,62,79.22,47.71,0.01,RegularPlay,False,RightFoot
+p_1MCzs8,m_2Svo0O,Serie A,79,99.11,48.98,0.02,RegularPlay,False,RightFoot
+p_1MCzs8,m_3NcBOU,Serie A,37,90.7,41.95,0.03,RegularPlay,False,RightFoot
+p_1MCzs8,m_3al03h,Europa League,90,91.7,46.59,0.07,RegularPlay,False,RightFoot
+p_1MCzs8,m_3oix3b,Europa League,17,84.51,45.54,0.02,RegularPlay,False,RightFoot
+p_1MCzs8,m_3trXpb,Serie A,23,92.4,47.99,0.02,SetPiece,False,RightFoot
+p_1MCzs8,m_3trXpb,Serie A,57,74.04,34.53,0.04,RegularPlay,False,RightFoot
+p_1MCzs8,m_4JceOj,Serie A,83,86.25,47.85,0.03,RegularPlay,False,RightFoot
+p_1MCzs8,m_4JceOj,Serie A,90,86.46,48.34,0.02,ThrowInSetPiece,False,RightFoot
+p_1MCzs8,m_4bY3v6,Serie A,43,90.0,20.71,0.02,FromCorner,False,RightFoot
+p_1MCzs8,m_4bY3v6,Serie A,54,86.46,34.99,0.1,RegularPlay,False,RightFoot
+p_1MCzs8,m_4bY3v6,Serie A,90,92.8,44.07,0.37,FastBreak,False,RightFoot
+p_1MCzs8,m_4eMmTr,Europa League,87,88.8,47.22,0.03,RegularPlay,False,RightFoot
 p_1MOiW4,m_0MGqzl,Bundesliga,89,85.06,25.65,0.06,RegularPlay,False,RightFoot
 p_1MOiW4,m_0MGqzl,Bundesliga,90,102.06,32.47,0.63,RegularPlay,True,Header
 p_1MOiW4,m_0NYaR7,Conference League,53,101.02,41.37,0.15,SetPiece,False,RightFoot
@@ -14046,6 +14532,35 @@ p_1PIjtb,m_3nNH1l,Bundesliga,16,96.99,32.17,0.08,FromCorner,False,LeftFoot
 p_1PIjtb,m_42CMdS,Bundesliga,86,82.26,40.47,0.02,RegularPlay,False,LeftFoot
 p_1PIjtb,m_42CMdS,Bundesliga,86,83.27,39.71,0.03,RegularPlay,False,LeftFoot
 p_1PIjtb,m_4GtmYR,Bundesliga,88,94.39,37.74,0.02,FromCorner,False,Header
+p_1PLZRA,m_06GRmv,Premier League,11,84.85,34.15,0.09,FastBreak,False,LeftFoot
+p_1PLZRA,m_06GRmv,Premier League,19,87.64,35.83,0.53,RegularPlay,True,LeftFoot
+p_1PLZRA,m_06GRmv,Premier League,65,96.03,31.41,0.29,RegularPlay,True,RightFoot
+p_1PLZRA,m_082ZOJ,Premier League,10,92.3,17.13,0.03,IndividualPlay,False,LeftFoot
+p_1PLZRA,m_082ZOJ,Premier League,12,98.15,33.92,0.39,RegularPlay,True,Header
+p_1PLZRA,m_082ZOJ,Premier League,38,96.22,44.7,0.34,RegularPlay,False,RightFoot
+p_1PLZRA,m_082ZOJ,Premier League,45,92.5,19.45,0.03,FastBreak,False,RightFoot
+p_1PLZRA,m_0Q8Gsq,Premier League,90,90.5,19.94,0.05,FastBreak,True,LeftFoot
+p_1PLZRA,m_0cepgv,Champions League,6,100.92,45.89,0.04,RegularPlay,False,LeftFoot
+p_1PLZRA,m_0cepgv,Champions League,27,99.02,34.99,0.18,RegularPlay,False,Header
+p_1PLZRA,m_0cepgv,Champions League,56,100.73,48.34,0.03,RegularPlay,False,LeftFoot
+p_1PLZRA,m_0x704P,Premier League,68,94.77,37.36,0.29,RegularPlay,True,RightFoot
+p_1PLZRA,m_0x704P,Premier League,78,96.03,32.4,0.1,SetPiece,False,LeftFoot
+p_1PLZRA,m_1AKktI,Premier League,54,95.74,42.58,0.06,RegularPlay,False,RightFoot
+p_1PLZRA,m_1AKktI,Premier League,90,96.61,37.73,0.05,RegularPlay,False,Header
+p_1PLZRA,m_1PhfPR,Champions League,4,100.64,32.02,0.28,SetPiece,False,Header
+p_1PLZRA,m_1jQlgg,Premier League,10,96.22,37.71,0.17,RegularPlay,False,RightFoot
+p_1PLZRA,m_1jQlgg,Premier League,27,87.0,44.98,0.05,FastBreak,False,RightFoot
+p_1PLZRA,m_1jQlgg,Premier League,43,94.77,26.69,0.3,FastBreak,False,RightFoot
+p_1PLZRA,m_1jQlgg,Premier League,67,76.97,39.71,0.04,FreeKick,False,RightFoot
+p_1PLZRA,m_1kFNSr,Premier League,43,101.97,35.07,0.77,RegularPlay,True,LeftFoot
+p_1PLZRA,m_1kFNSr,Premier League,50,96.51,42.06,0.16,RegularPlay,False,LeftFoot
+p_1PLZRA,m_1khtDL,Premier League,16,95.25,32.55,0.24,RegularPlay,False,LeftFoot
+p_1PLZRA,m_1oleI4,Champions League,90,83.16,34.38,0.05,FastBreak,False,LeftFoot
+p_1PLZRA,m_21DVon,Champions League,89,101.68,28.79,0.31,SetPiece,False,RightFoot
+p_1PLZRA,m_2P1f3f,Premier League,90,89.1,21.34,0.03,RegularPlay,False,LeftFoot
+p_1PLZRA,m_4PdqfQ,Premier League,88,95.54,41.71,0.13,SetPiece,True,LeftFoot
+p_1PLZRA,m_4eTOtT,Premier League,90,86.78,30.22,0.11,FastBreak,False,LeftFoot
+p_1PLZRA,m_4eTOtT,Premier League,90,98.44,48.7,0.02,RegularPlay,False,LeftFoot
 p_1Pf28c,m_0LtgLq,LaLiga,85,93.7,42.18,0.13,RegularPlay,True,RightFoot
 p_1Pf28c,m_1r8x3A,LaLiga,87,94.96,48.77,0.03,RegularPlay,False,RightFoot
 p_1Pf28c,m_264WEr,LaLiga,30,91.0,24.14,0.03,RegularPlay,False,LeftFoot
@@ -14831,6 +15346,13 @@ p_1UnMEE,m_3bFHSu,Premier League,50,87.32,39.21,0.08,RegularPlay,False,LeftFoot
 p_1UnMEE,m_3oZ0oC,Premier League,54,96.32,27.45,0.35,RegularPlay,False,RightFoot
 p_1UnMEE,m_3oZ0oC,Premier League,86,90.8,25.01,0.02,RegularPlay,False,Header
 p_1UnMEE,m_4eTOtT,Premier League,56,102.82,35.07,0.53,RegularPlay,True,Header
+p_1VEqfS,m_0Y0KT0,Ligue 1,10,102.72,36.44,0.32,FromCorner,False,Header
+p_1VEqfS,m_178zK8,Europa League,52,102.16,38.79,0.27,FromCorner,False,Header
+p_1VEqfS,m_1NUkx1,Europa League,15,96.8,35.07,0.09,FromCorner,False,RightFoot
+p_1VEqfS,m_1NUkx1,Europa League,48,80.68,49.96,0.02,RegularPlay,False,RightFoot
+p_1VEqfS,m_1qHJCn,Ligue 1,16,101.21,39.38,0.21,FromCorner,True,LeftFoot
+p_1VEqfS,m_2Q5HlV,Europa League,57,99.02,33.7,0.16,FromCorner,True,Header
+p_1VEqfS,m_2iweNK,Europa League,45,97.76,34.46,0.1,FromCorner,False,Header
 p_1VKWlH,m_0oKzBO,Serie A,68,98.25,34.69,0.15,RegularPlay,False,Header
 p_1VKWlH,m_0tcCin,Serie A,66,97.09,28.96,0.17,RegularPlay,False,RightFoot
 p_1VKWlH,m_1IAWU1,Serie A,13,75.5,22.39,0.01,RegularPlay,False,RightFoot
@@ -15061,6 +15583,37 @@ p_1VyH9B,m_30QBGC,Serie A,38,93.0,41.77,0.05,RegularPlay,False,RightFoot
 p_1VyH9B,m_30QBGC,Serie A,46,92.5,36.82,0.5,RegularPlay,False,RightFoot
 p_1VyH9B,m_3LWKZ2,Serie A,31,86.57,29.72,0.04,FromCorner,False,RightFoot
 p_1VyH9B,m_3LWKZ2,Serie A,37,80.8,46.59,0.02,RegularPlay,False,RightFoot
+p_1W2VOn,m_02O7cH,LaLiga,79,82.48,27.95,0.04,RegularPlay,False,LeftFoot
+p_1W2VOn,m_05bXzH,Conference League,2,96.61,35.98,0.4,FastBreak,True,LeftFoot
+p_1W2VOn,m_05bXzH,Conference League,20,90.7,25.71,0.05,FromCorner,False,LeftFoot
+p_1W2VOn,m_05bXzH,Conference League,45,89.8,22.39,0.04,FastBreak,False,LeftFoot
+p_1W2VOn,m_0JQYb8,LaLiga,5,77.98,29.46,0.02,RegularPlay,False,LeftFoot
+p_1W2VOn,m_0JQYb8,LaLiga,8,94.96,25.71,0.09,FromCorner,False,RightFoot
+p_1W2VOn,m_0JU8Lg,LaLiga,90,101.02,28.88,0.2,RegularPlay,False,Header
+p_1W2VOn,m_0JU8Lg,LaLiga,90,91.4,23.86,0.04,RegularPlay,False,LeftFoot
+p_1W2VOn,m_0XQdtK,Conference League,19,78.54,35.14,0.04,RegularPlay,False,LeftFoot
+p_1W2VOn,m_0XQdtK,Conference League,68,89.4,22.88,0.03,RegularPlay,False,LeftFoot
+p_1W2VOn,m_0XQdtK,Conference League,81,83.84,25.94,0.09,FreeKick,False,LeftFoot
+p_1W2VOn,m_0fplYH,LaLiga,83,78.88,15.8,0.01,RegularPlay,False,LeftFoot
+p_1W2VOn,m_17QklL,LaLiga,47,84.85,23.44,0.03,RegularPlay,False,RightFoot
+p_1W2VOn,m_191S2N,LaLiga,53,87.32,21.34,0.04,FastBreak,False,LeftFoot
+p_1W2VOn,m_191S2N,LaLiga,84,95.93,38.62,0.03,FromCorner,False,Header
+p_1W2VOn,m_191S2N,LaLiga,90,91.4,35.14,0.03,RegularPlay,False,Header
+p_1W2VOn,m_1iYqeF,LaLiga,29,96.32,34.38,0.34,FastBreak,False,LeftFoot
+p_1W2VOn,m_1iYqeF,LaLiga,30,78.88,14.26,0.01,RegularPlay,False,LeftFoot
+p_1W2VOn,m_1sNgou,LaLiga,34,95.54,33.16,0.13,RegularPlay,False,LeftFoot
+p_1W2VOn,m_29HlEY,LaLiga,5,93.6,31.48,0.19,RegularPlay,False,LeftFoot
+p_1W2VOn,m_29HlEY,LaLiga,37,88.07,19.09,0.02,RegularPlay,False,LeftFoot
+p_1W2VOn,m_29HlEY,LaLiga,45,84.62,24.0,0.04,FastBreak,False,LeftFoot
+p_1W2VOn,m_2SsLls,LaLiga,33,96.61,30.49,0.33,RegularPlay,False,RightFoot
+p_1W2VOn,m_2SsLls,LaLiga,34,80.8,26.52,0.01,SetPiece,False,LeftFoot
+p_1W2VOn,m_3Hot9n,LaLiga,76,94.96,20.85,0.04,RegularPlay,False,LeftFoot
+p_1W2VOn,m_3Hot9n,LaLiga,90,96.51,28.62,0.09,RegularPlay,False,LeftFoot
+p_1W2VOn,m_3zdniU,LaLiga,63,95.64,42.58,0.06,RegularPlay,False,RightFoot
+p_1W2VOn,m_44Fh6b,LaLiga,4,95.54,22.67,0.08,RegularPlay,False,LeftFoot
+p_1W2VOn,m_44Fh6b,LaLiga,80,90.4,22.25,0.04,RegularPlay,False,LeftFoot
+p_1W2VOn,m_44Fh6b,LaLiga,90,94.1,12.53,0.04,FreeKick,False,LeftFoot
+p_1W2VOn,m_48g9h8,Conference League,15,91.3,34.61,0.04,RegularPlay,False,Header
 p_1W3oio,m_0JyqVJ,Serie A,13,76.97,36.14,0.01,RegularPlay,False,LeftFoot
 p_1W3oio,m_0JyqVJ,Serie A,21,96.03,51.71,0.02,RegularPlay,False,LeftFoot
 p_1W3oio,m_0TTmsS,Serie A,54,77.19,39.38,0.01,RegularPlay,True,LeftFoot
@@ -16108,6 +16661,13 @@ p_1cDSaC,m_4Fb4b2,Serie A,33,93.4,25.53,0.09,RegularPlay,False,LeftFoot
 p_1cDSaC,m_4Fb4b2,Serie A,45,96.8,19.66,0.03,FromCorner,False,RightFoot
 p_1cDSaC,m_4Fb4b2,Serie A,56,93.4,24.35,0.15,FastBreak,False,LeftFoot
 p_1cDSaC,m_4Fb4b2,Serie A,56,101.4,20.57,0.02,FastBreak,False,RightFoot
+p_1cMVcm,m_0KBQTK,Conference League,56,101.49,31.41,0.91,SetPiece,False,LeftFoot
+p_1cMVcm,m_0wbYXP,Premier League,17,97.09,29.72,0.03,FromCorner,False,Header
+p_1cMVcm,m_1XoHOT,Conference League,74,96.12,36.9,0.05,FromCorner,False,Header
+p_1cMVcm,m_1gBZfF,Premier League,90,97.18,30.33,0.18,RegularPlay,False,Header
+p_1cMVcm,m_1vRKND,Premier League,88,96.51,36.29,0.09,FromCorner,False,RightFoot
+p_1cMVcm,m_2v2zqD,Premier League,58,97.86,43.3,0.02,SetPiece,False,Header
+p_1cMVcm,m_3TWXJF,World Cup,78,97.47,27.03,0.03,FromCorner,False,Header
 p_1cSetY,m_1bwVVC,Serie A,26,101.87,31.79,0.72,RegularPlay,False,LeftFoot
 p_1cSetY,m_1llq4r,Serie A,45,83.39,45.75,0.03,RegularPlay,False,LeftFoot
 p_1cSetY,m_2HUy6u,Serie A,44,100.73,41.23,0.06,FromCorner,False,Header
@@ -16380,6 +16940,41 @@ p_1eJWYn,m_0x6R7u,Bundesliga,90,99.88,37.74,0.19,FromCorner,False,Header
 p_1eJWYn,m_2QLnrE,Bundesliga,90,98.34,32.02,0.15,RegularPlay,False,Header
 p_1eJWYn,m_2aM68r,Bundesliga,20,98.63,46.31,0.03,RegularPlay,False,RightFoot
 p_1eJWYn,m_4G5VKg,Bundesliga,29,83.61,30.29,0.03,RegularPlay,False,RightFoot
+p_1eSFLq,m_04dNgx,LaLiga,81,95.83,47.01,0.03,RegularPlay,False,RightFoot
+p_1eSFLq,m_0fAZws,LaLiga,3,93.9,47.99,0.04,RegularPlay,False,RightFoot
+p_1eSFLq,m_0fAZws,LaLiga,18,88.8,45.12,0.04,RegularPlay,False,RightFoot
+p_1eSFLq,m_0fAZws,LaLiga,28,94.19,45.26,0.03,RegularPlay,False,RightFoot
+p_1eSFLq,m_0fAZws,LaLiga,36,100.92,47.15,0.03,RegularPlay,False,LeftFoot
+p_1eSFLq,m_0oBsaA,LaLiga,17,81.02,32.55,0.03,RegularPlay,False,RightFoot
+p_1eSFLq,m_0oBsaA,LaLiga,40,96.03,22.11,0.03,RegularPlay,False,RightFoot
+p_1eSFLq,m_0oBsaA,LaLiga,64,94.39,21.69,0.23,FastBreak,False,RightFoot
+p_1eSFLq,m_10mGKZ,LaLiga,90,91.6,42.93,0.06,FastBreak,False,RightFoot
+p_1eSFLq,m_10mGKZ,LaLiga,90,78.77,37.68,0.06,FreeKick,False,RightFoot
+p_1eSFLq,m_1CXNvY,Champions League,28,96.8,19.73,0.04,RegularPlay,True,RightFoot
+p_1eSFLq,m_1CXNvY,Champions League,52,89.9,25.19,0.06,RegularPlay,False,LeftFoot
+p_1eSFLq,m_1G8afA,LaLiga,76,85.49,43.23,0.06,RegularPlay,False,RightFoot
+p_1eSFLq,m_1sTb9T,Champions League,88,84.85,48.91,0.02,RegularPlay,False,RightFoot
+p_1eSFLq,m_1sTb9T,Champions League,90,91.6,47.57,0.04,RegularPlay,False,RightFoot
+p_1eSFLq,m_1ykHPc,Champions League,78,92.6,22.88,0.04,RegularPlay,False,RightFoot
+p_1eSFLq,m_29HlEY,LaLiga,90,97.09,46.87,0.06,FromCorner,False,RightFoot
+p_1eSFLq,m_2pL8us,LaLiga,78,90.4,33.62,0.06,RegularPlay,False,RightFoot
+p_1eSFLq,m_2sWoZr,LaLiga,59,100.07,31.1,0.33,FastBreak,False,RightFoot
+p_1eSFLq,m_2sWoZr,LaLiga,79,102.82,39.97,0.17,RegularPlay,False,Header
+p_1eSFLq,m_2sWoZr,LaLiga,90,97.76,34.76,0.19,FromCorner,False,Header
+p_1eSFLq,m_3BcL69,LaLiga,4,90.1,21.27,0.04,RegularPlay,False,LeftFoot
+p_1eSFLq,m_3BcL69,LaLiga,39,93.6,20.01,0.04,RegularPlay,False,RightFoot
+p_1eSFLq,m_3BcL69,LaLiga,43,92.4,40.3,0.07,RegularPlay,False,RightFoot
+p_1eSFLq,m_3BcL69,LaLiga,47,95.93,23.86,0.06,RegularPlay,False,RightFoot
+p_1eSFLq,m_3BduXL,LaLiga,11,95.06,20.99,0.05,RegularPlay,False,RightFoot
+p_1eSFLq,m_3BduXL,LaLiga,76,85.82,40.39,0.11,FreeKick,False,RightFoot
+p_1eSFLq,m_3BduXL,LaLiga,76,97.96,33.7,0.52,FastBreak,True,RightFoot
+p_1eSFLq,m_3lOdOt,LaLiga,42,96.03,46.59,0.05,RegularPlay,False,LeftFoot
+p_1eSFLq,m_3lgZwP,Champions League,8,101.4,46.31,0.06,RegularPlay,False,LeftFoot
+p_1eSFLq,m_3lgZwP,Champions League,10,83.27,41.48,0.05,RegularPlay,False,RightFoot
+p_1eSFLq,m_3lgZwP,Champions League,31,84.62,44.14,0.05,RegularPlay,False,RightFoot
+p_1eSFLq,m_40ta2o,LaLiga,90,90.5,37.13,0.1,RegularPlay,False,RightFoot
+p_1eSFLq,m_46YImz,LaLiga,82,93.2,48.41,0.04,RegularPlay,False,RightFoot
+p_1eSFLq,m_4P6eVO,LaLiga,81,90.5,44.28,0.06,RegularPlay,False,RightFoot
 p_1eulJP,m_0PY7HY,Premier League,66,99.59,20.43,0.08,RegularPlay,False,RightFoot
 p_1eulJP,m_2QMBm8,Europa League,66,98.05,26.0,0.05,RegularPlay,False,LeftFoot
 p_1eulJP,m_2ld38x,Premier League,70,96.89,25.07,0.02,SetPiece,False,Header
@@ -16892,6 +17487,39 @@ p_1hTEsN,m_3yuZtZ,Premier League,34,100.64,34.15,0.22,FromCorner,True,Header
 p_1hTEsN,m_3yuZtZ,Premier League,56,100.35,33.77,0.2,FromCorner,False,OtherBodyParts
 p_1hTEsN,m_3yuZtZ,Premier League,56,102.06,34.61,0.4,FromCorner,True,RightFoot
 p_1hTEsN,m_4eiVBq,Premier League,70,95.54,31.56,0.23,FromCorner,False,RightFoot
+p_1hTvqh,m_0AeRv8,Serie A,7,91.9,44.63,0.02,RegularPlay,False,RightFoot
+p_1hTvqh,m_0AeRv8,Serie A,14,91.3,52.69,0.01,RegularPlay,False,RightFoot
+p_1hTvqh,m_0AeRv8,Serie A,48,95.93,46.87,0.09,RegularPlay,True,RightFoot
+p_1hTvqh,m_0AeRv8,Serie A,55,90.5,40.89,0.04,RegularPlay,False,RightFoot
+p_1hTvqh,m_0UhKBP,Champions League,67,88.29,34.84,0.1,RegularPlay,True,RightFoot
+p_1hTvqh,m_1a2cac,Champions League,90,90.2,32.93,0.21,FastBreak,True,RightFoot
+p_1hTvqh,m_1a3iYl,Serie A,30,89.3,47.29,0.03,RegularPlay,False,RightFoot
+p_1hTvqh,m_1a3iYl,Serie A,52,87.43,37.78,0.13,FastBreak,True,RightFoot
+p_1hTvqh,m_1a3iYl,Serie A,57,91.8,44.63,0.05,RegularPlay,False,RightFoot
+p_1hTvqh,m_1puJfK,Champions League,86,90.0,49.19,0.02,RegularPlay,True,RightFoot
+p_1hTvqh,m_2BZlmX,Serie A,26,92.5,42.58,0.09,RegularPlay,False,RightFoot
+p_1hTvqh,m_2HUy6u,Serie A,57,79.44,51.71,0.01,RegularPlay,False,RightFoot
+p_1hTvqh,m_2HUy6u,Serie A,65,86.67,48.41,0.01,RegularPlay,False,RightFoot
+p_1hTvqh,m_2HUy6u,Serie A,78,97.09,48.55,0.02,RegularPlay,False,RightFoot
+p_1hTvqh,m_2HUy6u,Serie A,87,93.3,46.31,0.02,RegularPlay,False,RightFoot
+p_1hTvqh,m_2HUy6u,Serie A,90,91.2,48.06,0.03,RegularPlay,False,LeftFoot
+p_1hTvqh,m_2JNvjn,Serie A,7,86.67,47.57,0.01,FromCorner,True,RightFoot
+p_1hTvqh,m_2JNvjn,Serie A,49,80.8,44.14,0.04,RegularPlay,False,LeftFoot
+p_1hTvqh,m_2JNvjn,Serie A,60,89.5,48.27,0.03,RegularPlay,False,RightFoot
+p_1hTvqh,m_2V6hYl,Serie A,45,101.11,46.8,0.06,FastBreak,False,RightFoot
+p_1hTvqh,m_2V6hYl,Serie A,51,80.01,29.55,0.03,RegularPlay,False,RightFoot
+p_1hTvqh,m_2V6hYl,Serie A,51,92.3,42.87,0.11,FastBreak,False,RightFoot
+p_1hTvqh,m_2V6hYl,Serie A,70,92.0,51.5,0.03,RegularPlay,False,RightFoot
+p_1hTvqh,m_34UmrP,Serie A,2,93.2,42.18,0.15,RegularPlay,False,RightFoot
+p_1hTvqh,m_3OejtE,Serie A,10,85.17,44.7,0.01,FromCorner,False,LeftFoot
+p_1hTvqh,m_3OejtE,Serie A,65,93.5,46.03,0.07,RegularPlay,False,RightFoot
+p_1hTvqh,m_3OejtE,Serie A,74,87.32,38.28,0.1,RegularPlay,False,RightFoot
+p_1hTvqh,m_3OejtE,Serie A,76,91.4,40.55,0.02,FromCorner,False,Header
+p_1hTvqh,m_3YjGHp,Serie A,26,90.8,48.27,0.02,RegularPlay,False,RightFoot
+p_1hTvqh,m_3buQhd,Serie A,59,91.6,48.7,0.03,RegularPlay,False,RightFoot
+p_1hTvqh,m_3jhPbP,Champions League,47,94.1,49.89,0.05,RegularPlay,False,LeftFoot
+p_1hTvqh,m_4ZHuDq,Serie A,76,91.4,43.58,0.06,RegularPlay,False,RightFoot
+p_1hTvqh,m_4ZHuDq,Serie A,82,87.86,36.44,0.13,RegularPlay,True,RightFoot
 p_1hk9Kg,m_0A2hDi,Premier League,49,96.61,34.84,0.4,FastBreak,False,LeftFoot
 p_1hk9Kg,m_0Dthfd,World Cup,10,74.49,33.01,0.01,FromCorner,False,LeftFoot
 p_1hk9Kg,m_0NHMJc,Premier League,30,87.64,24.0,0.02,RegularPlay,False,LeftFoot
@@ -17077,6 +17705,32 @@ p_1iU9Zu,m_3wFy7w,Bundesliga,11,97.18,23.02,0.07,RegularPlay,False,RightFoot
 p_1iU9Zu,m_4Tc4Zv,Bundesliga,47,92.9,26.4,0.16,FastBreak,False,LeftFoot
 p_1iU9Zu,m_4WKSat,Bundesliga,24,96.8,42.81,0.39,RegularPlay,False,RightFoot
 p_1iU9Zu,m_4WKSat,Bundesliga,53,92.2,44.49,0.07,RegularPlay,False,LeftFoot
+p_1iYGx2,m_08IACz,Champions League,63,99.78,23.86,0.07,RegularPlay,False,LeftFoot
+p_1iYGx2,m_09qRw9,Premier League,84,91.6,29.21,0.26,RegularPlay,False,LeftFoot
+p_1iYGx2,m_09qRw9,Premier League,90,92.7,16.92,0.02,RegularPlay,False,LeftFoot
+p_1iYGx2,m_0PY7HY,Premier League,90,100.07,20.5,0.04,RegularPlay,False,RightFoot
+p_1iYGx2,m_0RzVJW,Premier League,5,96.8,50.31,0.01,FromCorner,False,LeftFoot
+p_1iYGx2,m_0RzVJW,Premier League,29,96.51,43.04,0.07,RegularPlay,False,LeftFoot
+p_1iYGx2,m_0RzVJW,Premier League,37,98.63,49.33,0.03,RegularPlay,False,LeftFoot
+p_1iYGx2,m_0qKphk,Premier League,84,97.67,25.42,0.38,RegularPlay,True,LeftFoot
+p_1iYGx2,m_0qKphk,Premier League,86,96.8,24.28,0.2,RegularPlay,False,LeftFoot
+p_1iYGx2,m_0sJ5Pr,Premier League,15,100.92,21.41,0.1,RegularPlay,False,LeftFoot
+p_1iYGx2,m_0sJ5Pr,Premier League,45,94.96,21.62,0.03,RegularPlay,False,LeftFoot
+p_1iYGx2,m_1CXNvY,Champions League,90,86.57,26.17,0.06,FastBreak,False,LeftFoot
+p_1iYGx2,m_2Dh8PW,Premier League,70,96.22,23.3,0.1,RegularPlay,False,LeftFoot
+p_1iYGx2,m_2Pc02P,Premier League,47,97.96,33.62,0.34,RegularPlay,False,LeftFoot
+p_1iYGx2,m_2Pc02P,Premier League,48,98.25,47.29,0.09,RegularPlay,False,LeftFoot
+p_1iYGx2,m_2aRJjG,Premier League,60,92.7,44.98,0.03,FromCorner,False,LeftFoot
+p_1iYGx2,m_2aRJjG,Premier League,60,95.45,44.14,0.04,FromCorner,False,LeftFoot
+p_1iYGx2,m_2zhbml,Premier League,86,96.51,45.26,0.05,FromCorner,False,LeftFoot
+p_1iYGx2,m_33B1OJ,Premier League,90,103.77,42.87,0.02,RegularPlay,False,LeftFoot
+p_1iYGx2,m_33mkP2,Premier League,11,90.1,21.27,0.03,FromCorner,False,LeftFoot
+p_1iYGx2,m_35sZSf,Champions League,57,101.97,26.4,0.29,RegularPlay,False,LeftFoot
+p_1iYGx2,m_35vfZq,Champions League,46,95.25,21.34,0.03,RegularPlay,False,RightFoot
+p_1iYGx2,m_35vfZq,Champions League,60,93.2,19.52,0.03,FastBreak,False,RightFoot
+p_1iYGx2,m_35vfZq,Champions League,61,94.77,24.14,0.08,RegularPlay,False,LeftFoot
+p_1iYGx2,m_456ERm,Premier League,90,96.8,33.77,0.14,RegularPlay,False,LeftFoot
+p_1iYGx2,m_456ERm,Premier League,90,96.61,35.14,0.4,RegularPlay,False,LeftFoot
 p_1ivJgM,m_04e70d,Premier League,8,99.69,40.13,0.06,FromCorner,False,Header
 p_1ivJgM,m_04e70d,Premier League,69,101.02,21.48,0.03,RegularPlay,False,RightFoot
 p_1ivJgM,m_0FwEmn,Premier League,17,92.7,37.76,0.08,FromCorner,False,RightFoot
@@ -17399,6 +18053,36 @@ p_1k6sEZ,m_2w4YtZ,LaLiga,84,82.37,23.16,0.02,RegularPlay,False,RightFoot
 p_1k6sEZ,m_3CRhJ3,LaLiga,90,93.0,30.95,0.02,SetPiece,False,Header
 p_1k6sEZ,m_3W7iOW,Champions League,89,97.09,20.36,0.03,RegularPlay,False,RightFoot
 p_1k6sEZ,m_409C9v,LaLiga,37,97.38,34.53,0.2,RegularPlay,False,RightFoot
+p_1kBAo2,m_00G2wC,LaLiga,61,101.4,20.36,0.03,FastBreak,False,RightFoot
+p_1kBAo2,m_00G2wC,LaLiga,70,62.89,6.03,0.05,RegularPlay,False,RightFoot
+p_1kBAo2,m_00G2wC,LaLiga,87,90.6,21.69,0.04,RegularPlay,False,RightFoot
+p_1kBAo2,m_0FweDY,LaLiga,90,86.14,29.38,0.28,FastBreak,False,RightFoot
+p_1kBAo2,m_0PFlGq,Europa League,27,80.12,41.37,0.02,RegularPlay,False,RightFoot
+p_1kBAo2,m_0PFlGq,Europa League,34,94.58,37.86,0.43,RegularPlay,True,RightFoot
+p_1kBAo2,m_0oBsaA,LaLiga,68,91.4,37.78,0.19,RegularPlay,False,RightFoot
+p_1kBAo2,m_0oBsaA,LaLiga,76,89.6,51.57,0.02,RegularPlay,False,RightFoot
+p_1kBAo2,m_14feOi,Europa League,21,75.95,49.89,0.02,RegularPlay,False,RightFoot
+p_1kBAo2,m_19p2mk,LaLiga,57,84.17,31.1,0.1,FastBreak,False,RightFoot
+p_1kBAo2,m_1DE6dL,LaLiga,90,92.9,46.03,0.05,FastBreak,False,RightFoot
+p_1kBAo2,m_1EyMJV,Europa League,25,77.19,34.15,0.03,RegularPlay,False,RightFoot
+p_1kBAo2,m_1EyMJV,Europa League,34,86.35,37.13,0.11,RegularPlay,False,RightFoot
+p_1kBAo2,m_1IzBm7,LaLiga,7,93.2,47.08,0.04,FromCorner,False,RightFoot
+p_1kBAo2,m_1IzBm7,LaLiga,45,95.74,28.96,0.11,RegularPlay,False,RightFoot
+p_1kBAo2,m_1IzBm7,LaLiga,45,96.61,26.34,0.08,RegularPlay,False,RightFoot
+p_1kBAo2,m_1IzBm7,LaLiga,45,96.32,26.52,0.08,RegularPlay,False,RightFoot
+p_1kBAo2,m_1qSAvk,LaLiga,61,73.59,43.51,0.01,FromCorner,False,RightFoot
+p_1kBAo2,m_1qSAvk,LaLiga,80,91.8,34.0,0.15,RegularPlay,True,RightFoot
+p_1kBAo2,m_2mgluZ,LaLiga,32,76.85,41.37,0.02,RegularPlay,False,RightFoot
+p_1kBAo2,m_39aXaz,LaLiga,56,90.4,37.66,0.12,RegularPlay,False,RightFoot
+p_1kBAo2,m_39aXaz,LaLiga,65,79.22,33.47,0.03,RegularPlay,False,RightFoot
+p_1kBAo2,m_3blaKl,LaLiga,90,92.9,32.86,0.28,FastBreak,False,RightFoot
+p_1kBAo2,m_3jy0c8,LaLiga,81,88.5,20.36,0.04,FastBreak,False,RightFoot
+p_1kBAo2,m_3um1jI,LaLiga,39,76.97,51.29,0.01,RegularPlay,False,RightFoot
+p_1kBAo2,m_3um1jI,LaLiga,73,94.39,42.7,0.26,ThrowInSetPiece,False,LeftFoot
+p_1kBAo2,m_3xHloy,LaLiga,37,94.48,44.56,0.14,RegularPlay,False,RightFoot
+p_1kBAo2,m_4IWJ0T,Europa League,90,78.54,34.99,0.03,RegularPlay,False,RightFoot
+p_1kBAo2,m_4RxygM,LaLiga,72,86.25,40.05,0.02,FromCorner,False,LeftFoot
+p_1kBAo2,m_4RxygM,LaLiga,77,77.3,50.73,0.02,RegularPlay,False,RightFoot
 p_1kDxsz,m_10Vh2L,Premier League,19,89.9,33.31,0.11,RegularPlay,False,RightFoot
 p_1kDxsz,m_1C6ALs,Premier League,39,79.89,33.62,0.03,RegularPlay,False,RightFoot
 p_1kDxsz,m_1C6ALs,Premier League,40,83.84,30.34,0.04,RegularPlay,False,RightFoot
@@ -17581,6 +18265,12 @@ p_1lPV7t,m_35SOSr,Serie A,90,94.48,30.34,0.04,RegularPlay,False,Header
 p_1lPV7t,m_3ilSHS,Serie A,45,81.25,19.02,0.02,RegularPlay,False,LeftFoot
 p_1lPV7t,m_4EqFOr,Serie A,30,95.45,25.48,0.1,RegularPlay,False,RightFoot
 p_1lPV7t,m_4T3UsB,Serie A,9,94.48,31.1,0.37,RegularPlay,False,LeftFoot
+p_1lenFW,m_0ARlj0,Ligue 1,72,78.54,35.98,0.02,FromCorner,False,LeftFoot
+p_1lenFW,m_1jUg7U,Ligue 1,76,77.53,46.17,0.03,RegularPlay,False,LeftFoot
+p_1lenFW,m_3BXa8X,Europa League,28,98.34,9.84,0.03,FreeKick,False,LeftFoot
+p_1lenFW,m_3SfyDF,Europa League,10,86.14,35.91,0.02,FromCorner,False,LeftFoot
+p_1lenFW,m_3SfyDF,Europa League,30,88.29,20.08,0.06,FreeKick,False,LeftFoot
+p_1lenFW,m_4DSfwS,Ligue 1,51,77.87,44.0,0.03,RegularPlay,False,LeftFoot
 p_1m9ivS,m_1BvlNa,Bundesliga,62,98.05,32.25,0.1,FromCorner,True,Header
 p_1m9ivS,m_1dBmvX,Bundesliga,6,97.09,27.45,0.02,FromCorner,False,Header
 p_1m9ivS,m_1dBmvX,Bundesliga,28,96.89,30.05,0.04,FromCorner,False,Header
@@ -18602,6 +19292,10 @@ p_1ssPin,m_2tHnwW,LaLiga,23,78.88,26.05,0.0,SetPiece,False,RightFoot
 p_1ssPin,m_3XWnNe,Europa League,71,93.4,30.57,0.03,RegularPlay,False,Header
 p_1ssPin,m_4fq6WR,LaLiga,36,90.8,31.25,0.05,FromCorner,False,LeftFoot
 p_1ssPin,m_4fq6WR,LaLiga,85,94.68,32.86,0.03,FromCorner,False,Header
+p_1t9ml8,m_0xu9g4,Ligue 1,5,100.92,39.55,0.14,RegularPlay,False,Header
+p_1t9ml8,m_1cDK4F,Champions League,58,93.4,26.0,0.05,RegularPlay,False,RightFoot
+p_1t9ml8,m_1uNFRb,Ligue 1,66,80.8,23.3,0.03,RegularPlay,False,RightFoot
+p_1t9ml8,m_2lKiE7,Ligue 1,66,80.8,44.14,0.02,RegularPlay,False,RightFoot
 p_1tMONW,m_4B4PPm,Premier League,20,96.22,33.62,0.05,FromCorner,False,Header
 p_1tkySm,m_05X83B,LaLiga,25,96.12,40.39,0.04,RegularPlay,False,Header
 p_1tkySm,m_05wLLx,LaLiga,3,98.63,31.64,0.43,RegularPlay,False,RightFoot
@@ -18679,6 +19373,11 @@ p_1uTElw,m_2Sd4YB,LaLiga,85,80.8,49.19,0.04,FreeKick,False,RightFoot
 p_1uTElw,m_3dkwS5,LaLiga,7,76.52,41.95,0.01,SetPiece,False,RightFoot
 p_1uTElw,m_4IuJZN,LaLiga,69,73.48,26.0,0.02,RegularPlay,False,RightFoot
 p_1uTElw,m_4Wa4Xn,LaLiga,90,100.92,21.34,0.04,FromCorner,False,LeftFoot
+p_1ua3fF,m_05FLmn,Champions League,9,83.84,27.28,0.04,SetPiece,False,LeftFoot
+p_1ua3fF,m_0mKXOV,LaLiga,63,80.12,42.29,0.02,RegularPlay,False,LeftFoot
+p_1ua3fF,m_1oi3TO,Champions League,90,85.6,35.75,0.04,FromCorner,False,LeftFoot
+p_1ua3fF,m_38z9Pj,Champions League,19,83.05,44.28,0.02,FromCorner,False,LeftFoot
+p_1ua3fF,m_3J8VGz,LaLiga,47,91.3,48.91,0.02,RegularPlay,False,LeftFoot
 p_1uftsH,m_05wLLx,LaLiga,65,81.13,25.07,0.01,RegularPlay,False,RightFoot
 p_1uftsH,m_0u0lIt,LaLiga,88,93.5,16.15,0.02,RegularPlay,False,RightFoot
 p_1uftsH,m_0u0lIt,LaLiga,90,80.23,40.97,0.02,RegularPlay,False,RightFoot
@@ -18900,6 +19599,11 @@ p_1vKrAw,m_4SgUQz,Bundesliga,45,86.14,34.38,0.06,RegularPlay,False,RightFoot
 p_1vKrAw,m_4SgUQz,Bundesliga,84,96.41,35.53,0.34,RegularPlay,True,RightFoot
 p_1vKrAw,m_4TrpgW,Bundesliga,25,94.29,44.35,0.04,RegularPlay,False,RightFoot
 p_1vKrAw,m_4TrpgW,Bundesliga,49,95.83,34.53,0.34,RegularPlay,False,RightFoot
+p_1va7wH,m_2XIcTz,Europa League,34,98.44,19.66,0.04,RegularPlay,False,LeftFoot
+p_1va7wH,m_2XIcTz,Europa League,77,93.5,20.15,0.05,RegularPlay,False,RightFoot
+p_1va7wH,m_3aLNUN,LaLiga,26,79.67,20.43,0.04,FastBreak,False,RightFoot
+p_1va7wH,m_3r3xwH,Europa League,31,74.15,33.77,0.01,FromCorner,False,RightFoot
+p_1va7wH,m_3r3xwH,Europa League,90,98.63,19.45,0.03,RegularPlay,False,RightFoot
 p_1vbc7n,m_0P7Cpn,Bundesliga,84,32.54,11.74,0.06,FastBreak,False,RightFoot
 p_1vbc7n,m_108bSx,Bundesliga,54,91.7,31.79,0.3,RegularPlay,False,RightFoot
 p_1vbc7n,m_108bSx,Bundesliga,90,95.54,33.47,0.11,RegularPlay,False,LeftFoot
@@ -19153,6 +19857,28 @@ p_1x2LvW,m_32dYs8,Serie A,49,75.95,46.03,0.03,FreeKick,False,RightFoot
 p_1x2LvW,m_3GZEzI,Serie A,13,97.28,22.53,0.07,RegularPlay,False,LeftFoot
 p_1x2LvW,m_3J5ct4,Serie A,68,70.66,28.88,0.01,SetPiece,False,RightFoot
 p_1x2LvW,m_4AXRMi,Serie A,61,79.67,33.62,0.04,RegularPlay,False,LeftFoot
+p_1xC8fl,m_02A0gu,Ligue 1,78,94.19,46.31,0.03,RegularPlay,False,RightFoot
+p_1xC8fl,m_0Ae5Wf,Ligue 1,66,92.7,49.96,0.04,RegularPlay,False,RightFoot
+p_1xC8fl,m_0E0z88,Ligue 1,45,92.9,37.66,0.14,RegularPlay,False,RightFoot
+p_1xC8fl,m_0PTjLe,Ligue 1,90,101.11,30.28,0.16,FromCorner,False,Header
+p_1xC8fl,m_0nisQj,Europa League,55,75.5,31.79,0.01,SetPiece,False,RightFoot
+p_1xC8fl,m_1JNMA0,Ligue 1,3,81.81,49.33,0.02,RegularPlay,False,RightFoot
+p_1xC8fl,m_1JNMA0,Ligue 1,34,90.2,40.05,0.09,RegularPlay,False,RightFoot
+p_1xC8fl,m_1JNMA0,Ligue 1,41,92.0,43.04,0.07,RegularPlay,False,RightFoot
+p_1xC8fl,m_1siSPm,Europa League,36,81.36,36.59,0.02,RegularPlay,False,RightFoot
+p_1xC8fl,m_1siSPm,Europa League,41,81.58,39.71,0.02,RegularPlay,True,RightFoot
+p_1xC8fl,m_1siSPm,Europa League,50,95.35,46.87,0.06,FastBreak,False,LeftFoot
+p_1xC8fl,m_1siSPm,Europa League,59,100.92,38.79,0.28,RegularPlay,True,Header
+p_1xC8fl,m_1siSPm,Europa League,63,93.3,42.64,0.06,RegularPlay,False,RightFoot
+p_1xC8fl,m_23vuR9,Europa League,88,95.74,21.2,0.04,RegularPlay,False,RightFoot
+p_1xC8fl,m_2skbgT,Europa League,39,96.61,31.1,0.08,FromCorner,False,Header
+p_1xC8fl,m_2x8TVG,Europa League,22,83.95,52.2,0.02,FromCorner,False,RightFoot
+p_1xC8fl,m_2x8TVG,Europa League,45,92.2,21.97,0.05,RegularPlay,False,LeftFoot
+p_1xC8fl,m_39CZdn,Ligue 1,8,91.7,19.45,0.03,FastBreak,False,LeftFoot
+p_1xC8fl,m_3y5uVM,Ligue 1,74,91.4,45.26,0.04,RegularPlay,False,RightFoot
+p_1xC8fl,m_4eDSoP,Ligue 1,15,83.61,43.3,0.02,FromCorner,False,RightFoot
+p_1xC8fl,m_4eDSoP,Ligue 1,16,83.84,40.05,0.03,FromCorner,False,RightFoot
+p_1xC8fl,m_4eDSoP,Ligue 1,24,96.8,30.95,0.18,SetPiece,False,RightFoot
 p_1xJbWg,m_03AVLb,Ligue 1,62,96.12,38.54,0.13,RegularPlay,False,Header
 p_1xJbWg,m_0LFqG8,Ligue 1,90,90.7,37.73,0.15,RegularPlay,False,RightFoot
 p_1xJbWg,m_0LoOHb,Champions League,57,94.68,43.3,0.04,RegularPlay,False,RightFoot
@@ -19607,6 +20333,14 @@ p_2071zC,m_3hzMXG,Ligue 1,31,101.87,28.03,0.12,FromCorner,False,Header
 p_2071zC,m_3uh3vO,Ligue 1,56,96.8,33.92,0.06,FromCorner,False,Header
 p_2071zC,m_41rhSn,Ligue 1,30,95.25,34.38,0.04,FromCorner,False,Header
 p_2071zC,m_4axwU3,Ligue 1,73,95.54,33.47,0.04,FromCorner,False,Header
+p_207PS8,m_180Stf,Premier League,45,92.7,28.45,0.05,SetPiece,False,RightFoot
+p_207PS8,m_2NQSPn,Premier League,58,96.61,38.62,0.05,FromCorner,False,Header
+p_207PS8,m_2YaNXt,Champions League,6,98.92,38.79,0.06,FromCorner,False,Header
+p_207PS8,m_2fvbjm,Premier League,20,76.18,19.59,0.02,RegularPlay,False,RightFoot
+p_207PS8,m_2fvbjm,Premier League,50,91.4,21.83,0.03,RegularPlay,False,RightFoot
+p_207PS8,m_3rO48g,Premier League,90,90.2,28.62,0.13,RegularPlay,False,RightFoot
+p_207PS8,m_470HsT,Champions League,49,101.02,29.55,0.12,FromCorner,False,Header
+p_207PS8,m_470HsT,Champions League,64,76.4,27.28,0.02,RegularPlay,False,RightFoot
 p_20JjbV,m_0IWt1N,Serie A,65,94.19,29.46,0.02,FromCorner,False,Header
 p_20JjbV,m_0aaz4J,Serie A,28,80.91,43.04,0.03,RegularPlay,False,LeftFoot
 p_20JjbV,m_0aaz4J,Serie A,44,93.1,47.36,0.03,ThrowInSetPiece,False,LeftFoot
@@ -20046,6 +20780,9 @@ p_220Dot,m_4IpfdV,Premier League,25,102.16,28.62,0.59,RegularPlay,False,Header
 p_220Dot,m_4R1fZJ,World Cup,90,90.5,31.71,0.16,RegularPlay,True,LeftFoot
 p_220Dot,m_4R1fZJ,World Cup,90,81.7,36.06,0.03,RegularPlay,False,LeftFoot
 p_220Dot,m_4eGVm5,Premier League,10,87.0,28.2,0.06,SetPiece,False,LeftFoot
+p_22Ahvs,m_0d032U,Premier League,50,93.8,31.87,0.02,FromCorner,False,Header
+p_22Ahvs,m_0fciVz,World Cup,90,96.7,32.17,0.18,RegularPlay,True,Header
+p_22Ahvs,m_0x6FhT,Premier League,20,98.25,36.44,0.78,SetPiece,True,Header
 p_22XoyX,m_0Ae5Wf,Ligue 1,7,98.05,37.28,0.31,RegularPlay,True,LeftFoot
 p_22XoyX,m_0Ae5Wf,Ligue 1,41,94.39,25.71,0.14,RegularPlay,False,LeftFoot
 p_22XoyX,m_0Ae5Wf,Ligue 1,55,94.48,17.97,0.02,RegularPlay,True,LeftFoot
@@ -20992,6 +21729,10 @@ p_27qlxE,m_42yosl,Bundesliga,16,83.05,23.58,0.02,RegularPlay,False,RightFoot
 p_27qlxE,m_4LY2V5,Bundesliga,50,90.7,37.36,0.06,FromCorner,False,RightFoot
 p_27qlxE,m_4Tc4Zv,Bundesliga,16,100.73,42.47,0.05,SetPiece,False,RightFoot
 p_27qlxE,m_4Tc4Zv,Bundesliga,53,97.67,38.12,0.29,SetPiece,True,LeftFoot
+p_28Vpt9,m_3trJr6,LaLiga,24,75.95,27.78,0.03,RegularPlay,False,RightFoot
+p_28Vpt9,m_4PWnch,LaLiga,18,80.8,23.58,0.02,RegularPlay,False,RightFoot
+p_28Vpt9,m_4gbaDJ,Europa League,44,83.95,26.17,0.06,RegularPlay,False,RightFoot
+p_28Vpt9,m_4gbaDJ,Europa League,61,89.6,28.45,0.02,FromCorner,False,RightFoot
 p_28clpa,m_0RlU4T,Champions League,65,103.58,27.78,0.07,FromCorner,False,Header
 p_28clpa,m_0YqDFz,Champions League,5,100.45,32.4,0.24,FromCorner,False,Header
 p_28clpa,m_0YqDFz,Champions League,34,99.88,33.16,0.18,FromCorner,False,Header
@@ -21523,6 +22264,15 @@ p_2B3zJq,m_4YJ24U,Champions League,90,100.92,32.7,0.43,FastBreak,False,RightFoot
 p_2B3zJq,m_4aRCGH,Serie A,19,81.47,32.55,0.03,RegularPlay,False,LeftFoot
 p_2B3zJq,m_4aRCGH,Serie A,26,84.17,37.36,0.04,RegularPlay,False,LeftFoot
 p_2B3zJq,m_4aRCGH,Serie A,45,101.68,36.67,0.23,FromCorner,False,RightFoot
+p_2BDI7G,m_0y0s4k,LaLiga,83,94.48,26.0,0.38,RegularPlay,True,LeftFoot
+p_2BDI7G,m_18d8lN,LaLiga,4,98.63,37.2,0.27,FromCorner,True,RightFoot
+p_2BDI7G,m_1Ux0dJ,LaLiga,45,101.87,39.71,0.25,SetPiece,False,LeftFoot
+p_2BDI7G,m_1uEzy1,LaLiga,28,82.15,27.53,0.02,RegularPlay,False,LeftFoot
+p_2BDI7G,m_28k2im,Champions League,47,85.82,31.25,0.06,RegularPlay,False,LeftFoot
+p_2BDI7G,m_2OVsOt,Champions League,18,99.78,31.25,0.25,SetPiece,True,RightFoot
+p_2BDI7G,m_2mXVQY,LaLiga,13,79.44,35.6,0.03,RegularPlay,False,LeftFoot
+p_2BDI7G,m_2rzGlt,LaLiga,65,84.51,31.71,0.05,FromCorner,False,LeftFoot
+p_2BDI7G,m_3YPXiT,LaLiga,64,79.67,37.95,0.04,RegularPlay,False,LeftFoot
 p_2BHLpo,m_0Grhzz,Premier League,67,94.87,19.16,0.02,ThrowInSetPiece,False,RightFoot
 p_2BHLpo,m_0dDhjc,Premier League,41,92.5,35.75,0.02,SetPiece,False,Header
 p_2BHLpo,m_0dDhjc,Premier League,71,92.6,34.08,0.03,RegularPlay,False,Header
@@ -21691,6 +22441,7 @@ p_2CeDzH,m_4IuJZN,LaLiga,32,98.73,37.78,0.14,FromCorner,False,Header
 p_2CeDzH,m_4J9uFR,LaLiga,45,83.5,21.13,0.02,RegularPlay,False,RightFoot
 p_2CeDzH,m_4KpZfw,LaLiga,69,101.02,26.29,0.24,RegularPlay,False,RightFoot
 p_2CeDzH,m_4bUg08,LaLiga,45,92.8,24.96,0.02,SetPiece,False,Header
+p_2Cr8Ms,m_47SyVJ,World Cup,33,99.31,26.94,0.05,SetPiece,False,Header
 p_2Crnq3,m_0GBSnO,Europa League,82,90.5,34.99,0.21,FastBreak,False,RightFoot
 p_2Crnq3,m_0LUGLv,Bundesliga,24,86.89,33.39,0.14,RegularPlay,False,RightFoot
 p_2Crnq3,m_0LUGLv,Bundesliga,38,98.44,35.07,0.13,RegularPlay,True,Header
@@ -22156,6 +22907,46 @@ p_2EHgUI,m_2ajr4Y,Ligue 1,13,90.4,29.72,0.06,RegularPlay,False,RightFoot
 p_2EHgUI,m_2skbgT,Europa League,44,92.4,50.03,0.03,RegularPlay,False,RightFoot
 p_2EHgUI,m_2zCcpT,Ligue 1,40,92.5,24.0,0.08,RegularPlay,False,LeftFoot
 p_2EHgUI,m_3uh3vO,Ligue 1,15,85.82,34.38,0.03,RegularPlay,False,RightFoot
+p_2EZ5i8,m_01DHBo,Serie A,75,84.29,24.96,0.03,RegularPlay,False,RightFoot
+p_2EZ5i8,m_06tV17,Serie A,9,89.1,41.83,0.03,RegularPlay,False,RightFoot
+p_2EZ5i8,m_06tV17,Serie A,35,100.07,45.61,0.07,RegularPlay,False,LeftFoot
+p_2EZ5i8,m_06tV17,Serie A,45,87.75,31.48,0.09,RegularPlay,False,RightFoot
+p_2EZ5i8,m_06tV17,Serie A,60,79.22,24.35,0.03,RegularPlay,False,RightFoot
+p_2EZ5i8,m_0TJ6ny,Bundesliga,29,96.61,23.02,0.04,FromCorner,False,RightFoot
+p_2EZ5i8,m_0YqDFz,Champions League,22,101.87,25.71,0.05,FromCorner,False,RightFoot
+p_2EZ5i8,m_0YqDFz,Champions League,39,101.21,48.27,0.01,RegularPlay,False,LeftFoot
+p_2EZ5i8,m_0gqoxj,Serie A,10,95.64,43.16,0.11,RegularPlay,False,LeftFoot
+p_2EZ5i8,m_0gqoxj,Serie A,53,100.16,37.71,0.18,RegularPlay,False,LeftFoot
+p_2EZ5i8,m_0gqoxj,Serie A,53,99.88,34.53,0.27,FromCorner,False,RightFoot
+p_2EZ5i8,m_0gqoxj,Serie A,61,95.74,19.3,0.02,FastBreak,False,LeftFoot
+p_2EZ5i8,m_0jU0uz,Serie A,80,101.4,21.13,0.03,FromCorner,False,RightFoot
+p_2EZ5i8,m_0tACXK,Serie A,90,93.1,31.79,0.32,RegularPlay,False,LeftFoot
+p_2EZ5i8,m_0tACXK,Serie A,90,95.25,23.16,0.06,RegularPlay,False,RightFoot
+p_2EZ5i8,m_1Dj3YD,Serie A,36,87.53,37.43,0.03,RegularPlay,False,RightFoot
+p_2EZ5i8,m_1IAWU1,Serie A,90,94.77,46.59,0.09,RegularPlay,False,LeftFoot
+p_2EZ5i8,m_1TvGUH,Serie A,83,96.89,32.55,0.33,RegularPlay,False,Header
+p_2EZ5i8,m_1YI0Ox,Serie A,90,98.92,34.23,0.3,RegularPlay,False,Header
+p_2EZ5i8,m_1YSXd5,Serie A,90,91.4,50.17,0.02,RegularPlay,False,RightFoot
+p_2EZ5i8,m_1ZPjZi,Serie A,21,91.3,35.3,0.11,RegularPlay,False,RightFoot
+p_2EZ5i8,m_1hh6ct,Serie A,87,79.89,28.45,0.02,RegularPlay,False,RightFoot
+p_2EZ5i8,m_2FaL6e,Champions League,48,97.18,37.36,0.3,RegularPlay,True,RightFoot
+p_2EZ5i8,m_2FaL6e,Champions League,56,97.67,33.92,0.17,RegularPlay,False,RightFoot
+p_2EZ5i8,m_3FYoT9,Champions League,78,84.74,46.66,0.02,RegularPlay,False,RightFoot
+p_2EZ5i8,m_3FYoT9,Champions League,86,91.4,32.25,0.14,RegularPlay,False,LeftFoot
+p_2EZ5i8,m_3Xr5bJ,Serie A,43,89.4,34.99,0.05,RegularPlay,False,RightFoot
+p_2EZ5i8,m_3Xr5bJ,Serie A,70,101.4,35.6,0.88,RegularPlay,True,RightFoot
+p_2EZ5i8,m_3bndE6,Champions League,62,94.96,31.1,0.07,RegularPlay,False,RightFoot
+p_2EZ5i8,m_3bndE6,Champions League,66,87.0,36.06,0.07,FastBreak,False,RightFoot
+p_2EZ5i8,m_3tPVTg,Champions League,10,91.4,49.89,0.02,RegularPlay,False,RightFoot
+p_2EZ5i8,m_3tPVTg,Champions League,40,96.32,46.45,0.05,FastBreak,False,LeftFoot
+p_2EZ5i8,m_3tPVTg,Champions League,43,90.8,27.45,0.07,RegularPlay,False,RightFoot
+p_2EZ5i8,m_43Du1E,Serie A,20,84.51,43.86,0.02,RegularPlay,False,RightFoot
+p_2EZ5i8,m_43Du1E,Serie A,22,91.7,43.1,0.3,RegularPlay,False,RightFoot
+p_2EZ5i8,m_43Du1E,Serie A,65,97.09,35.3,0.08,FromCorner,False,Header
+p_2EZ5i8,m_4E1Uss,Bundesliga,90,84.96,48.55,0.05,FreeKick,False,RightFoot
+p_2EZ5i8,m_4E1Uss,Bundesliga,90,90.1,44.98,0.03,SetPiece,False,RightFoot
+p_2EZ5i8,m_4bVd52,Serie A,90,91.3,43.86,0.03,RegularPlay,False,RightFoot
+p_2EZ5i8,m_4bVd52,Serie A,90,94.87,32.02,0.07,RegularPlay,False,Header
 p_2EdPO7,m_06GRmv,Premier League,74,87.0,33.01,0.13,RegularPlay,False,LeftFoot
 p_2EdPO7,m_09qRw9,Premier League,54,102.25,44.84,0.4,RegularPlay,False,LeftFoot
 p_2EdPO7,m_09qRw9,Premier League,56,92.9,23.93,0.12,FastBreak,False,RightFoot
@@ -22933,6 +23724,12 @@ p_2HbdkS,m_3yuZtZ,Premier League,62,90.8,37.71,0.09,RegularPlay,False,RightFoot
 p_2HbdkS,m_4W0FFm,Premier League,9,96.8,45.26,0.05,RegularPlay,False,LeftFoot
 p_2HbdkS,m_4W0FFm,Premier League,13,83.61,38.28,0.07,RegularPlay,False,LeftFoot
 p_2HbdkS,m_4W0FFm,Premier League,22,100.35,39.55,0.09,SetPiece,False,Header
+p_2Ho1Vf,m_0NNXbi,Champions League,21,84.29,40.05,0.04,IndividualPlay,False,LeftFoot
+p_2Ho1Vf,m_0YR5LO,Champions League,1,91.7,44.14,0.04,RegularPlay,False,LeftFoot
+p_2Ho1Vf,m_1CCSD3,Champions League,33,84.62,49.33,0.04,RegularPlay,False,LeftFoot
+p_2Ho1Vf,m_2eItHo,Premier League,69,93.4,44.28,0.05,FromCorner,False,LeftFoot
+p_2Ho1Vf,m_2pXf3w,Champions League,14,93.3,46.8,0.05,RegularPlay,False,LeftFoot
+p_2Ho1Vf,m_3p7rH6,Premier League,48,91.0,40.22,0.05,RegularPlay,False,LeftFoot
 p_2HxsKn,m_01DHBo,Serie A,25,92.2,44.49,0.02,SetPiece,False,Header
 p_2HxsKn,m_01DHBo,Serie A,48,100.64,36.44,0.7,FromCorner,False,RightFoot
 p_2HxsKn,m_01DHBo,Serie A,48,91.5,48.55,0.01,FromCorner,False,LeftFoot
@@ -23483,6 +24280,33 @@ p_2LEwWi,m_3buQhd,Serie A,43,94.1,49.4,0.02,RegularPlay,False,LeftFoot
 p_2LEwWi,m_3buQhd,Serie A,69,101.97,37.95,0.21,RegularPlay,False,LeftFoot
 p_2LEwWi,m_4YSxgv,Serie A,12,91.0,52.97,0.02,RegularPlay,False,RightFoot
 p_2LEwWi,m_4bVd52,Serie A,88,74.83,36.9,0.03,FreeKick,False,LeftFoot
+p_2LPUyl,m_0AaXaZ,Conference League,68,96.7,33.47,0.66,RegularPlay,True,RightFoot
+p_2LPUyl,m_0VkgoS,Bundesliga,16,95.35,20.15,0.03,RegularPlay,False,LeftFoot
+p_2LPUyl,m_0VkgoS,Bundesliga,69,99.21,32.17,0.57,RegularPlay,True,RightFoot
+p_2LPUyl,m_0VkgoS,Bundesliga,72,98.44,22.6,0.05,RegularPlay,False,RightFoot
+p_2LPUyl,m_0lM8lK,Conference League,90,90.7,33.92,0.07,RegularPlay,False,LeftFoot
+p_2LPUyl,m_13gvWK,Bundesliga,37,97.09,47.43,0.03,RegularPlay,False,LeftFoot
+p_2LPUyl,m_13gvWK,Bundesliga,56,91.9,36.67,0.03,SetPiece,False,Header
+p_2LPUyl,m_2C20eC,Bundesliga,26,98.63,36.36,0.11,FromCorner,False,Header
+p_2LPUyl,m_2IwSsx,Conference League,32,97.38,37.7,0.19,RegularPlay,False,RightFoot
+p_2LPUyl,m_2IwSsx,Conference League,45,97.47,49.54,0.02,FastBreak,False,LeftFoot
+p_2LPUyl,m_2IwSsx,Conference League,85,85.92,41.66,0.08,FastBreak,False,LeftFoot
+p_2LPUyl,m_2WPlsq,Bundesliga,17,85.71,34.84,0.05,FromCorner,False,RightFoot
+p_2LPUyl,m_2WPlsq,Bundesliga,30,97.76,25.82,0.16,ThrowInSetPiece,False,RightFoot
+p_2LPUyl,m_2WPlsq,Bundesliga,40,98.34,28.62,0.07,RegularPlay,False,Header
+p_2LPUyl,m_2WPlsq,Bundesliga,45,98.25,29.38,0.17,RegularPlay,False,RightFoot
+p_2LPUyl,m_2WPlsq,Bundesliga,73,99.5,30.29,0.12,FromCorner,False,Header
+p_2LPUyl,m_34ySKT,Bundesliga,4,92.4,23.72,0.13,FastBreak,False,RightFoot
+p_2LPUyl,m_3R9hXa,Bundesliga,57,83.16,48.13,0.02,RegularPlay,False,RightFoot
+p_2LPUyl,m_3q9obx,Bundesliga,10,85.17,47.99,0.01,RegularPlay,False,LeftFoot
+p_2LPUyl,m_4URqxL,Bundesliga,10,97.09,27.28,0.18,ThrowInSetPiece,False,RightFoot
+p_2LPUyl,m_4URqxL,Bundesliga,29,90.3,36.21,0.06,RegularPlay,False,LeftFoot
+p_2LPUyl,m_4URqxL,Bundesliga,34,98.05,47.01,0.03,RegularPlay,False,RightFoot
+p_2LPUyl,m_4URqxL,Bundesliga,44,93.0,36.29,0.04,SetPiece,False,OtherBodyParts
+p_2LPUyl,m_4URqxL,Bundesliga,55,97.18,46.59,0.05,RegularPlay,False,LeftFoot
+p_2LPUyl,m_4URqxL,Bundesliga,69,95.74,47.29,0.03,SetPiece,False,RightFoot
+p_2LPUyl,m_4URqxL,Bundesliga,71,89.8,32.4,0.06,RegularPlay,False,LeftFoot
+p_2LPUyl,m_4URqxL,Bundesliga,76,95.93,36.29,0.07,FromCorner,False,RightFoot
 p_2LXwxk,m_0zU7Gv,Serie A,58,77.75,27.19,0.07,FreeKick,False,LeftFoot
 p_2LXwxk,m_1a3iYl,Serie A,28,78.21,38.54,0.02,RegularPlay,False,LeftFoot
 p_2LXwxk,m_1a3iYl,Serie A,35,83.05,35.75,0.05,RegularPlay,False,LeftFoot
@@ -23814,6 +24638,25 @@ p_2NH6TX,m_46FOUQ,Ligue 1,52,87.64,20.99,0.04,FastBreak,False,RightFoot
 p_2NH6TX,m_4YrxSl,Ligue 1,55,90.5,41.95,0.09,RegularPlay,False,RightFoot
 p_2NH6TX,m_4YrxSl,Ligue 1,64,92.9,20.29,0.13,FastBreak,False,RightFoot
 p_2NH6TX,m_4YrxSl,Ligue 1,69,94.0,34.0,0.79,Penalty,False,RightFoot
+p_2NKOvr,m_15wepi,Conference League,62,87.0,25.01,0.04,RegularPlay,False,LeftFoot
+p_2NKOvr,m_15wepi,Conference League,76,98.25,29.55,0.11,RegularPlay,True,Header
+p_2NKOvr,m_15wepi,Conference League,90,100.92,27.45,0.19,RegularPlay,False,LeftFoot
+p_2NKOvr,m_1NZrwP,Premier League,59,93.7,35.14,0.05,RegularPlay,False,Header
+p_2NKOvr,m_239z3p,Conference League,84,80.68,30.65,0.04,FastBreak,False,LeftFoot
+p_2NKOvr,m_2H6Ixn,Conference League,41,96.51,32.02,0.14,FastBreak,False,Header
+p_2NKOvr,m_2H6Ixn,Conference League,44,79.67,34.84,0.02,FromCorner,False,LeftFoot
+p_2NKOvr,m_3IpfRG,Premier League,64,94.19,31.41,0.03,RegularPlay,False,Header
+p_2NKOvr,m_3IpfRG,Premier League,88,83.27,27.78,0.04,RegularPlay,False,LeftFoot
+p_2NKOvr,m_3Q3cAN,Premier League,90,89.7,27.95,0.06,SetPiece,False,RightFoot
+p_2NKOvr,m_3Q3cAN,Premier League,90,101.21,38.12,0.24,ThrowInSetPiece,False,RightFoot
+p_2NKOvr,m_3RCMGh,Premier League,90,82.15,25.01,0.06,FreeKick,False,LeftFoot
+p_2NKOvr,m_3SHlpj,Premier League,53,93.2,39.38,0.23,FastBreak,False,RightFoot
+p_2NKOvr,m_3a26O2,Premier League,90,94.0,34.0,0.79,Penalty,True,LeftFoot
+p_2NKOvr,m_3a26O2,Premier League,90,99.78,30.34,0.37,RegularPlay,False,Header
+p_2NKOvr,m_3alW6d,Premier League,65,100.64,27.28,0.23,RegularPlay,False,RightFoot
+p_2NKOvr,m_4P9K9B,Premier League,13,86.89,26.17,0.05,RegularPlay,False,LeftFoot
+p_2NKOvr,m_4P9K9B,Premier League,29,95.93,32.86,0.09,RegularPlay,False,Header
+p_2NKOvr,m_4P9K9B,Premier League,55,99.78,31.56,0.38,RegularPlay,False,LeftFoot
 p_2NT1Q7,m_0J13jm,World Cup,83,97.47,38.28,0.06,RegularPlay,False,Header
 p_2NT1Q7,m_0NMBGn,Premier League,16,99.78,42.7,0.02,FromCorner,False,Header
 p_2NT1Q7,m_0NMBGn,Premier League,45,101.3,31.41,0.28,FromCorner,False,RightFoot
@@ -24155,6 +24998,48 @@ p_2RSZ5Y,m_3gNXad,Serie A,58,101.59,27.95,0.09,FromCorner,False,Header
 p_2RSZ5Y,m_3lkPsz,Serie A,90,96.22,35.98,0.05,SetPiece,False,OtherBodyParts
 p_2RSZ5Y,m_4Tro8R,Serie A,66,94.48,34.99,0.03,FromCorner,False,Header
 p_2RSZ5Y,m_4emXOY,Serie A,74,96.22,36.75,0.05,FromCorner,False,Header
+p_2Roc4D,m_0Ae5Wf,Ligue 1,90,96.8,36.14,0.14,RegularPlay,False,RightFoot
+p_2Roc4D,m_0E0z88,Ligue 1,63,97.96,33.77,0.23,RegularPlay,False,Header
+p_2Roc4D,m_0PTjLe,Ligue 1,53,87.64,33.16,0.05,RegularPlay,False,RightFoot
+p_2Roc4D,m_0PTjLe,Ligue 1,65,101.11,29.63,0.15,RegularPlay,False,Header
+p_2Roc4D,m_0PTjLe,Ligue 1,90,97.47,28.96,0.1,RegularPlay,False,RightFoot
+p_2Roc4D,m_0PTjLe,Ligue 1,90,100.45,28.29,0.08,FromCorner,False,RightFoot
+p_2Roc4D,m_0nisQj,Europa League,6,103.1,40.39,0.09,RegularPlay,False,LeftFoot
+p_2Roc4D,m_0nisQj,Europa League,25,96.51,26.94,0.54,RegularPlay,True,RightFoot
+p_2Roc4D,m_0nisQj,Europa League,48,95.06,31.94,0.05,RegularPlay,False,Header
+p_2Roc4D,m_0nisQj,Europa League,55,93.3,33.08,0.08,SetPiece,False,RightFoot
+p_2Roc4D,m_0u76Cx,Ligue 1,24,100.64,29.46,0.12,RegularPlay,False,Header
+p_2Roc4D,m_0u76Cx,Ligue 1,39,88.07,35.3,0.09,RegularPlay,False,RightFoot
+p_2Roc4D,m_1II0NP,Ligue 1,21,98.63,35.3,0.16,RegularPlay,False,Header
+p_2Roc4D,m_1IaKiM,Ligue 1,17,96.61,33.92,0.08,FromCorner,False,Header
+p_2Roc4D,m_1IaKiM,Ligue 1,54,93.2,26.29,0.07,RegularPlay,False,RightFoot
+p_2Roc4D,m_1IaKiM,Ligue 1,68,92.6,35.6,0.03,ThrowInSetPiece,False,Header
+p_2Roc4D,m_1JNMA0,Ligue 1,73,97.76,21.76,0.05,RegularPlay,False,RightFoot
+p_2Roc4D,m_1JNMA0,Ligue 1,74,97.09,37.66,0.09,FromCorner,False,Header
+p_2Roc4D,m_1JNMA0,Ligue 1,88,96.32,37.13,0.06,RegularPlay,False,Header
+p_2Roc4D,m_1JNMA0,Ligue 1,90,93.9,30.8,0.03,ThrowInSetPiece,False,Header
+p_2Roc4D,m_1lqrlQ,Ligue 1,2,94.39,31.56,0.04,RegularPlay,False,Header
+p_2Roc4D,m_1lqrlQ,Ligue 1,10,98.73,40.72,0.04,FromCorner,False,Header
+p_2Roc4D,m_1lqrlQ,Ligue 1,35,95.25,35.98,0.12,RegularPlay,False,LeftFoot
+p_2Roc4D,m_1siSPm,Europa League,5,95.54,23.72,0.41,RegularPlay,False,RightFoot
+p_2Roc4D,m_1siSPm,Europa League,17,95.25,44.77,0.05,RegularPlay,False,RightFoot
+p_2Roc4D,m_1siSPm,Europa League,50,94.96,32.7,0.09,RegularPlay,False,RightFoot
+p_2Roc4D,m_1siSPm,Europa League,65,96.03,26.77,0.13,FastBreak,False,RightFoot
+p_2Roc4D,m_1siSPm,Europa League,78,98.82,30.49,0.16,FastBreak,False,Header
+p_2Roc4D,m_1siSPm,Europa League,90,94.77,46.87,0.02,FromCorner,False,LeftFoot
+p_2Roc4D,m_23vuR9,Europa League,70,96.03,31.1,0.46,RegularPlay,False,RightFoot
+p_2Roc4D,m_2LsbbF,Ligue 1,90,96.61,25.07,0.08,RegularPlay,False,RightFoot
+p_2Roc4D,m_2ajr4Y,Ligue 1,90,92.6,30.72,0.06,RegularPlay,False,RightFoot
+p_2Roc4D,m_2skbgT,Europa League,13,99.59,34.23,0.15,FromCorner,False,OtherBodyParts
+p_2Roc4D,m_2skbgT,Europa League,37,94.0,34.0,0.79,Penalty,True,RightFoot
+p_2Roc4D,m_2x8TVG,Europa League,64,96.22,34.23,0.1,RegularPlay,False,Header
+p_2Roc4D,m_2zCcpT,Ligue 1,89,80.23,18.46,0.01,RegularPlay,False,RightFoot
+p_2Roc4D,m_3HfEaq,Europa League,35,91.0,28.62,0.02,SetPiece,False,Header
+p_2Roc4D,m_3HfEaq,Europa League,44,94.19,29.46,0.19,RegularPlay,False,RightFoot
+p_2Roc4D,m_3HfEaq,Europa League,53,100.07,33.92,0.43,RegularPlay,False,LeftFoot
+p_2Roc4D,m_3HfEaq,Europa League,65,98.05,28.45,0.08,FromCorner,False,Header
+p_2Roc4D,m_3oix3b,Europa League,42,93.7,28.45,0.02,ThrowInSetPiece,False,Header
+p_2Roc4D,m_4gbaDJ,Europa League,46,97.96,36.59,0.13,SetPiece,False,Header
 p_2S7W9H,m_041lGf,Ligue 1,52,101.21,41.71,0.15,FromCorner,False,RightFoot
 p_2S7W9H,m_09HWjP,Ligue 1,86,96.41,32.93,0.12,RegularPlay,False,RightFoot
 p_2S7W9H,m_0kRkDV,Ligue 1,38,93.6,48.55,0.06,RegularPlay,False,RightFoot
@@ -24320,6 +25205,13 @@ p_2TJbky,m_2wRDa6,Bundesliga,9,89.1,46.87,0.06,RegularPlay,True,LeftFoot
 p_2TJbky,m_2wRDa6,Bundesliga,28,83.16,48.7,0.02,RegularPlay,False,LeftFoot
 p_2TJbky,m_4I0nKA,Bundesliga,20,96.8,46.17,0.04,RegularPlay,False,LeftFoot
 p_2TJbky,m_4I0nKA,Bundesliga,67,100.26,42.99,0.13,RegularPlay,True,LeftFoot
+p_2TNbxN,m_1lqrlQ,Ligue 1,26,71.34,40.22,0.02,RegularPlay,False,LeftFoot
+p_2TNbxN,m_1lqrlQ,Ligue 1,63,95.64,38.62,0.02,FromCorner,False,Header
+p_2TNbxN,m_1qbUnX,Ligue 1,58,98.54,37.72,0.09,FromCorner,False,Header
+p_2TNbxN,m_1qbUnX,Ligue 1,87,94.48,36.67,0.03,FromCorner,False,Header
+p_2TNbxN,m_1zuzJJ,Ligue 1,33,96.32,41.6,0.01,FromCorner,False,Header
+p_2TNbxN,m_2EwIXL,Ligue 1,10,98.73,36.9,0.09,FromCorner,False,Header
+p_2TNbxN,m_2zCcpT,Ligue 1,27,96.8,27.19,0.02,FromCorner,False,Header
 p_2TZ89p,m_00MrEl,Ligue 1,41,85.39,35.98,0.04,RegularPlay,False,RightFoot
 p_2TZ89p,m_00MrEl,Ligue 1,43,94.29,41.37,0.11,RegularPlay,False,RightFoot
 p_2TZ89p,m_0LO79f,Ligue 1,55,96.22,31.1,0.2,RegularPlay,True,RightFoot
@@ -25217,6 +26109,21 @@ p_2XPkhE,m_2jONxW,LaLiga,89,101.4,36.75,0.24,SetPiece,False,Header
 p_2XPkhE,m_2k06Sj,Europa League,51,96.51,40.39,0.02,FromCorner,False,Header
 p_2XPkhE,m_4LJZbn,LaLiga,75,98.25,31.79,0.11,FromCorner,False,Header
 p_2XPkhE,m_4LJZbn,LaLiga,86,96.12,30.42,0.06,FromCorner,False,Header
+p_2YABdx,m_12wEC8,Premier League,87,97.57,47.71,0.04,RegularPlay,False,RightFoot
+p_2YABdx,m_1jQlgg,Premier League,17,93.7,24.35,0.04,RegularPlay,False,LeftFoot
+p_2YABdx,m_24uci8,Premier League,71,86.25,44.42,0.05,FastBreak,False,LeftFoot
+p_2YABdx,m_2Jf8Sg,Premier League,51,87.53,10.36,0.01,RegularPlay,False,LeftFoot
+p_2YABdx,m_2Jf8Sg,Premier League,54,100.73,28.29,0.21,RegularPlay,False,Header
+p_2YABdx,m_2VouKV,Premier League,18,78.66,31.41,0.02,RegularPlay,False,LeftFoot
+p_2YABdx,m_2VouKV,Premier League,29,92.0,18.95,0.04,RegularPlay,False,LeftFoot
+p_2YABdx,m_2o61aL,Europa League,73,98.34,21.83,0.04,RegularPlay,False,LeftFoot
+p_2YABdx,m_2x8a2L,Ligue 1,65,91.0,22.74,0.07,RegularPlay,False,LeftFoot
+p_2YABdx,m_2x8a2L,Ligue 1,73,94.1,22.88,0.08,RegularPlay,True,LeftFoot
+p_2YABdx,m_3V5utE,Premier League,90,86.89,22.74,0.06,RegularPlay,False,LeftFoot
+p_2YABdx,m_3XWnNe,Europa League,57,95.93,27.95,0.16,RegularPlay,False,LeftFoot
+p_2YABdx,m_3h0EGv,Premier League,68,89.1,32.32,0.07,RegularPlay,False,LeftFoot
+p_2YABdx,m_3pR6Ht,Europa League,2,92.2,49.33,0.02,RegularPlay,False,LeftFoot
+p_2YABdx,m_3pR6Ht,Europa League,39,82.94,30.32,0.06,RegularPlay,False,LeftFoot
 p_2YBOHg,m_0YqDFz,Champions League,74,90.5,21.62,0.04,RegularPlay,True,RightFoot
 p_2YBOHg,m_1WpqQV,Bundesliga,23,93.1,32.86,0.14,RegularPlay,True,LeftFoot
 p_2YBOHg,m_1WpqQV,Bundesliga,42,74.38,37.51,0.01,SetPiece,False,RightFoot
@@ -25334,6 +26241,41 @@ p_2YX7JO,m_3dcbYD,Premier League,87,96.8,37.78,0.06,RegularPlay,False,Header
 p_2YX7JO,m_3yjZI9,Premier League,64,96.51,42.06,0.02,FromCorner,False,Header
 p_2YX7JO,m_3yjZI9,Premier League,78,95.54,40.72,0.03,RegularPlay,False,Header
 p_2YX7JO,m_4ZCepN,Premier League,69,101.87,21.13,0.04,RegularPlay,False,RightFoot
+p_2Yd5On,m_0DIsqq,Champions League,6,101.3,45.12,0.19,RegularPlay,True,LeftFoot
+p_2Yd5On,m_0DIsqq,Champions League,45,95.54,23.02,0.12,RegularPlay,False,LeftFoot
+p_2Yd5On,m_0DIsqq,Champions League,45,101.87,27.28,0.1,ThrowInSetPiece,False,Header
+p_2Yd5On,m_0Z4lMM,Premier League,66,87.32,35.3,0.06,RegularPlay,False,LeftFoot
+p_2Yd5On,m_0Z4lMM,Premier League,88,97.67,47.99,0.04,RegularPlay,False,LeftFoot
+p_2Yd5On,m_0dUkI2,Champions League,90,96.22,34.92,0.75,RegularPlay,True,LeftFoot
+p_2Yd5On,m_1CCSD3,Champions League,15,91.8,28.12,0.1,RegularPlay,True,LeftFoot
+p_2Yd5On,m_1N0C6U,World Cup,1,91.1,33.31,0.07,RegularPlay,False,LeftFoot
+p_2Yd5On,m_1N0C6U,World Cup,10,95.35,32.86,0.06,RegularPlay,False,Header
+p_2Yd5On,m_1N0C6U,World Cup,63,101.59,26.4,0.07,FromCorner,False,Header
+p_2Yd5On,m_1gBZfF,Premier League,62,89.8,32.93,0.05,IndividualPlay,False,LeftFoot
+p_2Yd5On,m_1gBZfF,Premier League,74,97.18,35.75,0.26,FastBreak,False,LeftFoot
+p_2Yd5On,m_1gBZfF,Premier League,79,95.93,24.0,0.09,RegularPlay,False,LeftFoot
+p_2Yd5On,m_1kMDO1,Premier League,14,95.74,25.82,0.1,FromCorner,False,LeftFoot
+p_2Yd5On,m_1kMDO1,Premier League,31,98.92,21.55,0.04,RegularPlay,False,RightFoot
+p_2Yd5On,m_1kMDO1,Premier League,37,101.68,32.7,0.26,FromCorner,True,Header
+p_2Yd5On,m_2JYOOZ,Premier League,10,99.31,47.01,0.05,RegularPlay,False,LeftFoot
+p_2Yd5On,m_2JYOOZ,Premier League,18,103.01,41.23,0.23,RegularPlay,True,RightFoot
+p_2Yd5On,m_2JYOOZ,Premier League,60,95.93,39.04,0.47,FastBreak,False,LeftFoot
+p_2Yd5On,m_2JYOOZ,Premier League,73,101.21,28.79,0.19,SetPiece,False,LeftFoot
+p_2Yd5On,m_2JYOOZ,Premier League,90,96.03,33.08,0.12,RegularPlay,False,Header
+p_2Yd5On,m_2VpQKt,Champions League,89,94.0,34.0,0.79,Penalty,True,LeftFoot
+p_2Yd5On,m_2eItHo,Premier League,20,102.06,32.7,0.35,FromCorner,False,Header
+p_2Yd5On,m_2eItHo,Premier League,53,103.86,32.7,0.62,FromCorner,False,Header
+p_2Yd5On,m_2wF1mD,World Cup,45,96.22,40.72,0.03,RegularPlay,False,Header
+p_2Yd5On,m_2wF1mD,World Cup,45,94.0,34.0,0.79,Penalty,True,LeftFoot
+p_2Yd5On,m_2wF1mD,World Cup,54,94.48,18.25,0.02,ThrowInSetPiece,False,LeftFoot
+p_2Yd5On,m_2wF1mD,World Cup,88,94.1,43.04,0.18,FastBreak,True,LeftFoot
+p_2Yd5On,m_3O1CUP,Premier League,1,96.03,31.87,0.12,RegularPlay,False,Header
+p_2Yd5On,m_3O1CUP,Premier League,45,83.05,23.3,0.04,FastBreak,False,LeftFoot
+p_2Yd5On,m_3O1CUP,Premier League,53,87.21,37.73,0.05,RegularPlay,False,LeftFoot
+p_2Yd5On,m_3TH1qC,World Cup,25,97.18,33.01,0.09,RegularPlay,False,Header
+p_2Yd5On,m_3thNDD,World Cup,33,86.57,44.98,0.02,RegularPlay,False,LeftFoot
+p_2Yd5On,m_3thNDD,World Cup,54,94.39,35.68,0.03,RegularPlay,True,Header
+p_2Yd5On,m_3thNDD,World Cup,78,98.05,31.87,0.15,RegularPlay,False,Header
 p_2Yeva6,m_04dNgx,LaLiga,90,60.53,26.86,0.02,RegularPlay,False,LeftFoot
 p_2Yeva6,m_0HmBZX,LaLiga,68,103.48,33.24,0.67,RegularPlay,True,LeftFoot
 p_2Yeva6,m_0HmBZX,LaLiga,86,79.67,43.3,0.02,RegularPlay,False,LeftFoot
@@ -25379,6 +26321,40 @@ p_2Yeva6,m_4gbaDJ,Europa League,34,86.57,22.6,0.04,RegularPlay,False,RightFoot
 p_2Yeva6,m_4gbaDJ,Europa League,41,83.05,33.01,0.08,RegularPlay,False,LeftFoot
 p_2Yeva6,m_4gbaDJ,Europa League,69,89.1,26.4,0.06,RegularPlay,False,LeftFoot
 p_2Yeva6,m_4gbaDJ,Europa League,71,91.0,29.21,0.13,RegularPlay,False,LeftFoot
+p_2YlH3E,m_04IeJB,Champions League,47,82.94,50.45,0.01,RegularPlay,False,RightFoot
+p_2YlH3E,m_0LJvj4,Champions League,63,91.1,44.7,0.08,RegularPlay,False,RightFoot
+p_2YlH3E,m_0d1L5P,Premier League,45,90.0,30.05,0.12,RegularPlay,False,RightFoot
+p_2YlH3E,m_0kUwAK,Premier League,90,93.5,40.05,0.03,RegularPlay,False,Header
+p_2YlH3E,m_1GEXoo,Premier League,4,87.96,46.31,0.04,RegularPlay,False,RightFoot
+p_2YlH3E,m_1GEXoo,Premier League,21,101.21,34.53,0.52,RegularPlay,False,LeftFoot
+p_2YlH3E,m_1GEXoo,Premier League,60,93.8,39.88,0.17,ThrowInSetPiece,True,RightFoot
+p_2YlH3E,m_1JSE4N,World Cup,30,87.86,47.64,0.04,FastBreak,True,RightFoot
+p_2YlH3E,m_1JSE4N,World Cup,68,92.5,38.37,0.14,FastBreak,False,RightFoot
+p_2YlH3E,m_1JSE4N,World Cup,88,91.2,42.76,0.14,FastBreak,False,RightFoot
+p_2YlH3E,m_29aAF3,World Cup,84,85.82,47.71,0.02,RegularPlay,False,RightFoot
+p_2YlH3E,m_2DrXhN,Premier League,35,94.96,36.44,0.43,RegularPlay,True,LeftFoot
+p_2YlH3E,m_2NQSPn,Premier League,19,92.3,52.62,0.01,RegularPlay,False,RightFoot
+p_2YlH3E,m_2NQSPn,Premier League,26,85.17,32.4,0.04,RegularPlay,False,RightFoot
+p_2YlH3E,m_2NQSPn,Premier League,44,96.22,19.3,0.02,FromCorner,False,RightFoot
+p_2YlH3E,m_2w79yJ,Premier League,44,96.7,37.36,0.18,FastBreak,False,Header
+p_2YlH3E,m_330Otl,World Cup,65,85.28,39.71,0.06,RegularPlay,False,RightFoot
+p_2YlH3E,m_330Otl,World Cup,90,101.21,38.28,0.11,FromCorner,False,Header
+p_2YlH3E,m_33tM0s,Champions League,8,96.51,28.79,0.51,RegularPlay,False,RightFoot
+p_2YlH3E,m_33tM0s,Champions League,10,93.2,21.55,0.08,FastBreak,False,RightFoot
+p_2YlH3E,m_3Idt1q,Premier League,56,95.64,38.28,0.08,RegularPlay,True,LeftFoot
+p_2YlH3E,m_3VuAvO,Champions League,83,89.2,24.14,0.05,RegularPlay,False,RightFoot
+p_2YlH3E,m_3VuAvO,Champions League,90,91.5,29.38,0.06,RegularPlay,False,RightFoot
+p_2YlH3E,m_3iPTR9,Champions League,39,90.4,43.16,0.03,RegularPlay,False,RightFoot
+p_2YlH3E,m_3iPTR9,Champions League,41,89.5,41.95,0.04,RegularPlay,False,RightFoot
+p_2YlH3E,m_3vZOaK,World Cup,3,88.6,42.47,0.03,RegularPlay,False,RightFoot
+p_2YlH3E,m_3vZOaK,World Cup,27,97.67,25.71,0.14,SetPiece,False,RightFoot
+p_2YlH3E,m_3zXeyp,Premier League,28,96.03,17.83,0.03,FastBreak,False,RightFoot
+p_2YlH3E,m_3zXeyp,Premier League,64,99.21,39.71,0.11,RegularPlay,False,RightFoot
+p_2YlH3E,m_3zXeyp,Premier League,70,99.88,31.1,0.3,FromCorner,False,Header
+p_2YlH3E,m_470HsT,Champions League,6,97.76,28.45,0.07,FromCorner,False,Header
+p_2YlH3E,m_4KHNVT,Premier League,64,92.9,30.05,0.19,RegularPlay,False,RightFoot
+p_2YlH3E,m_4W4hZm,Premier League,29,90.1,27.61,0.09,RegularPlay,False,RightFoot
+p_2YlH3E,m_4W4hZm,Premier League,35,94.48,24.42,0.24,RegularPlay,False,RightFoot
 p_2YvN4f,m_0AFscD,Bundesliga,68,95.06,37.2,0.03,FromCorner,False,Header
 p_2YvN4f,m_0nlQ9d,Bundesliga,65,97.38,36.14,0.61,FromCorner,True,LeftFoot
 p_2YvN4f,m_0tUlks,Bundesliga,66,100.92,39.71,0.1,FromCorner,False,Header
@@ -25439,6 +26415,24 @@ p_2Z3wOh,m_3ZXusy,Bundesliga,78,94.96,28.45,0.03,RegularPlay,False,Header
 p_2Z3wOh,m_3mjLEj,Bundesliga,35,84.85,21.83,0.02,RegularPlay,False,LeftFoot
 p_2Z3wOh,m_3qgMFR,Bundesliga,38,82.37,37.2,0.03,IndividualPlay,False,RightFoot
 p_2Z3wOh,m_4TrpgW,Bundesliga,67,4.55,33.47,0.0,FromCorner,True,OtherBodyParts
+p_2ZNR9Q,m_0P7Cpn,Bundesliga,58,92.3,30.24,0.14,RegularPlay,False,LeftFoot
+p_2ZNR9Q,m_0U6gZ1,Bundesliga,69,96.12,31.71,0.73,RegularPlay,True,LeftFoot
+p_2ZNR9Q,m_0xsvNK,Bundesliga,90,94.87,44.14,0.1,RegularPlay,False,LeftFoot
+p_2ZNR9Q,m_1OP0zf,Champions League,5,91.0,30.95,0.17,RegularPlay,False,LeftFoot
+p_2ZNR9Q,m_1OP0zf,Champions League,12,92.7,38.79,0.29,RegularPlay,False,LeftFoot
+p_2ZNR9Q,m_1OP0zf,Champions League,52,95.45,30.29,0.27,RegularPlay,False,LeftFoot
+p_2ZNR9Q,m_2LuV4q,Bundesliga,4,94.29,30.26,0.15,RegularPlay,False,LeftFoot
+p_2ZNR9Q,m_2fjWYE,Champions League,20,97.96,37.58,0.33,RegularPlay,True,LeftFoot
+p_2ZNR9Q,m_2fjWYE,Champions League,67,103.29,29.21,0.39,FromCorner,False,LeftFoot
+p_2ZNR9Q,m_2jYifg,Bundesliga,68,96.89,31.56,0.51,SetPiece,True,LeftFoot
+p_2ZNR9Q,m_31T57q,Bundesliga,31,102.72,32.63,0.88,RegularPlay,True,RightFoot
+p_2ZNR9Q,m_31T57q,Bundesliga,49,97.18,33.7,0.28,RegularPlay,False,Header
+p_2ZNR9Q,m_3aGSo0,Bundesliga,44,95.16,32.78,0.11,RegularPlay,True,LeftFoot
+p_2ZNR9Q,m_42yosl,Bundesliga,83,90.8,36.9,0.1,RegularPlay,False,LeftFoot
+p_2ZNR9Q,m_4LY2V5,Bundesliga,50,92.7,31.71,0.04,FromCorner,False,LeftFoot
+p_2ZNR9Q,m_4Tc4Zv,Bundesliga,43,98.82,34.53,0.18,SetPiece,False,Header
+p_2ZNR9Q,m_4Tc4Zv,Bundesliga,88,95.93,28.96,0.52,RegularPlay,True,LeftFoot
+p_2ZNR9Q,m_4eMhWF,Champions League,40,101.4,28.45,0.17,FromCorner,False,Header
 p_2ZkBM3,m_02O7cH,LaLiga,90,97.76,42.0,0.02,FromCorner,False,Header
 p_2ZkBM3,m_08IACz,Champions League,70,76.52,26.94,0.02,RegularPlay,False,RightFoot
 p_2ZkBM3,m_0M1q0T,Champions League,7,84.17,19.3,0.01,FromCorner,False,RightFoot
@@ -25915,6 +26909,25 @@ p_2biLpd,m_41rhSn,Ligue 1,20,92.7,24.56,0.28,FastBreak,True,RightFoot
 p_2biLpd,m_42BVTE,Ligue 1,6,97.18,32.7,0.22,RegularPlay,False,LeftFoot
 p_2biLpd,m_42BVTE,Ligue 1,53,99.88,23.16,0.04,RegularPlay,True,RightFoot
 p_2biLpd,m_4RJZXw,Ligue 1,84,87.21,22.18,0.05,FastBreak,False,RightFoot
+p_2bwJlb,m_0RlU4T,Champions League,45,89.7,32.25,0.05,RegularPlay,False,RightFoot
+p_2bwJlb,m_0RlU4T,Champions League,49,102.16,34.46,0.95,RegularPlay,True,LeftFoot
+p_2bwJlb,m_0RlU4T,Champions League,74,97.47,33.54,0.38,RegularPlay,True,RightFoot
+p_2bwJlb,m_0tdHCz,Champions League,41,82.48,46.17,0.02,RegularPlay,False,RightFoot
+p_2bwJlb,m_2HPbVj,Serie A,9,83.39,42.18,0.03,RegularPlay,False,RightFoot
+p_2bwJlb,m_2MdAx5,Champions League,61,84.06,46.03,0.02,RegularPlay,False,RightFoot
+p_2bwJlb,m_2MdAx5,Champions League,70,91.1,49.54,0.03,RegularPlay,False,RightFoot
+p_2bwJlb,m_2g0LDs,Champions League,50,87.43,49.96,0.03,SetPiece,False,RightFoot
+p_2bwJlb,m_2g0LDs,Champions League,67,96.32,37.78,0.27,RegularPlay,False,LeftFoot
+p_2bwJlb,m_34qfMW,Champions League,83,72.46,31.87,0.06,FastBreak,False,RightFoot
+p_2bwJlb,m_3C6QEX,Serie A,55,93.2,42.52,0.04,FromCorner,False,LeftFoot
+p_2bwJlb,m_3GARa3,Serie A,11,92.0,42.58,0.05,FromCorner,False,RightFoot
+p_2bwJlb,m_3V4RfV,Serie A,88,81.02,47.43,0.01,RegularPlay,False,RightFoot
+p_2bwJlb,m_3WIv3y,Champions League,71,95.54,43.16,0.04,FromCorner,False,LeftFoot
+p_2bwJlb,m_4L3Fpk,Serie A,45,102.82,37.2,0.5,RegularPlay,True,Header
+p_2bwJlb,m_4cTPXD,Serie A,53,85.82,30.24,0.04,RegularPlay,False,RightFoot
+p_2bwJlb,m_4cTPXD,Serie A,56,85.92,46.59,0.03,RegularPlay,False,RightFoot
+p_2bwJlb,m_4cTPXD,Serie A,69,81.58,19.09,0.02,RegularPlay,False,RightFoot
+p_2bwJlb,m_4fvHXz,Serie A,81,96.61,40.72,0.09,RegularPlay,False,RightFoot
 p_2c4WVs,m_0Wt7ES,Europa League,58,94.77,45.26,0.13,RegularPlay,False,RightFoot
 p_2c4WVs,m_0YLpBH,Bundesliga,90,91.0,37.2,0.35,RegularPlay,False,RightFoot
 p_2c4WVs,m_0aQBiS,Bundesliga,88,100.45,27.61,0.07,FromCorner,False,Header
@@ -26749,6 +27762,13 @@ p_2iiFw9,m_4LJZbn,LaLiga,69,90.8,34.0,0.13,RegularPlay,False,RightFoot
 p_2iiFw9,m_4LJZbn,LaLiga,90,77.98,39.97,0.02,RegularPlay,False,RightFoot
 p_2iiFw9,m_4dlcCA,Europa League,31,84.62,31.1,0.03,RegularPlay,False,LeftFoot
 p_2iiFw9,m_4gbaDJ,Europa League,84,80.01,38.12,0.02,RegularPlay,False,RightFoot
+p_2izbnu,m_0el4bw,Europa League,47,85.92,31.48,0.03,RegularPlay,False,RightFoot
+p_2izbnu,m_0el4bw,Europa League,67,81.36,47.85,0.03,RegularPlay,False,LeftFoot
+p_2izbnu,m_1IaKiM,Ligue 1,72,93.4,17.62,0.03,RegularPlay,False,RightFoot
+p_2izbnu,m_1IaKiM,Ligue 1,76,82.82,36.75,0.07,RegularPlay,False,RightFoot
+p_2izbnu,m_2G4zs2,Europa League,60,77.64,25.3,0.03,RegularPlay,False,RightFoot
+p_2izbnu,m_3Mbxzv,Europa League,44,99.5,34.84,0.23,RegularPlay,False,LeftFoot
+p_2izbnu,m_3oASr1,Europa League,84,82.48,38.7,0.03,RegularPlay,False,RightFoot
 p_2jBRFq,m_1KFxhj,LaLiga,45,86.57,35.53,0.03,FromCorner,False,RightFoot
 p_2jBRFq,m_1aqs2v,LaLiga,23,93.4,37.28,0.34,FastBreak,False,LeftFoot
 p_2jBRFq,m_20tBky,LaLiga,90,101.21,24.96,0.14,FastBreak,False,RightFoot
@@ -27221,6 +28241,22 @@ p_2mk6dD,m_4N8n9L,LaLiga,4,86.67,21.69,0.02,RegularPlay,False,LeftFoot
 p_2mk6dD,m_4S5F8S,LaLiga,16,83.95,38.62,0.09,FastBreak,False,LeftFoot
 p_2mk6dD,m_4S5F8S,LaLiga,77,94.48,26.4,0.16,RegularPlay,False,LeftFoot
 p_2mk6dD,m_4S5F8S,LaLiga,79,98.63,28.12,0.08,SetPiece,False,LeftFoot
+p_2n4VpA,m_09hL8X,Premier League,48,92.5,36.14,0.05,FromCorner,False,LeftFoot
+p_2n4VpA,m_09hL8X,Premier League,85,99.02,34.23,0.17,FromCorner,False,RightFoot
+p_2n4VpA,m_0Q8Gsq,Premier League,76,95.83,37.67,0.1,RegularPlay,False,Header
+p_2n4VpA,m_0Q8Gsq,Premier League,88,87.0,30.95,0.09,RegularPlay,False,RightFoot
+p_2n4VpA,m_0UbnIL,Premier League,6,88.9,30.05,0.02,ThrowInSetPiece,False,Header
+p_2n4VpA,m_0UbnIL,Premier League,17,78.43,24.21,0.01,RegularPlay,False,RightFoot
+p_2n4VpA,m_0UbnIL,Premier League,52,87.53,32.25,0.09,FastBreak,False,LeftFoot
+p_2n4VpA,m_1MJfO1,Premier League,42,79.33,37.95,0.02,RegularPlay,False,RightFoot
+p_2n4VpA,m_1MJfO1,Premier League,44,90.7,25.42,0.06,RegularPlay,False,RightFoot
+p_2n4VpA,m_1MJfO1,Premier League,45,95.06,24.7,0.04,FromCorner,False,RightFoot
+p_2n4VpA,m_1e5cbP,Premier League,65,76.85,31.87,0.03,RegularPlay,False,RightFoot
+p_2n4VpA,m_1jcLJH,World Cup,33,85.82,32.86,0.03,RegularPlay,False,RightFoot
+p_2n4VpA,m_2RfPIg,Premier League,88,76.52,36.59,0.03,RegularPlay,False,RightFoot
+p_2n4VpA,m_33B1OJ,Premier League,73,79.33,34.76,0.02,RegularPlay,False,RightFoot
+p_2n4VpA,m_4OqCXP,World Cup,54,81.13,38.28,0.01,FromCorner,False,RightFoot
+p_2n4VpA,m_4OqCXP,World Cup,60,79.89,25.42,0.02,RegularPlay,False,RightFoot
 p_2nH2h2,m_0XQdtK,Conference League,34,78.99,43.3,0.03,RegularPlay,False,LeftFoot
 p_2nH2h2,m_0fplYH,LaLiga,2,69.2,46.59,0.02,RegularPlay,False,LeftFoot
 p_2nH2h2,m_15r8Bs,LaLiga,50,97.67,44.98,0.05,RegularPlay,False,LeftFoot
@@ -27685,6 +28721,32 @@ p_2sd5n8,m_3ASfhY,Ligue 1,90,92.7,38.28,0.08,FromCorner,False,RightFoot
 p_2sd5n8,m_42BVTE,Ligue 1,28,94.1,31.71,0.02,FromCorner,False,Header
 p_2sd5n8,m_42BVTE,Ligue 1,36,80.12,24.56,0.04,RegularPlay,False,RightFoot
 p_2sd5n8,m_4cRQyD,Ligue 1,36,97.57,34.53,0.09,FromCorner,False,Header
+p_2si7QR,m_082ZOJ,Premier League,90,91.9,31.87,0.62,FastBreak,False,RightFoot
+p_2si7QR,m_0kmBgc,Premier League,7,101.78,34.46,0.57,RegularPlay,False,LeftFoot
+p_2si7QR,m_0kmBgc,Premier League,7,102.82,33.7,0.68,RegularPlay,True,RightFoot
+p_2si7QR,m_0kmBgc,Premier League,29,102.06,27.19,0.18,FromCorner,False,Header
+p_2si7QR,m_0kmBgc,Premier League,37,97.96,19.45,0.03,RegularPlay,False,RightFoot
+p_2si7QR,m_13y1c0,Premier League,28,101.02,34.53,0.32,RegularPlay,False,LeftFoot
+p_2si7QR,m_1xxsQV,World Cup,42,101.02,31.41,0.57,RegularPlay,False,RightFoot
+p_2si7QR,m_1xxsQV,World Cup,90,77.53,37.05,0.05,FreeKick,False,RightFoot
+p_2si7QR,m_20RNWd,Premier League,45,97.57,27.7,0.05,RegularPlay,False,Header
+p_2si7QR,m_2ZsVee,Premier League,85,95.64,30.33,0.12,FromCorner,False,RightFoot
+p_2si7QR,m_2ZsVee,Premier League,90,83.95,26.17,0.03,RegularPlay,False,LeftFoot
+p_2si7QR,m_2vR2iy,Premier League,75,96.03,34.69,0.14,RegularPlay,False,LeftFoot
+p_2si7QR,m_3Y4mjQ,Premier League,3,90.5,34.53,0.15,RegularPlay,False,LeftFoot
+p_2si7QR,m_3fYPab,Champions League,8,95.64,31.64,0.43,RegularPlay,True,LeftFoot
+p_2si7QR,m_3fYPab,Champions League,70,92.9,32.55,0.32,RegularPlay,False,LeftFoot
+p_2si7QR,m_3imrig,World Cup,74,90.4,36.97,0.12,RegularPlay,False,RightFoot
+p_2si7QR,m_3jhX9k,World Cup,2,78.54,40.72,0.02,RegularPlay,False,RightFoot
+p_2si7QR,m_3jhX9k,World Cup,29,94.68,34.69,0.1,ThrowInSetPiece,False,LeftFoot
+p_2si7QR,m_3jhX9k,World Cup,50,93.5,32.02,0.14,RegularPlay,False,LeftFoot
+p_2si7QR,m_3jhX9k,World Cup,61,97.67,30.8,0.25,RegularPlay,False,Header
+p_2si7QR,m_3jhX9k,World Cup,68,94.0,34.0,0.79,Penalty,True,RightFoot
+p_2si7QR,m_3jhX9k,World Cup,90,85.49,47.22,0.03,RegularPlay,True,RightFoot
+p_2si7QR,m_3msroG,Premier League,80,96.03,36.29,0.56,RegularPlay,False,RightFoot
+p_2si7QR,m_45vz0Q,Premier League,80,97.09,37.51,0.07,RegularPlay,False,Header
+p_2si7QR,m_4KXr37,World Cup,11,85.82,24.7,0.02,RegularPlay,False,LeftFoot
+p_2si7QR,m_4KXr37,World Cup,45,99.78,36.59,0.39,FromCorner,True,Header
 p_2siSV9,m_0P1hMC,Premier League,40,101.02,41.77,0.04,FromCorner,False,Header
 p_2siSV9,m_0P1hMC,Premier League,58,101.68,31.79,0.2,FromCorner,False,Header
 p_2siSV9,m_0aQZpr,Premier League,75,80.46,46.59,0.03,RegularPlay,False,LeftFoot
@@ -28209,6 +29271,10 @@ p_2v3cQe,m_4cDaOU,LaLiga,60,95.06,31.25,0.27,RegularPlay,True,LeftFoot
 p_2v3cQe,m_4cDaOU,LaLiga,87,54.84,37.95,0.02,FastBreak,False,LeftFoot
 p_2v3cQe,m_4cXfJY,Premier League,90,89.7,31.41,0.03,SetPiece,False,LeftFoot
 p_2v3cQe,m_4ehA4B,LaLiga,48,86.25,32.25,0.04,RegularPlay,False,LeftFoot
+p_2vAQnq,m_2bHfel,Conference League,71,96.61,31.56,0.07,FromCorner,False,RightFoot
+p_2vAQnq,m_2bYoKE,LaLiga,34,96.12,34.69,0.06,FromCorner,False,Header
+p_2vAQnq,m_39KlEI,LaLiga,7,99.21,32.7,0.31,FromCorner,False,LeftFoot
+p_2vAQnq,m_39KlEI,LaLiga,34,90.6,30.57,0.01,SetPiece,False,Header
 p_2vE8cE,m_0y0s4k,LaLiga,90,92.4,18.95,0.03,RegularPlay,False,RightFoot
 p_2vE8cE,m_1MbMQ5,LaLiga,79,87.1,21.62,0.02,RegularPlay,True,LeftFoot
 p_2vE8cE,m_1WaxJp,LaLiga,21,2.75,32.63,0.0,RegularPlay,True,RightFoot
@@ -28883,6 +29949,11 @@ p_30diFO,m_4KGyKK,Premier League,90,84.85,30.49,0.03,RegularPlay,False,RightFoot
 p_30diFO,m_4McelU,Premier League,66,90.5,46.52,0.02,RegularPlay,False,RightFoot
 p_30diFO,m_4McelU,Premier League,75,83.84,33.54,0.03,RegularPlay,False,RightFoot
 p_30diFO,m_4McelU,Premier League,89,91.7,35.53,0.04,RegularPlay,False,Header
+p_30fLTy,m_09Motv,LaLiga,70,82.48,21.55,0.02,RegularPlay,False,RightFoot
+p_30fLTy,m_12OCq8,Conference League,5,100.26,27.45,0.1,RegularPlay,False,LeftFoot
+p_30fLTy,m_2DcZL3,LaLiga,30,100.92,36.75,0.32,RegularPlay,False,LeftFoot
+p_30fLTy,m_2kl6lY,Conference League,4,85.92,29.88,0.09,RegularPlay,False,RightFoot
+p_30fLTy,m_4Z67zu,LaLiga,73,75.5,34.08,0.01,RegularPlay,False,RightFoot
 p_30wVFS,m_2Dh8PW,Premier League,61,79.56,24.28,0.02,RegularPlay,False,RightFoot
 p_30wVFS,m_2KX2hu,Premier League,47,78.21,37.71,0.04,RegularPlay,False,RightFoot
 p_30wVFS,m_2Lbg5G,Premier League,25,75.05,23.3,0.04,FreeKick,False,RightFoot
@@ -29311,6 +30382,16 @@ p_32wxOJ,m_40axKO,Serie A,17,77.53,30.42,0.01,RegularPlay,False,RightFoot
 p_32wxOJ,m_40axKO,Serie A,50,101.02,33.39,0.28,RegularPlay,False,Header
 p_32wxOJ,m_40axKO,Serie A,69,83.5,32.4,0.05,RegularPlay,False,RightFoot
 p_32wxOJ,m_49eIRJ,Serie A,38,89.6,26.77,0.06,RegularPlay,False,RightFoot
+p_331VBA,m_1iCrJh,Conference League,6,87.0,34.46,0.05,SetPiece,False,RightFoot
+p_331VBA,m_2IwSsx,Conference League,60,96.8,33.24,0.06,FromCorner,False,Header
+p_331VBA,m_2oO3nD,Conference League,13,93.8,33.92,0.02,FromCorner,False,Header
+p_331VBA,m_2wRDa6,Bundesliga,68,98.73,25.3,0.04,FromCorner,False,RightFoot
+p_331VBA,m_3aFfis,Bundesliga,16,96.22,37.95,0.05,SetPiece,False,Header
+p_331VBA,m_3aFfis,Bundesliga,27,94.77,30.32,0.05,ThrowInSetPiece,False,Header
+p_331VBA,m_3aFfis,Bundesliga,56,95.74,37.71,0.04,FromCorner,False,Header
+p_331VBA,m_4078BG,Bundesliga,81,86.57,35.98,0.08,RegularPlay,False,RightFoot
+p_331VBA,m_4URqxL,Bundesliga,8,14.8,29.13,0.0,RegularPlay,True,Header
+p_331VBA,m_4URqxL,Bundesliga,71,96.61,32.86,0.06,FromCorner,False,Header
 p_33Bvp5,m_0mqc5W,LaLiga,37,77.75,50.73,0.02,RegularPlay,False,RightFoot
 p_33Bvp5,m_0mqc5W,LaLiga,62,94.58,38.54,0.04,RegularPlay,True,Header
 p_33Bvp5,m_17o4QJ,LaLiga,13,94.0,34.0,0.79,Penalty,True,RightFoot
@@ -29990,6 +31071,32 @@ p_36ZgEk,m_3lwyOp,Ligue 1,59,102.53,23.44,0.04,RegularPlay,True,RightFoot
 p_36ZgEk,m_3yitj9,Ligue 1,15,83.61,22.6,0.02,RegularPlay,False,RightFoot
 p_36ZgEk,m_3yitj9,Ligue 1,90,101.21,44.98,0.25,IndividualPlay,False,LeftFoot
 p_36ZgEk,m_45Y079,Ligue 1,60,81.7,42.06,0.04,RegularPlay,False,RightFoot
+p_36Zosr,m_0AaXaZ,Conference League,10,98.54,33.92,0.3,RegularPlay,False,Header
+p_36Zosr,m_0AaXaZ,Conference League,46,99.21,47.15,0.04,RegularPlay,False,LeftFoot
+p_36Zosr,m_0AaXaZ,Conference League,66,97.09,30.34,0.06,FromCorner,False,Header
+p_36Zosr,m_0AaXaZ,Conference League,90,101.87,25.71,0.27,RegularPlay,False,RightFoot
+p_36Zosr,m_0MGqzl,Bundesliga,90,97.57,30.95,0.08,RegularPlay,False,Header
+p_36Zosr,m_0MGqzl,Bundesliga,90,96.22,37.78,0.04,SetPiece,False,Header
+p_36Zosr,m_0NYaR7,Conference League,78,98.44,30.24,0.29,RegularPlay,False,RightFoot
+p_36Zosr,m_13gvWK,Bundesliga,88,97.38,37.74,0.07,FromCorner,False,Header
+p_36Zosr,m_13k39h,Conference League,9,95.93,30.8,0.11,RegularPlay,False,Header
+p_36Zosr,m_13k39h,Conference League,45,97.18,32.09,0.21,RegularPlay,False,Header
+p_36Zosr,m_19tPHP,Bundesliga,90,93.8,30.34,0.05,FromCorner,False,LeftFoot
+p_36Zosr,m_1iCrJh,Conference League,24,100.64,33.77,0.39,RegularPlay,False,RightFoot
+p_36Zosr,m_1iCrJh,Conference League,24,104.05,34.99,0.99,RegularPlay,True,RightFoot
+p_36Zosr,m_2IwSsx,Conference League,32,96.7,34.92,0.3,RegularPlay,False,RightFoot
+p_36Zosr,m_2IwSsx,Conference League,45,97.28,35.83,0.05,RegularPlay,False,OtherBodyParts
+p_36Zosr,m_2OMyLN,Bundesliga,89,99.88,35.98,0.5,RegularPlay,False,Header
+p_36Zosr,m_2hKrSC,Bundesliga,48,93.2,42.35,0.42,FastBreak,False,LeftFoot
+p_36Zosr,m_2hKrSC,Bundesliga,71,96.32,33.85,0.07,FromCorner,False,Header
+p_36Zosr,m_2hKrSC,Bundesliga,73,98.63,35.98,0.29,RegularPlay,False,Header
+p_36Zosr,m_2hqQ8B,Conference League,2,95.64,21.97,0.06,RegularPlay,False,RightFoot
+p_36Zosr,m_2hqQ8B,Conference League,54,98.05,36.21,0.1,FromCorner,False,Header
+p_36Zosr,m_2k3V6A,Bundesliga,88,102.72,33.77,0.89,FromCorner,False,RightFoot
+p_36Zosr,m_2k3V6A,Bundesliga,88,101.59,33.62,0.6,FromCorner,False,RightFoot
+p_36Zosr,m_2sQCqD,Bundesliga,66,95.74,24.7,0.13,RegularPlay,False,RightFoot
+p_36Zosr,m_2sQCqD,Bundesliga,72,91.3,35.75,0.1,RegularPlay,False,RightFoot
+p_36Zosr,m_2w2K2K,Bundesliga,14,96.03,36.44,0.16,RegularPlay,False,Header
 p_36o8YN,m_0H95Q9,Ligue 1,7,80.68,41.71,0.01,SetPiece,False,LeftFoot
 p_36o8YN,m_0H95Q9,Ligue 1,27,74.6,19.73,0.01,RegularPlay,False,LeftFoot
 p_36o8YN,m_0H95Q9,Ligue 1,29,94.0,34.0,0.79,Penalty,True,LeftFoot
@@ -30037,6 +31144,32 @@ p_36o8YN,m_4B815n,Ligue 1,42,99.59,30.32,0.24,RegularPlay,False,Header
 p_36o8YN,m_4B815n,Ligue 1,63,91.0,22.74,0.05,RegularPlay,False,LeftFoot
 p_36o8YN,m_4DSfwS,Ligue 1,75,90.8,30.29,0.07,RegularPlay,False,LeftFoot
 p_36o8YN,m_4DSfwS,Ligue 1,90,80.46,24.96,0.04,RegularPlay,False,LeftFoot
+p_36yout,m_0Wt7ES,Europa League,47,84.96,26.17,0.04,RegularPlay,False,LeftFoot
+p_36yout,m_0Wt7ES,Europa League,69,96.51,36.75,0.23,FastBreak,False,RightFoot
+p_36yout,m_0Wt7ES,Europa League,73,95.93,26.05,0.44,RegularPlay,False,LeftFoot
+p_36yout,m_0dJAIz,LaLiga,76,89.5,22.04,0.03,RegularPlay,False,RightFoot
+p_36yout,m_0dJAIz,LaLiga,83,91.2,34.92,0.6,FastBreak,True,RightFoot
+p_36yout,m_0oRVyb,LaLiga,84,91.4,22.04,0.04,RegularPlay,False,LeftFoot
+p_36yout,m_0oRVyb,LaLiga,87,92.6,29.55,0.33,FastBreak,False,RightFoot
+p_36yout,m_1GncRv,LaLiga,84,86.67,34.08,0.53,FastBreak,False,RightFoot
+p_36yout,m_2Dhsx1,LaLiga,35,86.57,25.42,0.03,RegularPlay,False,LeftFoot
+p_36yout,m_2Dhsx1,LaLiga,40,84.96,24.96,0.04,RegularPlay,False,RightFoot
+p_36yout,m_2Dhsx1,LaLiga,63,96.89,36.29,0.06,FromCorner,False,Header
+p_36yout,m_2Uioun,LaLiga,90,84.85,49.54,0.01,RegularPlay,False,RightFoot
+p_36yout,m_2Uioun,LaLiga,90,96.8,49.26,0.02,RegularPlay,False,LeftFoot
+p_36yout,m_2k06Sj,Europa League,90,95.74,41.48,0.51,FastBreak,False,LeftFoot
+p_36yout,m_3FyaBR,LaLiga,50,89.9,28.71,0.32,FastBreak,False,RightFoot
+p_36yout,m_3FyaBR,LaLiga,55,94.19,24.0,0.36,RegularPlay,True,RightFoot
+p_36yout,m_3Lllmq,Europa League,5,80.8,22.74,0.42,RegularPlay,False,RightFoot
+p_36yout,m_4IuJZN,LaLiga,90,93.0,19.59,0.04,RegularPlay,False,RightFoot
+p_36yout,m_4cDaOU,LaLiga,68,91.6,23.58,0.05,RegularPlay,False,LeftFoot
+p_36yout,m_4dlcCA,Europa League,40,83.5,25.3,0.02,RegularPlay,False,LeftFoot
+p_36yout,m_4dlcCA,Europa League,90,95.25,24.84,0.11,RegularPlay,True,RightFoot
+p_36yout,m_4dlcCA,Europa League,90,100.45,19.59,0.02,RegularPlay,False,RightFoot
+p_36yout,m_4dlcCA,Europa League,90,83.84,22.67,0.01,RegularPlay,False,LeftFoot
+p_36yout,m_4ehA4B,LaLiga,81,94.48,24.56,0.05,RegularPlay,False,RightFoot
+p_36yout,m_4ehA4B,LaLiga,90,96.8,22.74,0.15,RegularPlay,False,RightFoot
+p_36yout,m_4ehA4B,LaLiga,90,81.36,25.19,0.02,FromCorner,False,RightFoot
 p_374cEc,m_2OJEfk,Serie A,15,96.8,37.2,0.05,FromCorner,False,Header
 p_374cEc,m_2eKxrf,Serie A,23,100.73,26.34,0.05,RegularPlay,False,Header
 p_374cEc,m_2eKxrf,Serie A,50,102.16,29.21,0.13,FromCorner,False,RightFoot
@@ -30128,6 +31261,12 @@ p_37ppcJ,m_3wFy7w,Bundesliga,54,90.4,20.36,0.03,FromCorner,False,RightFoot
 p_37ppcJ,m_3zvvnz,Bundesliga,10,91.1,27.11,0.12,RegularPlay,False,LeftFoot
 p_37ppcJ,m_3zvvnz,Bundesliga,11,85.28,22.74,0.02,FromCorner,False,RightFoot
 p_37ppcJ,m_4WKSat,Bundesliga,54,80.8,26.05,0.04,RegularPlay,False,RightFoot
+p_384m9D,m_1D6OcY,Serie A,5,88.8,44.98,0.02,FromCorner,False,LeftFoot
+p_384m9D,m_24v58j,Serie A,55,72.57,31.56,0.02,RegularPlay,False,LeftFoot
+p_384m9D,m_2e2W3P,Conference League,36,80.46,46.8,0.01,FromCorner,False,LeftFoot
+p_384m9D,m_2e2W3P,Conference League,47,102.72,29.21,0.17,FromCorner,False,Header
+p_384m9D,m_3FQtFy,Conference League,9,96.03,38.45,0.04,SetPiece,False,Header
+p_384m9D,m_3FQtFy,Conference League,22,91.3,36.52,0.02,FromCorner,False,Header
 p_38JpnL,m_1IyRC1,Ligue 1,61,92.0,48.91,0.03,RegularPlay,False,LeftFoot
 p_38JpnL,m_1IyRC1,Ligue 1,69,87.96,33.77,0.08,RegularPlay,True,LeftFoot
 p_38JpnL,m_1IyRC1,Ligue 1,72,84.29,38.12,0.08,FastBreak,False,LeftFoot
@@ -31078,6 +32217,17 @@ p_3Fw6O0,m_4BtLaV,Bundesliga,33,96.8,32.02,0.56,FastBreak,True,LeftFoot
 p_3Fw6O0,m_4BtLaV,Bundesliga,52,77.64,42.7,0.01,FromCorner,False,RightFoot
 p_3Fw6O0,m_4VoDFb,Bundesliga,41,86.67,45.4,0.02,SetPiece,False,LeftFoot
 p_3Fw6O0,m_4VoDFb,Bundesliga,49,77.87,32.86,0.01,SetPiece,False,RightFoot
+p_3GDs05,m_050hL1,Europa League,1,86.67,43.72,0.07,RegularPlay,False,LeftFoot
+p_3GDs05,m_0o9rTu,Serie A,67,92.3,42.99,0.09,RegularPlay,False,LeftFoot
+p_3GDs05,m_1lACNs,Serie A,90,91.5,50.87,0.03,RegularPlay,False,RightFoot
+p_3GDs05,m_2nOrZj,Serie A,34,79.67,41.6,0.02,RegularPlay,False,LeftFoot
+p_3GDs05,m_3FirAX,Serie A,15,86.89,36.44,0.04,FromCorner,False,RightFoot
+p_3GDs05,m_3al03h,Europa League,69,101.3,40.39,0.22,RegularPlay,False,LeftFoot
+p_3GDs05,m_4bY3v6,Serie A,45,101.59,41.71,0.09,RegularPlay,False,LeftFoot
+p_3GDs05,m_4bY3v6,Serie A,51,94.1,51.71,0.03,RegularPlay,False,LeftFoot
+p_3GDs05,m_4bY3v6,Serie A,54,95.93,43.44,0.11,RegularPlay,False,LeftFoot
+p_3GDs05,m_4eMmTr,Europa League,35,96.41,38.28,0.05,RegularPlay,False,Header
+p_3GDs05,m_4eMmTr,Europa League,35,94.87,37.28,0.22,RegularPlay,False,LeftFoot
 p_3GFHsM,m_0CKHP4,LaLiga,16,91.7,42.81,0.06,RegularPlay,False,RightFoot
 p_3GFHsM,m_0CKHP4,LaLiga,43,87.0,30.29,0.17,RegularPlay,False,RightFoot
 p_3GFHsM,m_0CKHP4,LaLiga,44,84.85,46.45,0.02,RegularPlay,False,RightFoot
@@ -32846,6 +33996,8 @@ p_3R6CMR,m_0xKpN4,Serie A,27,101.3,40.22,0.09,FromCorner,False,Header
 p_3R6CMR,m_0xKpN4,Serie A,81,101.59,35.14,0.26,FromCorner,False,Header
 p_3R6CMR,m_1HOrv4,Champions League,76,92.6,40.22,0.09,RegularPlay,False,LeftFoot
 p_3R6CMR,m_3DgnbS,Serie A,44,92.4,31.25,0.01,FromCorner,False,Header
+p_3RFqWM,m_08tPly,Serie A,22,97.09,34.08,0.07,FromCorner,False,Header
+p_3RFqWM,m_0f94Pw,Europa League,15,98.25,30.24,0.07,FromCorner,False,Header
 p_3RdOML,m_0PHkpH,Serie A,37,81.7,47.85,0.05,FreeKick,False,RightFoot
 p_3RdOML,m_0UyMb1,Europa League,45,72.24,40.05,0.02,RegularPlay,False,RightFoot
 p_3RdOML,m_0UyMb1,Europa League,57,82.48,23.3,0.01,RegularPlay,False,RightFoot
@@ -32879,6 +34031,15 @@ p_3RdOML,m_4K2H2W,Serie A,49,100.92,35.3,0.74,RegularPlay,True,LeftFoot
 p_3RdOML,m_4SbFmt,Serie A,21,75.73,37.71,0.02,RegularPlay,False,RightFoot
 p_3RdOML,m_4SbFmt,Serie A,32,84.17,27.78,0.06,RegularPlay,False,RightFoot
 p_3RdOML,m_4SbFmt,Serie A,90,77.19,42.18,0.03,RegularPlay,False,RightFoot
+p_3RhDUW,m_13F6Dq,Conference League,2,93.0,25.01,0.05,RegularPlay,False,RightFoot
+p_3RhDUW,m_13F6Dq,Conference League,14,87.53,30.65,0.05,FromCorner,False,RightFoot
+p_3RhDUW,m_1TPj2j,Bundesliga,31,94.19,20.15,0.04,RegularPlay,False,RightFoot
+p_3RhDUW,m_2ERF2m,Bundesliga,90,81.7,22.67,0.01,RegularPlay,False,RightFoot
+p_3RhDUW,m_2IwSsx,Conference League,10,81.92,54.88,0.01,RegularPlay,False,RightFoot
+p_3RhDUW,m_2IwSsx,Conference League,45,98.73,41.83,0.04,RegularPlay,False,Header
+p_3RhDUW,m_2IwSsx,Conference League,56,94.77,43.1,0.03,RegularPlay,False,Header
+p_3RhDUW,m_2YFaC0,Bundesliga,8,74.71,41.06,0.01,RegularPlay,False,RightFoot
+p_3RhDUW,m_3q9obx,Bundesliga,90,98.63,43.58,0.04,RegularPlay,False,Header
 p_3RmF2y,m_0ZHY4z,Serie A,44,98.44,37.76,0.09,RegularPlay,False,Header
 p_3RmF2y,m_0jfuHV,Serie A,90,90.7,19.87,0.04,SetPiece,False,LeftFoot
 p_3RmF2y,m_0oXQ25,Serie A,35,90.1,43.16,0.05,FromCorner,False,LeftFoot
@@ -32944,6 +34105,34 @@ p_3S2t4F,m_0jU0uz,Serie A,83,97.09,20.78,0.03,RegularPlay,False,RightFoot
 p_3S2t4F,m_1BP7jA,Serie A,90,84.06,16.5,0.02,SetPiece,False,RightFoot
 p_3S2t4F,m_1mFphA,Serie A,22,84.96,31.1,0.03,RegularPlay,False,RightFoot
 p_3S2t4F,m_3MyLGQ,Serie A,53,79.22,37.76,0.03,IndividualPlay,False,LeftFoot
+p_3S59TF,m_0I9XFJ,LaLiga,83,76.4,42.81,0.02,RegularPlay,False,LeftFoot
+p_3S59TF,m_0PFlGq,Europa League,20,78.88,21.55,0.01,RegularPlay,False,LeftFoot
+p_3S59TF,m_0PFlGq,Europa League,62,79.33,19.73,0.02,RegularPlay,False,LeftFoot
+p_3S59TF,m_0oBsaA,LaLiga,24,74.15,30.29,0.01,RegularPlay,False,LeftFoot
+p_3S59TF,m_0oBsaA,LaLiga,34,80.01,30.27,0.04,RegularPlay,False,LeftFoot
+p_3S59TF,m_0oBsaA,LaLiga,44,83.27,39.88,0.02,FromCorner,False,LeftFoot
+p_3S59TF,m_1IzBm7,LaLiga,21,83.27,25.07,0.05,RegularPlay,False,LeftFoot
+p_3S59TF,m_1IzBm7,LaLiga,39,86.25,37.86,0.02,SetPiece,False,RightFoot
+p_3S59TF,m_1gufR7,LaLiga,86,80.35,31.94,0.03,RegularPlay,False,LeftFoot
+p_3S59TF,m_1n8nEe,LaLiga,90,84.29,24.96,0.02,RegularPlay,False,LeftFoot
+p_3S59TF,m_28gY04,LaLiga,53,76.97,18.67,0.01,RegularPlay,False,LeftFoot
+p_3S59TF,m_2Obqie,Europa League,90,79.56,23.16,0.02,RegularPlay,False,LeftFoot
+p_3S59TF,m_2QS4gl,LaLiga,87,77.98,23.16,0.02,RegularPlay,False,LeftFoot
+p_3S59TF,m_2XIcTz,Europa League,34,72.91,33.62,0.02,RegularPlay,False,LeftFoot
+p_3S59TF,m_2XIcTz,Europa League,37,80.12,36.97,0.05,RegularPlay,False,LeftFoot
+p_3S59TF,m_2XIcTz,Europa League,63,78.77,42.0,0.01,RegularPlay,False,LeftFoot
+p_3S59TF,m_2h9mN3,LaLiga,11,96.51,33.92,0.06,FromCorner,False,Header
+p_3S59TF,m_3aLNUN,LaLiga,82,75.05,34.46,0.01,SetPiece,False,LeftFoot
+p_3S59TF,m_3qhral,Europa League,54,85.71,32.78,0.1,RegularPlay,False,RightFoot
+p_3S59TF,m_3r3xwH,Europa League,53,78.21,31.56,0.04,RegularPlay,False,LeftFoot
+p_3S59TF,m_3r3xwH,Europa League,90,71.0,37.66,0.01,SetPiece,False,LeftFoot
+p_3S59TF,m_3r3xwH,Europa League,90,85.49,21.97,0.04,FromCorner,False,LeftFoot
+p_3S59TF,m_3um1jI,LaLiga,41,79.33,23.16,0.02,RegularPlay,False,LeftFoot
+p_3S59TF,m_4RxygM,LaLiga,19,82.48,28.62,0.04,FromCorner,False,LeftFoot
+p_3S59TF,m_4gYBCK,LaLiga,30,79.89,35.14,0.03,RegularPlay,False,LeftFoot
+p_3S59TF,m_4gYBCK,LaLiga,39,76.18,31.56,0.02,FromCorner,False,LeftFoot
+p_3S59TF,m_4gYBCK,LaLiga,54,92.7,47.01,0.03,SetPiece,False,LeftFoot
+p_3S59TF,m_4gYBCK,LaLiga,69,80.35,22.25,0.02,RegularPlay,False,LeftFoot
 p_3SZSJc,m_0LjmSn,Serie A,39,80.8,44.56,0.01,RegularPlay,False,LeftFoot
 p_3SZSJc,m_0MtaNQ,Serie A,56,78.99,34.23,0.02,FromCorner,False,RightFoot
 p_3SZSJc,m_0aZcv1,Serie A,47,74.04,40.72,0.01,SetPiece,False,RightFoot
@@ -33312,6 +34501,44 @@ p_3VQk1S,m_3Yh4ms,LaLiga,90,84.85,47.99,0.01,IndividualPlay,False,RightFoot
 p_3VQk1S,m_3um1jI,LaLiga,20,90.1,38.45,0.05,RegularPlay,False,RightFoot
 p_3VQk1S,m_44Fh6b,LaLiga,4,80.91,42.18,0.03,RegularPlay,False,LeftFoot
 p_3VQk1S,m_4Z67zu,LaLiga,61,98.25,26.69,0.03,FromCorner,False,Header
+p_3VUA2k,m_0GBSnO,Europa League,29,95.06,18.95,0.02,RegularPlay,False,LeftFoot
+p_3VUA2k,m_0GBSnO,Europa League,48,91.0,40.89,0.13,RegularPlay,False,LeftFoot
+p_3VUA2k,m_0LUGLv,Bundesliga,49,79.33,38.54,0.07,FreeKick,False,LeftFoot
+p_3VUA2k,m_10AQTs,Bundesliga,90,94.48,23.02,0.04,FromCorner,False,LeftFoot
+p_3VUA2k,m_16Ff3f,Europa League,53,83.61,20.29,0.03,FastBreak,False,LeftFoot
+p_3VUA2k,m_16Ff3f,Europa League,59,81.7,18.95,0.02,RegularPlay,False,LeftFoot
+p_3VUA2k,m_16Ff3f,Europa League,76,90.8,35.6,0.2,FastBreak,False,LeftFoot
+p_3VUA2k,m_16Ff3f,Europa League,87,95.06,20.57,0.02,RegularPlay,False,LeftFoot
+p_3VUA2k,m_1J6Srk,Bundesliga,6,97.76,22.74,0.15,ThrowInSetPiece,False,LeftFoot
+p_3VUA2k,m_1J6Srk,Bundesliga,38,90.1,24.21,0.08,RegularPlay,False,LeftFoot
+p_3VUA2k,m_1J6Srk,Bundesliga,56,96.8,19.09,0.05,RegularPlay,False,LeftFoot
+p_3VUA2k,m_1T9TSH,Europa League,89,86.57,32.4,0.07,RegularPlay,False,LeftFoot
+p_3VUA2k,m_1T9TSH,Europa League,90,93.3,28.45,0.28,FastBreak,True,LeftFoot
+p_3VUA2k,m_2Ai7Sz,Ligue 1,50,92.5,22.39,0.07,RegularPlay,False,LeftFoot
+p_3VUA2k,m_2CyYaf,Europa League,90,78.54,32.7,0.03,RegularPlay,False,LeftFoot
+p_3VUA2k,m_2NxcZb,Bundesliga,6,97.86,24.28,0.08,RegularPlay,False,RightFoot
+p_3VUA2k,m_2NxcZb,Bundesliga,45,84.62,45.4,0.02,FromCorner,False,LeftFoot
+p_3VUA2k,m_2Suj0W,Europa League,16,81.13,21.2,0.03,RegularPlay,False,LeftFoot
+p_3VUA2k,m_2Suj0W,Europa League,23,97.18,28.62,0.23,RegularPlay,False,LeftFoot
+p_3VUA2k,m_2Suj0W,Europa League,46,101.87,37.51,0.42,RegularPlay,False,LeftFoot
+p_3VUA2k,m_2Suj0W,Europa League,65,91.1,23.58,0.05,RegularPlay,False,LeftFoot
+p_3VUA2k,m_2gMfoe,Europa League,47,93.6,31.1,0.1,RegularPlay,False,LeftFoot
+p_3VUA2k,m_2gMfoe,Europa League,51,86.57,30.29,0.25,RegularPlay,True,LeftFoot
+p_3VUA2k,m_2z7Azr,Bundesliga,90,90.9,42.99,0.03,RegularPlay,False,LeftFoot
+p_3VUA2k,m_31T57q,Bundesliga,88,95.25,31.64,0.22,RegularPlay,False,LeftFoot
+p_3VUA2k,m_31T57q,Bundesliga,90,82.82,17.97,0.03,RegularPlay,False,LeftFoot
+p_3VUA2k,m_3WvIND,Bundesliga,82,84.96,18.39,0.04,FreeKick,False,LeftFoot
+p_3VUA2k,m_3Ymjdy,Bundesliga,87,95.35,20.99,0.03,FromCorner,False,LeftFoot
+p_3VUA2k,m_3kLmz2,Bundesliga,85,84.85,20.71,0.01,RegularPlay,False,LeftFoot
+p_3VUA2k,m_4ELCeU,Europa League,5,91.3,41.23,0.06,FromCorner,False,LeftFoot
+p_3VUA2k,m_4ELCeU,Europa League,9,86.67,25.07,0.02,FromCorner,False,LeftFoot
+p_3VUA2k,m_4ELCeU,Europa League,13,97.47,20.15,0.02,RegularPlay,False,RightFoot
+p_3VUA2k,m_4ELCeU,Europa League,64,86.14,20.85,0.02,RegularPlay,False,LeftFoot
+p_3VUA2k,m_4ELCeU,Europa League,67,92.5,41.06,0.03,FromCorner,False,LeftFoot
+p_3VUA2k,m_4ELCeU,Europa League,74,96.22,17.83,0.05,RegularPlay,False,LeftFoot
+p_3VUA2k,m_4TrpgW,Bundesliga,55,72.12,31.94,0.02,RegularPlay,False,LeftFoot
+p_3VUA2k,m_4TrpgW,Bundesliga,59,83.84,46.45,0.05,FreeKick,False,LeftFoot
+p_3VUA2k,m_4TrpgW,Bundesliga,62,87.0,30.05,0.04,RegularPlay,False,LeftFoot
 p_3Ww0QO,m_0DSNWO,Serie A,13,96.41,48.06,0.02,RegularPlay,False,LeftFoot
 p_3Ww0QO,m_0JuKJi,Serie A,33,98.34,35.3,0.1,FromCorner,False,Header
 p_3Ww0QO,m_0gDcrl,Serie A,79,89.4,36.14,0.02,ThrowInSetPiece,False,Header
@@ -34141,6 +35368,28 @@ p_3a2Mdx,m_3lkPsz,Serie A,88,99.02,39.71,0.17,SetPiece,True,Header
 p_3a2Mdx,m_3y7YAS,Serie A,13,99.11,33.62,0.35,SetPiece,False,Header
 p_3a2Mdx,m_3y7YAS,Serie A,83,97.57,30.27,0.07,SetPiece,False,Header
 p_3a2Mdx,m_4WV5SZ,Serie A,80,101.3,26.05,0.06,RegularPlay,False,Header
+p_3a9Ukh,m_04QS5B,Europa League,23,101.3,31.56,0.24,FromCorner,False,Header
+p_3a9Ukh,m_04QS5B,Europa League,57,94.0,34.0,0.79,Penalty,True,RightFoot
+p_3a9Ukh,m_0YLpBH,Bundesliga,54,100.73,34.61,0.87,RegularPlay,True,LeftFoot
+p_3a9Ukh,m_0nisQj,Europa League,28,92.5,39.38,0.02,ThrowInSetPiece,False,Header
+p_3a9Ukh,m_0xnGg5,Europa League,32,93.0,29.3,0.07,RegularPlay,False,RightFoot
+p_3a9Ukh,m_0xnGg5,Europa League,32,100.07,35.83,0.18,FromCorner,False,Header
+p_3a9Ukh,m_0xnGg5,Europa League,62,91.3,36.44,0.22,FastBreak,False,RightFoot
+p_3a9Ukh,m_108bSx,Bundesliga,4,90.8,21.13,0.06,RegularPlay,False,LeftFoot
+p_3a9Ukh,m_108bSx,Bundesliga,5,97.67,38.79,0.05,FromCorner,False,Header
+p_3a9Ukh,m_22kdsd,Bundesliga,3,100.35,28.45,0.18,FromCorner,False,RightFoot
+p_3a9Ukh,m_22kdsd,Bundesliga,46,94.87,42.06,0.02,SetPiece,False,Header
+p_3a9Ukh,m_2lI7fs,Europa League,18,101.02,40.47,0.12,ThrowInSetPiece,False,LeftFoot
+p_3a9Ukh,m_2lI7fs,Europa League,25,96.22,42.81,0.07,RegularPlay,False,RightFoot
+p_3a9Ukh,m_2lI7fs,Europa League,30,92.5,22.6,0.07,RegularPlay,False,RightFoot
+p_3a9Ukh,m_3GpAxp,Bundesliga,39,97.38,28.79,0.13,RegularPlay,False,Header
+p_3a9Ukh,m_3jfmkV,Bundesliga,90,97.47,37.7,0.28,RegularPlay,False,Header
+p_3a9Ukh,m_3kfSvW,Europa League,23,91.6,39.46,0.02,RegularPlay,False,Header
+p_3a9Ukh,m_3kfSvW,Europa League,25,102.91,29.04,0.21,RegularPlay,False,LeftFoot
+p_3a9Ukh,m_3kfSvW,Europa League,45,96.89,37.76,0.12,RegularPlay,False,LeftFoot
+p_3a9Ukh,m_3kfSvW,Europa League,50,96.8,46.17,0.04,FromCorner,False,LeftFoot
+p_3a9Ukh,m_47wBGZ,Europa League,38,90.9,26.34,0.04,RegularPlay,False,LeftFoot
+p_3a9Ukh,m_47wBGZ,Europa League,56,88.6,40.3,0.49,FastBreak,False,LeftFoot
 p_3aIoTV,m_02O7cH,LaLiga,80,86.89,37.51,0.05,RegularPlay,False,RightFoot
 p_3aIoTV,m_0JU8Lg,LaLiga,57,100.45,47.43,0.08,RegularPlay,False,LeftFoot
 p_3aIoTV,m_0JU8Lg,LaLiga,67,97.67,45.26,0.08,FastBreak,False,LeftFoot
@@ -35572,6 +36821,22 @@ p_3hTtcc,m_3j59c6,Champions League,74,92.2,40.22,0.13,FastBreak,False,LeftFoot
 p_3hTtcc,m_3msroG,Premier League,24,89.1,43.86,0.03,SetPiece,False,RightFoot
 p_3hTtcc,m_3oVAGV,Premier League,79,97.38,45.4,0.22,RegularPlay,False,LeftFoot
 p_3hTtcc,m_45vz0Q,Premier League,32,87.0,30.95,0.09,RegularPlay,True,RightFoot
+p_3hj3bU,m_0PTjLe,Ligue 1,20,88.9,33.92,0.22,FastBreak,True,LeftFoot
+p_3hj3bU,m_0mh4zP,Ligue 1,49,89.9,47.08,0.04,RegularPlay,False,LeftFoot
+p_3hj3bU,m_0mh4zP,Ligue 1,74,79.33,5.97,0.04,FreeKick,False,LeftFoot
+p_3hj3bU,m_0qdoRY,Europa League,24,85.49,23.16,0.04,RegularPlay,False,LeftFoot
+p_3hj3bU,m_0qdoRY,Europa League,25,86.03,32.63,0.03,FromCorner,True,LeftFoot
+p_3hj3bU,m_0qdoRY,Europa League,61,81.92,28.45,0.03,RegularPlay,False,LeftFoot
+p_3hj3bU,m_1KPFm2,Ligue 1,38,77.53,16.57,0.02,RegularPlay,False,LeftFoot
+p_3hj3bU,m_1x2cfq,Ligue 1,75,81.36,41.37,0.03,RegularPlay,False,LeftFoot
+p_3hj3bU,m_2skbgT,Europa League,90,93.9,18.67,0.04,RegularPlay,False,LeftFoot
+p_3hj3bU,m_3lAOCe,Ligue 1,75,83.84,30.24,0.03,RegularPlay,False,LeftFoot
+p_3hj3bU,m_3lAOCe,Ligue 1,90,89.1,26.17,0.05,RegularPlay,False,LeftFoot
+p_3hj3bU,m_3lAOCe,Ligue 1,90,92.2,36.29,0.04,RegularPlay,False,Header
+p_3hj3bU,m_3unYnZ,Ligue 1,67,81.02,18.53,0.04,FreeKick,False,LeftFoot
+p_3hj3bU,m_42BVTE,Ligue 1,42,79.67,32.02,0.04,RegularPlay,False,LeftFoot
+p_3hj3bU,m_4B815n,Ligue 1,13,81.7,34.99,0.1,FreeKick,False,LeftFoot
+p_3hj3bU,m_4B815n,Ligue 1,61,82.15,25.82,0.02,FromCorner,False,LeftFoot
 p_3hoIAh,m_1Pby4H,LaLiga,45,85.82,20.99,0.03,SetPiece,True,LeftFoot
 p_3hoIAh,m_2AHZ29,LaLiga,50,77.98,50.87,0.01,RegularPlay,False,LeftFoot
 p_3hoIAh,m_2AHZ29,LaLiga,75,92.6,28.79,0.11,ThrowInSetPiece,False,LeftFoot
@@ -35983,6 +37248,42 @@ p_3kincc,m_3nkZnq,Ligue 1,40,101.21,35.6,0.29,SetPiece,True,Header
 p_3kincc,m_3zvwMS,Ligue 1,16,95.74,39.38,0.02,FromCorner,False,Header
 p_3kincc,m_3zvwMS,Ligue 1,55,103.1,35.6,0.88,FromCorner,False,RightFoot
 p_3kincc,m_4CTsod,Ligue 1,4,74.15,31.25,0.02,RegularPlay,False,RightFoot
+p_3lT8YA,m_0E0GkE,Serie A,7,83.27,37.36,0.06,RegularPlay,False,LeftFoot
+p_3lT8YA,m_0E0GkE,Serie A,7,87.64,43.79,0.06,RegularPlay,False,LeftFoot
+p_3lT8YA,m_0E0GkE,Serie A,50,99.11,27.03,0.07,FromCorner,False,RightFoot
+p_3lT8YA,m_0IWt1N,Serie A,17,93.8,18.81,0.02,RegularPlay,False,RightFoot
+p_3lT8YA,m_0IWt1N,Serie A,31,98.63,35.14,0.5,RegularPlay,True,LeftFoot
+p_3lT8YA,m_0IWt1N,Serie A,51,90.8,18.67,0.04,RegularPlay,False,LeftFoot
+p_3lT8YA,m_0SXajM,Europa League,27,91.7,23.72,0.05,RegularPlay,False,RightFoot
+p_3lT8YA,m_0SXajM,Europa League,36,101.59,31.56,0.67,RegularPlay,True,LeftFoot
+p_3lT8YA,m_0SXajM,Europa League,45,94.39,27.78,0.08,RegularPlay,True,RightFoot
+p_3lT8YA,m_1RozCh,Europa League,20,82.03,37.76,0.04,RegularPlay,False,RightFoot
+p_3lT8YA,m_1RozCh,Europa League,39,93.0,20.01,0.04,RegularPlay,False,RightFoot
+p_3lT8YA,m_1RozCh,Europa League,49,92.3,49.19,0.03,RegularPlay,False,RightFoot
+p_3lT8YA,m_1atrFT,Serie A,41,94.39,26.29,0.11,RegularPlay,False,RightFoot
+p_3lT8YA,m_1atrFT,Serie A,42,94.96,30.33,0.22,RegularPlay,False,RightFoot
+p_3lT8YA,m_1atrFT,Serie A,52,101.49,16.99,0.03,SetPiece,False,RightFoot
+p_3lT8YA,m_1atrFT,Serie A,64,95.64,47.29,0.03,RegularPlay,False,LeftFoot
+p_3lT8YA,m_1lakOD,Serie A,28,89.6,49.4,0.02,RegularPlay,False,RightFoot
+p_3lT8YA,m_1lakOD,Serie A,45,97.96,41.06,0.04,RegularPlay,False,Header
+p_3lT8YA,m_2HPbVj,Serie A,31,80.8,32.02,0.02,RegularPlay,False,RightFoot
+p_3lT8YA,m_2HPbVj,Serie A,33,96.32,33.62,0.15,RegularPlay,False,Header
+p_3lT8YA,m_2xpZsP,Serie A,90,78.32,31.18,0.02,RegularPlay,False,LeftFoot
+p_3lT8YA,m_3NcBOU,Serie A,14,90.8,30.34,0.07,RegularPlay,True,RightFoot
+p_3lT8YA,m_3NcBOU,Serie A,42,98.05,39.71,0.21,RegularPlay,False,RightFoot
+p_3lT8YA,m_3Xr5bJ,Serie A,75,92.7,49.12,0.03,RegularPlay,False,LeftFoot
+p_3lT8YA,m_3Xr5bJ,Serie A,90,82.15,38.45,0.05,RegularPlay,False,RightFoot
+p_3lT8YA,m_3oix3b,Europa League,90,86.57,41.83,0.03,RegularPlay,False,RightFoot
+p_3lT8YA,m_3qDWz3,Serie A,64,92.5,37.71,0.26,RegularPlay,True,RightFoot
+p_3lT8YA,m_3trXpb,Serie A,5,101.78,46.24,0.05,RegularPlay,False,LeftFoot
+p_3lT8YA,m_3trXpb,Serie A,11,86.89,31.03,0.13,RegularPlay,False,RightFoot
+p_3lT8YA,m_3trXpb,Serie A,16,91.3,30.24,0.03,RegularPlay,False,Header
+p_3lT8YA,m_4JceOj,Serie A,57,93.6,30.14,0.13,FastBreak,False,LeftFoot
+p_3lT8YA,m_4JceOj,Serie A,90,99.78,38.12,0.1,FromCorner,False,Header
+p_3lT8YA,m_4bY3v6,Serie A,12,80.23,43.51,0.02,RegularPlay,False,RightFoot
+p_3lT8YA,m_4bY3v6,Serie A,35,98.44,31.1,0.16,RegularPlay,False,RightFoot
+p_3lT8YA,m_4eMmTr,Europa League,18,91.1,37.05,0.06,RegularPlay,False,RightFoot
+p_3lT8YA,m_4eMmTr,Europa League,56,100.54,28.12,0.08,FromCorner,False,Header
 p_3lUy3e,m_05bXzH,Conference League,74,94.0,34.0,0.79,Penalty,True,LeftFoot
 p_3lUy3e,m_0KBQTK,Conference League,75,81.25,16.99,0.03,FreeKick,False,LeftFoot
 p_3lUy3e,m_0RAPOD,Conference League,22,82.37,28.79,0.02,RegularPlay,False,LeftFoot
@@ -36187,6 +37488,24 @@ p_3lgxKi,m_3J22mW,LaLiga,89,90.0,33.24,0.03,SetPiece,False,LeftFoot
 p_3lgxKi,m_3SKDmq,LaLiga,29,95.64,21.97,0.09,RegularPlay,False,RightFoot
 p_3lgxKi,m_3YPXiT,LaLiga,35,94.68,21.41,0.05,RegularPlay,False,RightFoot
 p_3lgxKi,m_3iw6ff,LaLiga,87,101.49,20.92,0.05,RegularPlay,False,RightFoot
+p_3llcjm,m_0eGcDy,Europa League,4,99.59,35.75,0.37,FromCorner,False,RightFoot
+p_3llcjm,m_0eGcDy,Europa League,44,97.38,33.39,0.5,RegularPlay,True,RightFoot
+p_3llcjm,m_10KflY,Europa League,16,86.57,36.14,0.11,RegularPlay,True,RightFoot
+p_3llcjm,m_1Uoard,Serie A,5,96.61,29.55,0.1,SetPiece,False,Header
+p_3llcjm,m_1i1L2c,Serie A,87,96.61,35.83,0.07,ThrowInSetPiece,True,Header
+p_3llcjm,m_2lI7fs,Europa League,4,98.34,37.05,0.14,RegularPlay,False,Header
+p_3llcjm,m_2lI7fs,Europa League,39,92.5,43.58,0.07,RegularPlay,False,RightFoot
+p_3llcjm,m_2lI7fs,Europa League,61,83.16,43.3,0.05,RegularPlay,False,RightFoot
+p_3llcjm,m_2lI7fs,Europa League,81,96.03,30.22,0.16,RegularPlay,False,RightFoot
+p_3llcjm,m_3ORmY4,Serie A,6,100.26,39.38,0.08,FromCorner,False,Header
+p_3llcjm,m_3ZoWcR,Serie A,82,86.57,33.62,0.06,RegularPlay,False,RightFoot
+p_3llcjm,m_3ZoWcR,Serie A,88,95.54,36.59,0.13,RegularPlay,False,RightFoot
+p_3llcjm,m_3ZoWcR,Serie A,89,96.03,36.75,0.28,RegularPlay,False,RightFoot
+p_3llcjm,m_4Fb4b2,Serie A,88,90.1,41.83,0.05,RegularPlay,False,Header
+p_3llcjm,m_4Fb4b2,Serie A,90,94.1,37.71,0.04,RegularPlay,False,Header
+p_3llcjm,m_4Fb4b2,Serie A,90,96.32,29.13,0.06,RegularPlay,False,Header
+p_3llcjm,m_4cHGeY,Europa League,74,86.25,36.82,0.05,RegularPlay,False,LeftFoot
+p_3llcjm,m_4cHGeY,Europa League,74,90.5,37.51,0.12,RegularPlay,False,RightFoot
 p_3lo2st,m_0QM0r0,Ligue 1,34,86.57,30.3,0.03,FromCorner,False,LeftFoot
 p_3lo2st,m_0iWQ9Q,Ligue 1,75,84.62,45.26,0.02,RegularPlay,False,RightFoot
 p_3lo2st,m_205FPj,Ligue 1,83,101.11,48.48,0.03,FastBreak,False,LeftFoot
@@ -37562,6 +38881,35 @@ p_3tMTdp,m_3B5ImI,LaLiga,90,97.09,28.29,0.13,RegularPlay,False,Header
 p_3tMTdp,m_3GBGPs,LaLiga,4,98.05,18.88,0.05,RegularPlay,True,RightFoot
 p_3tMTdp,m_3O8USo,LaLiga,84,97.96,28.29,0.13,SetPiece,False,RightFoot
 p_3tMTdp,m_3qEJsM,LaLiga,59,95.74,23.16,0.04,RegularPlay,False,RightFoot
+p_3ta8Gp,m_01DHBo,Serie A,32,95.06,42.47,0.19,RegularPlay,False,LeftFoot
+p_3ta8Gp,m_01DHBo,Serie A,43,97.09,37.78,0.07,RegularPlay,False,Header
+p_3ta8Gp,m_01DHBo,Serie A,57,82.15,24.56,0.06,FreeKick,False,LeftFoot
+p_3ta8Gp,m_0BIphW,Serie A,45,95.06,33.01,0.1,RegularPlay,False,LeftFoot
+p_3ta8Gp,m_0BIphW,Serie A,45,93.2,42.47,0.43,RegularPlay,False,LeftFoot
+p_3ta8Gp,m_0BIphW,Serie A,59,99.97,37.71,0.28,FromCorner,False,Header
+p_3ta8Gp,m_18ZnoV,Serie A,47,92.2,30.95,0.08,RegularPlay,False,LeftFoot
+p_3ta8Gp,m_18rA5D,Serie A,4,94.19,23.86,0.07,RegularPlay,False,LeftFoot
+p_3ta8Gp,m_18rA5D,Serie A,44,96.8,24.7,0.08,FromCorner,False,LeftFoot
+p_3ta8Gp,m_18rA5D,Serie A,49,101.02,23.44,0.05,RegularPlay,False,RightFoot
+p_3ta8Gp,m_18rA5D,Serie A,90,101.4,32.55,0.28,FromCorner,False,Header
+p_3ta8Gp,m_26IXAY,Serie A,11,91.7,26.52,0.06,RegularPlay,False,LeftFoot
+p_3ta8Gp,m_26IXAY,Serie A,45,103.39,26.52,0.09,FromCorner,False,RightFoot
+p_3ta8Gp,m_26IXAY,Serie A,59,93.0,49.68,0.03,RegularPlay,False,LeftFoot
+p_3ta8Gp,m_26IXAY,Serie A,70,98.05,45.75,0.07,RegularPlay,False,LeftFoot
+p_3ta8Gp,m_26IXAY,Serie A,83,101.59,44.56,0.23,RegularPlay,False,LeftFoot
+p_3ta8Gp,m_2Ecmbw,Serie A,70,94.19,37.73,0.03,SetPiece,False,Header
+p_3ta8Gp,m_2Ecmbw,Serie A,76,96.32,34.84,0.1,RegularPlay,False,LeftFoot
+p_3ta8Gp,m_2Ecmbw,Serie A,81,92.6,37.73,0.06,RegularPlay,False,LeftFoot
+p_3ta8Gp,m_2oaqfM,World Cup,90,98.82,26.52,0.1,RegularPlay,False,LeftFoot
+p_3ta8Gp,m_2rF1EI,Serie A,50,98.05,40.05,0.09,RegularPlay,False,RightFoot
+p_3ta8Gp,m_3XzXJy,World Cup,82,92.2,33.77,0.08,RegularPlay,False,LeftFoot
+p_3ta8Gp,m_3YqQA1,Serie A,29,93.5,38.28,0.09,RegularPlay,False,LeftFoot
+p_3ta8Gp,m_3lkPsz,Serie A,1,78.54,26.63,0.02,RegularPlay,False,LeftFoot
+p_3ta8Gp,m_3lkPsz,Serie A,34,91.1,43.72,0.09,FastBreak,False,LeftFoot
+p_3ta8Gp,m_3y7YAS,Serie A,86,94.39,32.55,0.05,RegularPlay,False,Header
+p_3ta8Gp,m_4RkyOU,Serie A,19,94.68,38.79,0.37,RegularPlay,False,LeftFoot
+p_3ta8Gp,m_4WV5SZ,Serie A,30,89.2,31.1,0.11,RegularPlay,False,RightFoot
+p_3ta8Gp,m_4WV5SZ,Serie A,40,100.92,37.95,0.19,RegularPlay,False,LeftFoot
 p_3tfsBj,m_0HPu3Y,Bundesliga,2,78.32,42.06,0.01,RegularPlay,False,RightFoot
 p_3tfsBj,m_0HPu3Y,Bundesliga,44,97.28,22.81,0.08,RegularPlay,False,RightFoot
 p_3tfsBj,m_0P7Cpn,Bundesliga,7,74.71,39.21,0.01,RegularPlay,False,RightFoot
@@ -37786,6 +39134,8 @@ p_3u5uGP,m_4YSxgv,Serie A,27,92.2,47.22,0.04,RegularPlay,False,LeftFoot
 p_3u5uGP,m_4YSxgv,Serie A,37,90.4,22.6,0.05,RegularPlay,False,LeftFoot
 p_3u5uGP,m_4YSxgv,Serie A,73,80.01,43.86,0.05,FreeKick,True,LeftFoot
 p_3u5uGP,m_4emXOY,Serie A,32,82.03,37.95,0.33,RegularPlay,True,LeftFoot
+p_3uf0T9,m_0wEZfg,Ligue 1,78,80.46,35.3,0.02,RegularPlay,False,RightFoot
+p_3uf0T9,m_2kzuZH,Ligue 1,40,98.25,35.3,0.1,FromCorner,False,Header
 p_3uynRp,m_0GiUkg,Bundesliga,53,77.87,25.94,0.04,RegularPlay,False,RightFoot
 p_3uynRp,m_0dOdqe,Bundesliga,59,83.95,14.96,0.01,FromCorner,False,RightFoot
 p_3uynRp,m_0dWrBI,Bundesliga,84,76.63,22.6,0.02,RegularPlay,False,RightFoot
@@ -39054,6 +40404,54 @@ p_40pEr0,m_3trXpb,Serie A,28,92.5,21.97,0.02,RegularPlay,False,LeftFoot
 p_40pEr0,m_49shDm,Serie A,90,91.5,45.54,0.1,FastBreak,False,LeftFoot
 p_40pEr0,m_4fiwB0,Serie A,21,94.19,52.62,0.02,RegularPlay,False,LeftFoot
 p_40pEr0,m_4fiwB0,Serie A,45,83.05,50.73,0.03,RegularPlay,False,LeftFoot
+p_40qdIy,m_09Motv,LaLiga,73,91.4,36.9,0.26,RegularPlay,True,LeftFoot
+p_40qdIy,m_09Motv,LaLiga,90,90.1,48.41,0.07,RegularPlay,False,LeftFoot
+p_40qdIy,m_0KBQTK,Conference League,83,86.57,32.25,0.02,SetPiece,False,LeftFoot
+p_40qdIy,m_0lboNh,LaLiga,19,86.25,47.43,0.03,RegularPlay,False,RightFoot
+p_40qdIy,m_0lboNh,LaLiga,28,93.2,38.45,0.17,RegularPlay,True,RightFoot
+p_40qdIy,m_0lboNh,LaLiga,39,94.48,30.49,0.09,RegularPlay,False,Header
+p_40qdIy,m_0lboNh,LaLiga,45,97.18,44.14,0.06,RegularPlay,False,LeftFoot
+p_40qdIy,m_0lboNh,LaLiga,52,82.94,25.82,0.05,RegularPlay,False,LeftFoot
+p_40qdIy,m_0sotFe,Conference League,68,90.9,29.8,0.18,RegularPlay,False,RightFoot
+p_40qdIy,m_12OCq8,Conference League,2,91.9,36.75,0.08,RegularPlay,False,RightFoot
+p_40qdIy,m_15r8Bs,LaLiga,90,101.4,34.53,0.42,RegularPlay,False,RightFoot
+p_40qdIy,m_15r8Bs,LaLiga,90,96.32,32.25,0.07,RegularPlay,False,Header
+p_40qdIy,m_17QklL,LaLiga,90,75.73,30.49,0.01,RegularPlay,False,LeftFoot
+p_40qdIy,m_191S2N,LaLiga,16,96.03,37.7,0.08,RegularPlay,False,Header
+p_40qdIy,m_191S2N,LaLiga,30,97.67,31.1,0.3,RegularPlay,True,LeftFoot
+p_40qdIy,m_191S2N,LaLiga,51,95.06,44.14,0.2,FastBreak,False,LeftFoot
+p_40qdIy,m_2DcZL3,LaLiga,78,97.28,35.14,0.07,FromCorner,False,Header
+p_40qdIy,m_2ONwfm,Conference League,21,100.07,33.31,0.24,FromCorner,False,Header
+p_40qdIy,m_2ONwfm,Conference League,23,98.54,30.57,0.1,SetPiece,False,Header
+p_40qdIy,m_2ONwfm,Conference League,25,97.67,29.72,0.06,FromCorner,False,Header
+p_40qdIy,m_2ONwfm,Conference League,39,92.9,23.23,0.03,RegularPlay,False,LeftFoot
+p_40qdIy,m_2ONwfm,Conference League,39,94.77,31.1,0.16,RegularPlay,False,RightFoot
+p_40qdIy,m_2ONwfm,Conference League,41,92.9,33.31,0.1,RegularPlay,False,RightFoot
+p_40qdIy,m_2ONwfm,Conference League,45,96.03,23.58,0.16,SetPiece,False,RightFoot
+p_40qdIy,m_2ONwfm,Conference League,81,95.45,33.54,0.05,RegularPlay,False,Header
+p_40qdIy,m_2bHfel,Conference League,87,96.12,32.47,0.06,ThrowInSetPiece,False,Header
+p_40qdIy,m_2bHfel,Conference League,90,99.31,25.42,0.02,FromCorner,False,Header
+p_40qdIy,m_2bHfel,Conference League,90,92.0,36.75,0.04,SetPiece,False,Header
+p_40qdIy,m_2bYoKE,LaLiga,90,95.83,31.79,0.17,RegularPlay,False,RightFoot
+p_40qdIy,m_2hmAa2,Conference League,6,100.54,32.86,0.61,RegularPlay,True,RightFoot
+p_40qdIy,m_2hmAa2,Conference League,14,94.68,49.75,0.03,RegularPlay,False,LeftFoot
+p_40qdIy,m_2hmAa2,Conference League,15,92.2,33.31,0.13,RegularPlay,False,RightFoot
+p_40qdIy,m_2hmAa2,Conference League,16,101.59,26.52,0.06,FromCorner,False,Header
+p_40qdIy,m_2kl6lY,Conference League,34,56.57,46.45,0.01,RegularPlay,False,RightFoot
+p_40qdIy,m_2kl6lY,Conference League,45,90.2,51.43,0.03,RegularPlay,False,RightFoot
+p_40qdIy,m_2kl6lY,Conference League,45,99.02,35.3,0.15,FromCorner,False,Header
+p_40qdIy,m_30wOsT,LaLiga,80,98.05,46.52,0.03,RegularPlay,False,LeftFoot
+p_40qdIy,m_30wOsT,LaLiga,90,88.6,39.38,0.09,FastBreak,False,RightFoot
+p_40qdIy,m_39AauV,LaLiga,38,77.53,26.94,0.05,FastBreak,True,RightFoot
+p_40qdIy,m_39AauV,LaLiga,45,82.03,42.06,0.02,RegularPlay,False,LeftFoot
+p_40qdIy,m_39KlEI,LaLiga,18,85.6,36.97,0.07,RegularPlay,False,RightFoot
+p_40qdIy,m_3Obgsl,LaLiga,84,96.41,35.07,0.1,RegularPlay,False,RightFoot
+p_40qdIy,m_3jQnkn,LaLiga,80,83.95,38.96,0.03,RegularPlay,False,LeftFoot
+p_40qdIy,m_3nTlxK,LaLiga,35,94.68,36.75,0.11,RegularPlay,False,RightFoot
+p_40qdIy,m_3nTlxK,LaLiga,36,93.9,36.44,0.05,RegularPlay,False,Header
+p_40qdIy,m_3nTlxK,LaLiga,45,93.8,44.98,0.1,FastBreak,False,RightFoot
+p_40qdIy,m_3zdniU,LaLiga,87,92.3,23.86,0.35,FastBreak,True,RightFoot
+p_40qdIy,m_4PWnch,LaLiga,47,103.67,43.86,0.02,RegularPlay,False,LeftFoot
 p_418PBz,m_0ESriw,LaLiga,21,97.18,32.86,0.13,RegularPlay,False,RightFoot
 p_418PBz,m_0ESriw,LaLiga,25,96.41,33.77,0.06,FromCorner,False,Header
 p_418PBz,m_19Ttz8,LaLiga,40,81.36,47.29,0.01,RegularPlay,False,LeftFoot
@@ -39194,6 +40592,12 @@ p_41mFpl,m_3Bprzu,LaLiga,7,97.47,30.8,0.18,SetPiece,False,Header
 p_41mFpl,m_3Brn9T,LaLiga,75,98.25,29.21,0.09,FromCorner,False,Header
 p_41mFpl,m_3UCx56,LaLiga,90,100.73,43.72,0.04,FromCorner,False,LeftFoot
 p_41mFpl,m_3YRbWf,LaLiga,45,101.68,33.31,0.56,SetPiece,False,LeftFoot
+p_42uUhE,m_0GOOfq,Ligue 1,23,102.53,37.66,0.23,SetPiece,False,Header
+p_42uUhE,m_0Rpu71,Champions League,90,94.0,34.0,0.79,Penalty,True,RightFoot
+p_42uUhE,m_0oDeA8,Ligue 1,61,100.92,34.46,0.22,FromCorner,True,Header
+p_42uUhE,m_2x8a2L,Ligue 1,80,95.06,30.32,0.04,FromCorner,False,Header
+p_42uUhE,m_3BNGRY,Champions League,84,94.48,28.96,0.03,FromCorner,False,Header
+p_42uUhE,m_3n2mHj,Champions League,14,97.09,37.66,0.05,FromCorner,False,Header
 p_42vToq,m_0Uqrwy,Premier League,68,95.54,42.7,0.12,RegularPlay,False,LeftFoot
 p_42vToq,m_0slRzf,Premier League,68,87.64,33.31,0.05,RegularPlay,False,RightFoot
 p_42vToq,m_0wXUFy,Premier League,8,98.44,20.71,0.03,FromCorner,False,RightFoot
@@ -39976,6 +41380,38 @@ p_47SzIF,m_174M82,Ligue 1,58,91.3,15.52,0.03,RegularPlay,False,LeftFoot
 p_47SzIF,m_29P9Df,Ligue 1,29,96.03,25.19,0.08,RegularPlay,False,RightFoot
 p_47SzIF,m_29P9Df,Ligue 1,35,89.3,32.4,0.05,FromCorner,False,LeftFoot
 p_47SzIF,m_4RJZXw,Ligue 1,53,93.4,19.87,0.03,FromCorner,False,RightFoot
+p_4809Jd,m_0FweDY,LaLiga,12,94.77,21.48,0.09,FastBreak,False,RightFoot
+p_4809Jd,m_0FweDY,LaLiga,15,90.8,29.38,0.15,FastBreak,False,RightFoot
+p_4809Jd,m_0FweDY,LaLiga,69,86.46,32.86,0.06,RegularPlay,False,RightFoot
+p_4809Jd,m_0PFlGq,Europa League,70,82.37,27.11,0.06,FastBreak,False,RightFoot
+p_4809Jd,m_0PFlGq,Europa League,74,84.62,28.12,0.03,RegularPlay,False,LeftFoot
+p_4809Jd,m_0PFlGq,Europa League,90,100.92,36.59,0.94,FastBreak,False,RightFoot
+p_4809Jd,m_0XsxBD,LaLiga,81,97.18,34.84,0.13,RegularPlay,False,RightFoot
+p_4809Jd,m_0XsxBD,LaLiga,88,96.8,37.7,0.06,RegularPlay,False,Header
+p_4809Jd,m_14feOi,Europa League,90,84.96,41.66,0.03,RegularPlay,False,RightFoot
+p_4809Jd,m_1EyMJV,Europa League,39,96.99,26.4,0.06,SetPiece,False,Header
+p_4809Jd,m_1EyMJV,Europa League,51,94.0,37.68,0.36,FastBreak,False,RightFoot
+p_4809Jd,m_1iSjF2,LaLiga,33,95.54,41.14,0.1,FastBreak,False,RightFoot
+p_4809Jd,m_1n8nEe,LaLiga,45,99.78,24.0,0.15,RegularPlay,True,RightFoot
+p_4809Jd,m_1n8nEe,LaLiga,50,95.54,19.73,0.03,RegularPlay,False,RightFoot
+p_4809Jd,m_1n8nEe,LaLiga,77,98.34,32.7,0.23,SetPiece,False,Header
+p_4809Jd,m_1n8nEe,LaLiga,83,102.53,40.39,0.14,FromCorner,False,RightFoot
+p_4809Jd,m_2Obqie,Europa League,90,97.76,20.01,0.04,RegularPlay,False,RightFoot
+p_4809Jd,m_2mgluZ,LaLiga,90,85.39,25.82,0.06,RegularPlay,False,RightFoot
+p_4809Jd,m_2qhRSY,LaLiga,85,94.87,40.97,0.05,RegularPlay,False,RightFoot
+p_4809Jd,m_39aXaz,LaLiga,90,97.38,36.44,0.2,RegularPlay,True,Header
+p_4809Jd,m_3XWnNe,Europa League,15,94.29,25.94,0.08,RegularPlay,True,RightFoot
+p_4809Jd,m_3aLNUN,LaLiga,6,100.26,41.6,0.1,RegularPlay,False,LeftFoot
+p_4809Jd,m_3aLNUN,LaLiga,14,90.1,23.65,0.12,RegularPlay,False,RightFoot
+p_4809Jd,m_3aLNUN,LaLiga,18,91.8,20.92,0.1,RegularPlay,False,RightFoot
+p_4809Jd,m_3aLNUN,LaLiga,42,96.12,35.37,0.05,FromCorner,False,Header
+p_4809Jd,m_3imrig,World Cup,45,97.38,36.29,0.07,FromCorner,False,Header
+p_4809Jd,m_44Fh6b,LaLiga,2,96.61,46.45,0.12,RegularPlay,False,LeftFoot
+p_4809Jd,m_44Fh6b,LaLiga,16,100.45,33.01,0.38,RegularPlay,True,RightFoot
+p_4809Jd,m_4KXr37,World Cup,14,85.17,23.44,0.04,RegularPlay,False,RightFoot
+p_4809Jd,m_4KXr37,World Cup,77,87.64,36.9,0.13,FastBreak,False,RightFoot
+p_4809Jd,m_4RxygM,LaLiga,89,100.07,32.55,0.72,FastBreak,False,LeftFoot
+p_4809Jd,m_4U8aJM,LaLiga,90,100.92,30.33,0.4,SetPiece,False,Header
 p_480FvF,m_0B6dvA,Bundesliga,22,82.71,23.37,0.02,SetPiece,False,RightFoot
 p_480FvF,m_0B6dvA,Bundesliga,64,87.0,33.92,0.05,FromCorner,False,RightFoot
 p_480FvF,m_0Q5g7o,Bundesliga,14,83.95,27.11,0.05,RegularPlay,False,RightFoot
@@ -41047,6 +42483,14 @@ p_4Ct3i9,m_3FbmeP,Premier League,90,96.89,35.14,0.06,FromCorner,False,Header
 p_4Ct3i9,m_3dcbYD,Premier League,63,101.4,34.23,0.24,FromCorner,False,Header
 p_4Ct3i9,m_3osuml,Premier League,32,97.47,39.21,0.13,SetPiece,True,Header
 p_4Ct3i9,m_4AseJ9,Premier League,88,102.16,37.95,0.42,SetPiece,False,Header
+p_4D3NlZ,m_0LC12q,Ligue 1,77,96.8,28.45,0.06,RegularPlay,False,RightFoot
+p_4D3NlZ,m_1uNFRb,Ligue 1,47,81.81,25.53,0.02,RegularPlay,False,LeftFoot
+p_4D3NlZ,m_3BNGRY,Champions League,84,75.84,21.97,0.01,RegularPlay,False,RightFoot
+p_4D3NlZ,m_3tPVTg,Champions League,31,96.61,22.88,0.13,RegularPlay,False,RightFoot
+p_4D3NlZ,m_3tPVTg,Champions League,38,77.87,29.38,0.02,RegularPlay,False,RightFoot
+p_4D3NlZ,m_3tPVTg,Champions League,79,86.57,22.74,0.04,RegularPlay,False,LeftFoot
+p_4D3NlZ,m_4KAXNY,Ligue 1,48,82.03,33.47,0.03,FromCorner,False,LeftFoot
+p_4D3NlZ,m_4PuWdq,Champions League,42,102.25,26.94,0.26,RegularPlay,False,RightFoot
 p_4DKMvq,m_0cfDhT,Serie A,52,80.01,44.42,0.05,FreeKick,False,LeftFoot
 p_4DKMvq,m_0cfDhT,Serie A,55,96.61,39.21,0.04,RegularPlay,False,Header
 p_4DKMvq,m_0p4D3t,Serie A,59,77.53,20.85,0.03,FreeKick,False,LeftFoot
@@ -41768,6 +43212,47 @@ p_4I4PJx,m_4KI7dC,Ligue 1,35,96.61,34.31,0.07,SetPiece,False,Header
 p_4I4PJx,m_4KI7dC,Ligue 1,36,99.88,30.26,0.47,RegularPlay,False,RightFoot
 p_4I4PJx,m_4gbaDJ,Europa League,53,96.51,37.05,0.1,SetPiece,False,RightFoot
 p_4I4PJx,m_4gbaDJ,Europa League,75,4.36,30.14,0.0,RegularPlay,True,OtherBodyParts
+p_4I8HVh,m_0EtGPW,Serie A,81,84.85,37.95,0.06,RegularPlay,False,RightFoot
+p_4I8HVh,m_0EtGPW,Serie A,90,87.0,44.28,0.02,RegularPlay,False,RightFoot
+p_4I8HVh,m_0EtGPW,Serie A,90,94.48,26.52,0.01,FromCorner,False,Header
+p_4I8HVh,m_0UyMb1,Europa League,19,96.03,26.63,0.1,FromCorner,False,RightFoot
+p_4I8HVh,m_0UyMb1,Europa League,19,96.41,25.82,0.02,FromCorner,False,Header
+p_4I8HVh,m_0UyMb1,Europa League,43,100.35,40.39,0.11,RegularPlay,False,RightFoot
+p_4I8HVh,m_0UyMb1,Europa League,58,100.16,35.6,0.45,FromCorner,True,Header
+p_4I8HVh,m_0VS1bh,Europa League,55,88.9,35.6,0.07,FastBreak,False,RightFoot
+p_4I8HVh,m_0VS1bh,Europa League,59,97.18,44.7,0.04,RegularPlay,False,RightFoot
+p_4I8HVh,m_0VS1bh,Europa League,73,97.47,39.04,0.39,RegularPlay,False,RightFoot
+p_4I8HVh,m_0Yk8DI,Europa League,90,91.9,32.17,0.03,ThrowInSetPiece,False,Header
+p_4I8HVh,m_0tACXK,Serie A,55,92.0,26.69,0.05,RegularPlay,False,LeftFoot
+p_4I8HVh,m_0tUhuD,Europa League,12,97.09,46.45,0.02,FromCorner,True,RightFoot
+p_4I8HVh,m_0tUhuD,Europa League,21,95.06,41.95,0.01,FromCorner,False,Header
+p_4I8HVh,m_0tUhuD,Europa League,72,98.34,40.3,0.19,RegularPlay,False,RightFoot
+p_4I8HVh,m_1lkgBr,Europa League,90,100.16,36.75,0.56,RegularPlay,False,RightFoot
+p_4I8HVh,m_1mnFJw,Serie A,6,90.7,39.04,0.15,RegularPlay,True,RightFoot
+p_4I8HVh,m_1mnFJw,Serie A,50,94.96,40.39,0.2,RegularPlay,False,LeftFoot
+p_4I8HVh,m_2GeApo,Serie A,35,94.68,32.63,0.06,RegularPlay,False,Header
+p_4I8HVh,m_2GeApo,Serie A,50,101.4,39.21,0.14,RegularPlay,True,RightFoot
+p_4I8HVh,m_2gWy3s,Serie A,24,95.16,43.65,0.35,RegularPlay,False,LeftFoot
+p_4I8HVh,m_2gWy3s,Serie A,55,94.29,37.67,0.2,RegularPlay,False,LeftFoot
+p_4I8HVh,m_2gWy3s,Serie A,69,97.38,21.76,0.04,FastBreak,False,RightFoot
+p_4I8HVh,m_2z3o9Y,Serie A,78,97.96,37.73,0.13,RegularPlay,False,Header
+p_4I8HVh,m_2z3o9Y,Serie A,84,87.32,54.16,0.01,ThrowInSetPiece,False,LeftFoot
+p_4I8HVh,m_31KcSE,Serie A,32,95.54,46.87,0.15,FastBreak,False,LeftFoot
+p_4I8HVh,m_31KcSE,Serie A,35,91.1,23.58,0.06,RegularPlay,False,RightFoot
+p_4I8HVh,m_31KcSE,Serie A,61,87.0,36.29,0.08,RegularPlay,False,RightFoot
+p_4I8HVh,m_32p5AK,Serie A,89,97.96,38.45,0.17,RegularPlay,False,Header
+p_4I8HVh,m_3BTZwk,Europa League,90,88.6,36.59,0.04,RegularPlay,False,RightFoot
+p_4I8HVh,m_3DYQ6c,Serie A,17,99.21,36.29,0.45,FastBreak,False,RightFoot
+p_4I8HVh,m_3DYQ6c,Serie A,40,94.39,37.95,0.03,SetPiece,False,Header
+p_4I8HVh,m_3DYQ6c,Serie A,59,94.29,28.29,0.09,FromCorner,False,RightFoot
+p_4I8HVh,m_3POGfU,Serie A,10,95.06,17.97,0.02,RegularPlay,False,RightFoot
+p_4I8HVh,m_3fFPdF,Europa League,6,97.28,37.76,0.1,RegularPlay,False,RightFoot
+p_4I8HVh,m_3fFPdF,Europa League,22,95.06,36.44,0.06,FromCorner,False,Header
+p_4I8HVh,m_3fFPdF,Europa League,34,80.46,44.35,0.02,RegularPlay,False,RightFoot
+p_4I8HVh,m_3fFPdF,Europa League,36,98.73,41.06,0.21,RegularPlay,False,RightFoot
+p_4I8HVh,m_3fFPdF,Europa League,51,99.5,43.86,0.2,RegularPlay,True,LeftFoot
+p_4I8HVh,m_4bY6u0,Serie A,32,100.45,40.39,0.13,RegularPlay,False,Header
+p_4I8HVh,m_4bY6u0,Serie A,47,99.11,30.49,0.32,RegularPlay,False,RightFoot
 p_4I9gVU,m_04e70d,Premier League,20,83.27,19.09,0.03,RegularPlay,False,LeftFoot
 p_4I9gVU,m_09hL8X,Premier League,82,80.01,45.82,0.03,FastBreak,False,LeftFoot
 p_4I9gVU,m_1C6ALs,Premier League,49,89.2,19.16,0.04,RegularPlay,False,LeftFoot
@@ -42402,6 +43887,14 @@ p_4NlGzs,m_2RfPIg,Premier League,90,98.44,34.23,0.13,FromCorner,False,Header
 p_4NlGzs,m_2uNJK0,Premier League,83,96.32,33.16,0.15,ThrowInSetPiece,False,LeftFoot
 p_4NlGzs,m_3RCMGh,Premier League,7,101.68,27.19,0.06,FromCorner,False,Header
 p_4NlGzs,m_4W4hZm,Premier League,88,100.92,35.3,0.43,SetPiece,False,Header
+p_4NoF1u,m_02U7RD,Premier League,17,99.02,19.09,0.04,RegularPlay,False,RightFoot
+p_4NoF1u,m_0NNXbi,Champions League,53,99.02,37.95,0.18,RegularPlay,False,LeftFoot
+p_4NoF1u,m_1CeERP,Champions League,32,100.45,32.7,0.29,FromCorner,False,RightFoot
+p_4NoF1u,m_2LFZ9e,Champions League,69,75.16,26.29,0.01,RegularPlay,False,RightFoot
+p_4NoF1u,m_2RfPIg,Premier League,41,79.33,30.8,0.01,FromCorner,False,RightFoot
+p_4NoF1u,m_2eItHo,Premier League,70,80.35,37.66,0.02,IndividualPlay,False,RightFoot
+p_4NoF1u,m_3mBN1T,Premier League,21,90.2,25.42,0.06,FastBreak,False,LeftFoot
+p_4NoF1u,m_4eiVBq,Premier League,42,95.06,26.17,0.32,RegularPlay,False,RightFoot
 p_4Nq4d7,m_05Lkfu,Serie A,5,95.16,34.15,0.12,RegularPlay,False,Header
 p_4Nq4d7,m_05Lkfu,Serie A,26,100.92,35.75,0.28,SetPiece,False,LeftFoot
 p_4Nq4d7,m_05Lkfu,Serie A,45,95.45,32.55,0.06,RegularPlay,False,Header

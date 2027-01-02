@@ -158,16 +158,32 @@ def parse_lineups(data: dict) -> list[tuple[str, str]]:
     return starters
 
 
+def parse_depth(data: dict) -> list[tuple[str, float]]:
+    """(id игрока, глубина на поле) для полевых игроков стартовых составов."""
+    return [
+        (player["player_id"], player["pitch_x"])
+        for side in ("home", "away")
+        for player in (data.get(side) or {}).get("starters") or []
+        if player["pitch_x"] > config.KEEPER_LINE_X
+    ]
+
+
 def read_roles(api: PitchAPI, match_ids: list[str]) -> pd.DataFrame:
     starts: dict[str, Counter] = {}
+    depth: dict[str, list[float]] = {}
     for match_id in match_ids:
-        for player_id, position in parse_lineups(api.get(f"matches/{match_id}/lineups")):
+        lineups = api.get(f"matches/{match_id}/lineups")
+        for player_id, position in parse_lineups(lineups):
             starts.setdefault(player_id, Counter())[position] += 1
+        for player_id, x in parse_depth(lineups):
+            depth.setdefault(player_id, []).append(x)
     return pd.DataFrame([
         {"player_id": pid, "starts": sum(n.values()),
          "forward_starts": n["CF"] + n["W"], "wing_starts": n["W"],
          "midfield_starts": n["M"], "defence_starts": n["CB"] + n["FB"], "fullback_starts": n["FB"],
-         "keeper_starts": n["G"]}
+         "keeper_starts": n["G"],
+         # где в среднем стоял на старте: 0 у своих ворот, 1 у чужих
+         "start_x": round(sum(depth[pid]) / len(depth[pid]), 4) if pid in depth else None}
         for pid, n in starts.items()
     ]).sort_values("player_id", ignore_index=True)
 
@@ -201,10 +217,14 @@ def season_share(matches: pd.DataFrame) -> float:
 
 
 def stored_ids(totals: pd.DataFrame, roles: pd.DataFrame, share: float = 1.0) -> set[str]:
-    """Чьи матчи хранятся по отдельности: все полевые игроки с достаточным временем."""
+    """Чьи матчи хранятся по отдельности: все полевые игроки с достаточным временем.
+
+    Время считается по всем турнирам, иначе после травмы в чемпионате пропадает
+    игрок, который много играл в еврокубках. Играть в топ-5 лигах всё равно надо.
+    """
     league = totals[totals["competition"].isin(config.LEAGUES.values())]
-    minutes = league.groupby("player_id")["minutes"].sum()
-    enough = set(minutes[minutes >= config.STORE_MIN_MINUTES * share].index)
+    minutes = totals.groupby("player_id")["minutes"].sum()
+    enough = set(minutes[minutes >= config.STORE_MIN_MINUTES * share].index) & set(league["player_id"])
     field = set(positions(roles).loc[lambda s: s != "G"].index)
     return (enough & field) | set(config.SUBJECTS)
 

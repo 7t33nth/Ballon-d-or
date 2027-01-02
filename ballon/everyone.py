@@ -78,9 +78,7 @@ def honour_points(rows: pd.DataFrame, ids: pd.Index, minor: bool, individual: bo
 
 def stat_blocks(season: str, players: pd.DataFrame, options: model.Options) -> pd.DataFrame:
     """Игровые блоки 0-100: каждый сравнивается с игроками своей позиции."""
-    scores = analysis.stat_scores(season, players.index, options)
-    blocks = model.block_scores(scores, pd.Series(0.0, index=players.index))
-    return blocks[model.STAT_BLOCKS + ["FairPlay"]]
+    return analysis.stat_scores(season, players.index, options)[model.STAT_BLOCKS + ["FairPlay"]]
 
 
 def field_players(season: str) -> pd.DataFrame:
@@ -138,7 +136,7 @@ def export(season: str = config.CURRENT_SEASON) -> dict:
 
     by_date = form.rows(season, table.index)
     reasons = form.reasons(season)
-
+    groups = analysis.roles(season)
     players, chunks = [], [{} for _ in range(CHUNKS)]
     order = table.sort_values("minutes", ascending=False).index
     for number, player_id in enumerate(order):
@@ -148,6 +146,7 @@ def export(season: str = config.CURRENT_SEASON) -> dict:
             "id": player_id,
             "name": table.at[player_id, "player"],
             "position": table.at[player_id, "position"],
+            "role": groups[player_id],
             "team": clubs.at[player_id, "team"],
             "league": clubs.at[player_id, "competition"],
             "country": nations.at[player_id, "team"] if player_id in nations.index else None,
@@ -176,9 +175,22 @@ def export(season: str = config.CURRENT_SEASON) -> dict:
     options = model.Options()
     season_table = analysis._table(season, None)
     pools, pool_names, shown = {}, {}, {}
+    k = analysis.reliability()
+    for role in sorted(set(groups[table.index])):
+        position = analysis.role_position(role)
+        members = analysis.role_pool(season_table, groups, role, options.min_minutes)
+        pool = model.metrics(members)
+        mean = pool.mean()
+        pool = model.shrink(pool, members["minutes"], mean, k[position])
+        reference = model.metric_blocks(model.metric_scores(pool, pool), position)
+        pools[role] = {
+            "metrics": {name: sorted(pool[name].round(3).tolist()) for name in model.METRICS},
+            "mean": mean[model.METRICS].round(6).tolist(),
+            "k": k[position][model.METRICS].round(3).tolist(),
+            "weights": model.METRIC_WEIGHTS.get(position, {}),
+            "blocks": {block: sorted(reference[block].round(6).tolist()) for block in reference},
+        }
     for position in model.CURRENT_POSITIONS:
-        pool = model.metrics(analysis.position_pool(season_table, position, options.min_minutes))
-        pools[position] = {name: sorted(pool[name].round(3).tolist()) for name in model.METRICS}
         # под точкой на странице видно, кто это; точки - настоящие цифры, без поправок
         raw.attrs["share"] = season_table.attrs["share"]
         own = model.metrics(analysis.position_pool(raw, position, options.min_minutes))
@@ -193,6 +205,7 @@ def export(season: str = config.CURRENT_SEASON) -> dict:
         "honourPoints": honours.WEIGHTS,
         "individual": sorted(honours.INDIVIDUAL),
         "counts": data.SCORING,
+        "metrics": model.METRICS,
         "shown": shown,
         "pool": pools,
         "poolNames": pool_names,

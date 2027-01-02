@@ -57,7 +57,7 @@ def test_claim_kane_leads_narrowly(blocks):
 
 def test_claim_trophies_give_the_lead():
     result = analysis.run_scenarios().set_index("code")["gap"]
-    assert result["base"] > 0 > result["stats"]
+    assert result["base"] > result["stats"] > 0
 
 
 def test_claim_noise_rarely_flips():

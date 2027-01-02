@@ -473,6 +473,7 @@ function setupPicker() {
 
 // шкала отрыва: влево перевес Кейна, вправо Мбаппе, как в разборе по блокам
 function renderHeadline() {
+  $("defence-note").hidden = !(D.positions || []).some((position) => position === "CB" || position === "FB");
   const leader = winnerOf(modelGap);
   $("headline").textContent = L(
     `${SHORT[leader]} выше на ${num(Math.abs(modelGap))} балла из 100`,
@@ -1270,8 +1271,8 @@ function renderSwarm() {
   };
   const minutes = num(D.meta.poolMinutes, 0);
   const start = L(
-    "Сам по себе показатель ни о чём не говорит, поэтому модель смотрит, скольких футболист обошёл среди таких же, как он. Групп пять: центрфорварды, вингеры, полузащитники, крайние и центральные защитники.",
-    "A number means little on its own, so the model looks at how many players of his own kind a footballer beats. There are five groups: centre-forwards, wingers, midfielders, full-backs and centre-backs.");
+    "Сам по себе показатель ни о чём не говорит, поэтому модель смотрит, скольких футболист обошёл среди таких же, как он. У центральных защитников отборы и подборы весят в обороне вдвое меньше остального. Групп пять: центрфорварды, вингеры, полузащитники, крайние и центральные защитники. Полузащитников модель ещё делит на опорных, центральных и атакующих, а на картинке они вместе.",
+    "A number means little on its own, so the model looks at how many players of his own kind a footballer beats. For centre-backs, tackles and recoveries count half as much as the rest of defence. There are five groups: centre-forwards, wingers, midfielders, full-backs and centre-backs. Midfielders are further split into defensive, central and attacking; the picture shows them together.");
   const group = mixed
     ? L(`Эти двое из разных групп, поэтому картинок две. На каждой игроки пяти сильнейших лиг, сыгравшие в чемпионате хотя бы ${minutes} минут.`,
       `These two are in different groups, so there are two pictures. Each shows players of the top five leagues with at least ${minutes} league minutes.`)
