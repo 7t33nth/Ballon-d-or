@@ -124,12 +124,12 @@ def test_normalize_weights_rejects():
 
 def test_score_total_is_sum_of_blocks():
     blocks = pd.DataFrame(
-        {"Result": [50.0], "Creation": [100.0], "Finishing": [0.0], "Volume": [80.0],
+        {"Result": [50.0], "Creation": [100.0], "Volume": [80.0],
          "Defence": [20.0], "Possession": [10.0], "Team": [60.0], "FairPlay": [40.0]},
         index=["p"],
     )
     points = model.score(blocks)
-    assert points.loc["p", "Result"] == pytest.approx(10.0)  # 50 * 20 / 100
+    assert points.loc["p", "Result"] == pytest.approx(15.0)  # 50 * 30 / 100
     assert points.loc["p", "Total"] == pytest.approx(points.loc["p", model.BLOCKS].sum())
 
 

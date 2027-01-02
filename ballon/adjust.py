@@ -15,7 +15,8 @@ FAMILIES = {
                 "chances_created"], ["npxg", "xa"]),
     "defence": (["tackles", "interceptions", "recoveries", "blocks", "clearances", "aerials_won"],
                 ["tackles", "interceptions", "recoveries"]),
-    "progression": (["prog_passes", "prog_carries"], ["prog_passes", "prog_carries"]),
+    "progression": (["prog_passes", "prog_carries", "dribbles", "was_fouled"],
+                    ["prog_passes", "prog_carries"]),
     "passing": (["passes_cmp"], ["passes_cmp"]),
 }
 # действия, которых тем больше, чем чаще мяч у соперника

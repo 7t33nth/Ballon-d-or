@@ -23,7 +23,6 @@
     const per90 = totals.minutes > 0 ? 90 / totals.minutes : 0;
     const goals = totals.goals - totals.pen_goals;
     const shots = Math.max(totals.shots - totals.pens_taken, goals);
-    const faced = totals.tackles + totals.dribbled_past;
     const offences = totals.fouls + 3 * totals.yellow + 9 * totals.red;
     return {
       npga_p90: (goals + totals.assists) * per90,
@@ -37,7 +36,8 @@
       discipline_p90: offences * per90,
       block_clear_p90: (totals.blocks + totals.clearances) * per90,
       aerials_won_p90: totals.aerials_won * per90,
-      tackle_share: faced > 0 ? totals.tackles / faced : 0,
+      dribbles_p90: totals.dribbles * per90,
+      fouled_p90: totals.was_fouled * per90,
       progression_p90: (totals.prog_passes + totals.prog_carries) * per90,
       passes_p90: totals.passes_cmp * per90,
       retention: totals.actions > 0 ? 1 - totals.lost / totals.actions : 0,
@@ -60,11 +60,10 @@
   const BLOCK_METRICS = {
     Result: ["npga_p90"],
     Creation: ["xa_p90", "chances_p90"],
-    Finishing: ["conversion", "overperformance"],
     Volume: ["shots_p90"],
-    Defence: ["tackles_int_p90", "recoveries_p90", "block_clear_p90", "aerials_won_p90", "tackle_share",
+    Defence: ["tackles_int_p90", "recoveries_p90", "block_clear_p90", "aerials_won_p90",
       "team_ppda"],
-    Possession: ["progression_p90", "passes_p90", "retention"],
+    Possession: ["progression_p90", "passes_p90", "retention", "dribbles_p90", "fouled_p90"],
     FairPlay: ["discipline_p90"],
   };
 
@@ -303,9 +302,9 @@
     function gridStats() {
       const statSum = D.statBlocks.reduce((sum, code) => sum + D.weights[code], 0);
       const rows = [];
-      for (let result = 5; result <= 30; result += 2.5) {
+      for (let result = 15; result <= 40; result += 2.5) {
         for (let creation = 5; creation <= 30; creation += 2.5) {
-          const rest = D.weights.Finishing + D.weights.Volume + D.weights.Possession;
+          const rest = D.weights.Volume + D.weights.Possession;
           const defence = statSum - result - creation - rest;
           // оборона может выйти не больше чем на 10 выше своего веса
           if (defence < 0 || defence > D.weights.Defence + 10) continue;

@@ -304,6 +304,7 @@ def match_possession(data: dict, players: set[str]) -> list[dict]:
 DEFENCE_STATS = {
     "aerials_won": "aerials_won",
     "dribbled_past": "dribbled_past",
+    "dribbles_succeeded": "dribbles",
 }
 
 

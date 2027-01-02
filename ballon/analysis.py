@@ -158,9 +158,9 @@ def grid_stats(blocks: pd.DataFrame) -> pd.DataFrame:
     base = model.WEIGHTS
     stats_total = sum(base[block] for block in model.STAT_BLOCKS)
     rows = []
-    for result in np.arange(5, 30.1, 2.5):
+    for result in np.arange(15, 40.1, 2.5):
         for creation in np.arange(5, 30.1, 2.5):
-            rest = base["Finishing"] + base["Volume"] + base["Possession"]
+            rest = base["Volume"] + base["Possession"]
             defence = stats_total - result - creation - rest
             if not 0 <= defence <= base["Defence"] + 10:
                 continue

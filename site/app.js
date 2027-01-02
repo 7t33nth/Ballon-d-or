@@ -498,14 +498,14 @@ function renderHeadline() {
 
 const AXIS = {
   Result: L("Голы и передачи", "Goals, assists"), Creation: L("Создание", "Creation"),
-  Finishing: L("Реализация", "Finishing"), Volume: L("Удары", "Shots"),
+  Volume: L("Удары", "Shots"),
   Defence: L("Оборона", "Defence"), Possession: L("Владение", "Possession"), Team: L("Трофеи", "Trophies"), FairPlay: L("Фейр-плей", "Fair play"),
 };
 
 // для фразы «впереди в ...»
 const IN_BLOCK = {
   Result: L("голах и передачах", "goals and assists"), Creation: L("создании моментов", "chance creation"),
-  Finishing: L("реализации", "finishing"), Volume: L("объёме ударов", "shot volume"),
+  Volume: L("объёме ударов", "shot volume"),
   Defence: L("обороне", "defence"), Possession: L("владении мячом", "possession"), Team: L("трофеях", "trophies"), FairPlay: L("фейр-плее", "fair play"),
 };
 
@@ -1461,6 +1461,8 @@ const NUMBERS = [
     [L("Продвижения на 90 минут", "Progressions per 90"), (p) => p.rates.progression_p90, 2, 1, L("пасы и проходы с мячом заметно вперёд", "passes and carries well forward")],
     [L("Точные пасы на 90 минут", "Completed passes per 90"), (p) => p.rates.passes_p90, 1, 1, L("в пересчёте на полный матч", "per full match")],
     [L("Сохранение мяча, %", "Ball retention, %"), (p) => 100 * p.rates.retention, 1, 1, L("доля действий без потери", "share of actions without losing the ball")],
+    [L("Удачные обводки на 90 минут", "Successful dribbles per 90"), (p) => p.rates.dribbles_p90, 2, 1, L("обыграл соперника с мячом", "beat an opponent on the ball")],
+    [L("Фолы на нём на 90 минут", "Fouls won per 90"), (p) => p.rates.fouled_p90, 2, 1, L("сколько раз против него нарушили правила", "times opponents fouled the player")],
   ]],
   ["FairPlay", [
     [L("Фолы", "Fouls"), (p) => p.totals.fouls, 0, -1, L("чем меньше, тем лучше", "fewer is better")],
@@ -1472,7 +1474,7 @@ const NUMBERS = [
 function renderNumbers() {
   for (const [code, rows] of NUMBERS) {
     const card = el("div", { className: `duel ${code && code !== "FairPlay" ? "" : "duel-time"}` }, $("numbers"));
-    el("h3", { text: code ? blockTitle[code] : L("Игровое время", "Playing time") }, card);
+    el("h3", { text: code ? blockTitle[code] ?? L("Реализация, в баллы не входит", "Finishing, not scored") : L("Игровое время", "Playing time") }, card);
     const list = el("ul", {}, card);
     rows.forEach(([title, get, digits, better, hint], i) => {
       const values = KEYS.map((key) => get(byKey[key]));
@@ -1681,8 +1683,8 @@ function fillText() {
   const why = !BALL ? "" : onStats === leader
     ? L(`По одной статистике, без трофеев и фейр-плея, впереди тоже ${SHORT[leader]}: ${score}.`,
       `On statistics alone, without trophies and fair play, ${SHORT[leader]} is also ahead, ${score}.`)
-    : L(`А по одной статистике впереди был бы ${SHORT[other]}: ${score}. Итог меняют трофеи и фейр-плей.`,
-      `On statistics alone ${SHORT[other]} would be ahead, ${score}. Trophies and fair play turn it round.`);
+    : L(`А по одной статистике впереди был бы ${SHORT[other]}: ${score}. Итог меняют трофеи.`,
+      `On statistics alone ${SHORT[other]} would be ahead, ${score}. Trophies turn it round.`);
   $("claim").textContent = `${L(`${SHORT[leader]} выше на ${num(Math.abs(modelGap))} балла из 100.`,
     `${SHORT[leader]} is ${num(Math.abs(modelGap))} points ahead out of 100.`)} ${why}`;
 

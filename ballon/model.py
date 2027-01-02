@@ -1,27 +1,26 @@
-"""Расчёт: метрики на 90 минут, оценки против игроков своей позиции, восемь блоков и итог из 100."""
+"""Расчёт: метрики на 90 минут, оценки против игроков своей позиции, семь блоков и итог из 100."""
 from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
 
 WEIGHTS = {
-    "Result": 20,
+    "Result": 30,
     "Creation": 16,
-    "Finishing": 10,
     "Volume": 3,
     "Defence": 6,
     "Possession": 5,
     "Team": 30,
     "FairPlay": 10,
 }
-STAT_BLOCKS = ["Result", "Creation", "Finishing", "Volume", "Defence", "Possession"]
+STAT_BLOCKS = ["Result", "Creation", "Volume", "Defence", "Possession"]
 # у всех позиций те же три критерия 60/30/10, но статистика поделена по-своему
 _STATS = {
-    "CF": (20, 16, 10, 3, 6, 5),
-    "W": (16, 20, 7, 5, 5, 7),
-    "M": (10, 16, 2, 1, 17, 14),
-    "FB": (6, 14, 1, 2, 27, 10),
-    "CB": (4, 8, 1, 1, 36, 10),
+    "CF": (30, 16, 3, 6, 5),
+    "W": (23, 20, 5, 5, 7),
+    "M": (12, 16, 1, 17, 14),
+    "FB": (7, 14, 2, 27, 10),
+    "CB": (5, 8, 1, 36, 10),
 }
 CURRENT_POSITIONS = list(_STATS)
 POSITION_WEIGHTS = {
@@ -36,11 +35,9 @@ BLOCKS = list(WEIGHTS)
 BLOCK_METRICS = {
     "Result": ["npga_p90"],
     "Creation": ["xa_p90", "chances_p90"],
-    "Finishing": ["conversion", "overperformance"],
     "Volume": ["shots_p90"],
-    "Defence": ["tackles_int_p90", "recoveries_p90", "block_clear_p90", "aerials_won_p90", "tackle_share",
-                "team_ppda"],
-    "Possession": ["progression_p90", "passes_p90", "retention"],
+    "Defence": ["tackles_int_p90", "recoveries_p90", "block_clear_p90", "aerials_won_p90", "team_ppda"],
+    "Possession": ["progression_p90", "passes_p90", "retention", "dribbles_p90", "fouled_p90"],
     "FairPlay": ["discipline_p90"],
 }
 METRICS = [metric for names in BLOCK_METRICS.values() for metric in names]
@@ -91,13 +88,15 @@ def metrics(table: pd.DataFrame, options: Options = Options()) -> pd.DataFrame:
         result["discipline_p90"] = offences * per90
     result["block_clear_p90"] = (table["blocks"] + table["clearances"]) * per90
     result["aerials_won_p90"] = table["aerials_won"] * per90
-    # доля отборов среди эпизодов, где соперник шёл в обыгрыш
-    faced = table["tackles"] + table["dribbled_past"]
-    result["tackle_share"] = table["tackles"] / faced.where(faced > 0)
     result["progression_p90"] = (table["prog_passes"] + table["prog_carries"]) * per90
     result["passes_p90"] = table["passes_cmp"] * per90
     result["retention"] = 1 - table["lost"] / table["actions"].where(table["actions"] > 0)
     result = result.fillna(0)
+    # обводок и фолов на игроке в прошлых сезонах нет: как и прессинг, они там в блок не входят
+    for name, column in (("dribbles_p90", "dribbles"), ("fouled_p90", "was_fouled")):
+        result[name] = table[column] * per90 if column in table else np.nan
+        if column in table:
+            result[name] = result[name].fillna(0)
     # в прошлых сезонах прессинга нет: колонка остаётся пустой и в блок не входит
     ppda = table["ppda_minutes"] if "ppda_minutes" in table else np.nan
     result["team_ppda"] = ppda / minutes

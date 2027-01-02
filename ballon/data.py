@@ -14,7 +14,7 @@ COUNTS = [
 # пасы, продвижение и оборона: нужны расчёту, в суммах на сайте не все
 EXTRA = [
     "blocks", "clearances", "passes_cmp", "prog_passes", "prog_carries", "lost", "actions",
-    "aerials_won", "dribbled_past", "ppda_minutes",
+    "aerials_won", "dribbles", "was_fouled", "ppda_minutes",
 ]
 SCORING = [*COUNTS, *EXTRA]
 
@@ -91,7 +91,7 @@ def current_appearances(season: str = config.CURRENT_SEASON) -> pd.DataFrame:
 
     keys = ["match_id", "player_id"]
     possession = ["passes_cmp", "prog_passes", "prog_carries", "lost", "actions"]
-    for name, columns in (("possession.csv", possession), ("defence.csv", ["aerials_won", "dribbled_past"])):
+    for name, columns in (("possession.csv", possession), ("defence.csv", ["aerials_won", "dribbles"])):
         extra = read_csv(folder / name, [*keys, *columns])
         apps = apps.merge(extra[[*keys, *columns]], on=keys, how="left")
         apps[columns] = apps[columns].fillna(0)  # пары матчей расширенной статистики в источнике нет
@@ -118,7 +118,8 @@ def past_players(season: str) -> pd.DataFrame:
     # один игрок в двух клубах за сезон - две строки
     raw = raw.assign(born=raw["born"].fillna(0)).sort_values("minutes", ascending=False)
     extra = extra.reset_index().fillna({"born": 0}).drop(columns="season")
-    added = [column for column in EXTRA if column != "ppda_minutes"]  # прессинга в наборе нет
+    # прессинга, обводок и фолов на игроке в наборе нет
+    added = [column for column in EXTRA if column not in ("ppda_minutes", "dribbles", "was_fouled")]
     grouped = raw.groupby(["player", "born"], sort=False)
     table = grouped[COUNTS].sum()
     table["position"] = grouped["position"].first()
