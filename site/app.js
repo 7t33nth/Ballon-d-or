@@ -1718,17 +1718,28 @@ function renderVerdict(leader, why) {
   box.textContent = "";
   const level = Math.abs(modelGap) < 0.05;
   box.className = `verdict ${level ? "level" : leader}`;
+  const top = el("div", { className: "verdict-top" }, box);
+  const head = el("div", { className: "verdict-head" }, top);
   el("p", { className: "verdict-kicker", text: level ? L("Модель никого не выбирает", "The model picks neither")
     : Math.abs(modelGap) < 2 ? L("Модель выбирает, но едва", "The model picks, only just")
-      : L("Модель выбирает", "The model picks") }, box);
+      : L("Модель выбирает", "The model picks") }, head);
   const name = level ? L("Поровну", "Level") : SHORT[leader];
-  const line = el("p", { className: "verdict-name", text: name }, box);
+  const line = el("p", { className: "verdict-name", text: name }, head);
   // кегль подбирается по самому длинному слову, чтобы имя не разрывалось посередине
   line.style.setProperty("--letters", Math.max(...name.split(/[ -]/).map((word) => word.length)));
   if (!level) {
-    const gap = el("p", { className: "verdict-gap" }, box);
+    const gap = el("p", { className: "verdict-gap" }, head);
     el("strong", { text: `+${num(Math.abs(modelGap))}` }, gap);
     el("span", { text: L("балла из 100", "points out of 100") }, gap);
+  }
+  // фото победителя, при равенстве обоих; подпись об авторе уже есть у карточки игрока
+  const faces = (level ? KEYS : [leader]).map((key) => photoOf(byKey[key])).filter(Boolean);
+  if (faces.length) {
+    const frame = el("div", { className: "verdict-photos" }, top);
+    for (const photo of faces) {
+      const img = el("img", { src: photo.src, alt: photo.alt, width: 400, height: 500 }, frame);
+      img.addEventListener("error", () => img.remove());
+    }
   }
   const scores = el("p", { className: "verdict-scores" }, box);
   for (const key of level ? KEYS : [leader, KEYS.find((other) => other !== leader)]) {

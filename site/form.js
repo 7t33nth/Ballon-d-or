@@ -23,6 +23,7 @@
   function trend(rows) {
     const parts = [[]];
     let missed = 0;
+    let played = 0;
     for (const game of rows.map(match)) {
       if (!game.played) {
         missed += game.minutes === ABSENT ? 1 : 0;
@@ -30,7 +31,9 @@
       }
       if (missed >= BREAK && parts[parts.length - 1].length) parts.push([]);
       missed = 0;
-      if (game.score !== null && game.score !== undefined) parts[parts.length - 1].push({ ...game, value: game.score });
+      played += 1;
+      // early - балл пока собран меньше чем из десяти матчей
+      if (game.score !== null && game.score !== undefined) parts[parts.length - 1].push({ ...game, value: game.score, early: played < WINDOW });
     }
     return parts.filter((part) => part.length);
   }
@@ -202,12 +205,15 @@
       const known = KEYS.every((key) => now[key] !== undefined);
       const [a, b] = KEYS.map((key) => now[key]);
       const better = a >= b ? 0 : 1;
+      const full = KEYS.every((key) => parts[key].flat().some((p) => !p.early));
+      const over = full ? L("По последним десяти матчам", "Over the last ten matches")
+        : L("По сыгранным матчам", "Over the matches played so far");
       $("form-claim").textContent = !known
-        ? L("Кто-то из двоих сыграл меньше десяти матчей, сравнивать форму рано", "One of the two has played fewer than ten matches, too early to compare form")
+        ? L("Кто-то из двоих ещё не играл, сравнивать форму не с чем", "One of the two has not played yet, there is no form to compare")
         : num(a) === num(b)
-          ? L("По последним десяти матчам оба идут вровень", "Level over their last ten matches")
-          : L(`По последним десяти матчам в своей роли ярче ${SHORT[KEYS[better]]}: ${num([a, b][better])} против ${num([a, b][1 - better])}`,
-            `${SHORT[KEYS[better]]} stands out more in his role over the last ten matches, ${num([a, b][better])} to ${num([a, b][1 - better])}`);
+          ? L(`${over} оба идут вровень`, `${over} they are level`)
+          : L(`${over} в своей роли ярче ${SHORT[KEYS[better]]}: ${num([a, b][better])} против ${num([a, b][1 - better])}`,
+            `${over}, ${SHORT[KEYS[better]]} stands out more in his role, ${num([a, b][better])} to ${num([a, b][1 - better])}`);
 
       const end = day(dates[dates.length - 1]) + 4;
       const area = frame($("form-chart"), {
@@ -222,7 +228,14 @@
       KEYS.forEach((key, side) => {
         points[key] = parts[key].flat().map((p) => ({ ...p, x: area.x(day(p.date)), y: area.y(p.value) }));
         for (const part of parts[key]) {
-          svg("path", { class: `line ${key}`, d: path(part.map((p) => [area.x(day(p.date)), area.y(p.value)])) }, area.chart);
+          // пунктир, пока матчей меньше десяти; сплошная линия начинается с последней пунктирной точки
+          const first = part.findIndex((p) => !p.early);
+          const solid = first < 0 ? part.length : first;
+          for (const [points, dash] of [[part.slice(0, solid + 1), true], [part.slice(solid), false]]) {
+            if (points.length < 2 || (dash && !solid)) continue;
+            const line = svg("path", { class: `line ${key}`, d: path(points.map((p) => [area.x(day(p.date)), area.y(p.value)])) }, area.chart);
+            if (dash) line.style.strokeDasharray = "2 5";
+          }
           // отрезок из одного матча линией не виден
           if (part.length === 1) svg("circle", { class: key, r: 3, cx: area.x(day(part[0].date)), cy: area.y(part[0].value) }, area.chart);
         }

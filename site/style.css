@@ -208,6 +208,16 @@ svg.radar { display: block; width: 100%; max-width: 44rem; margin: 0 auto; overf
 .verdict.kane { background: #c8102e; }
 .verdict.mbappe { background: #1555c0; }
 .verdict p { margin: 0; color: #fff; max-width: none; }
+.verdict-top { display: flex; align-items: center; gap: clamp(1rem, 4vw, 3rem); }
+.verdict-head { flex: 1; min-width: 0; container-type: inline-size; }
+.verdict-photos { display: flex; gap: .75rem; flex: none; }
+.verdict-photos img { width: clamp(9rem, 26cqi, 17rem); height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; border: 4px solid #fff; }
+.verdict-photos img + img, .verdict-photos img:first-child:nth-last-child(2) { width: clamp(6rem, 18cqi, 12rem); }
+@container (max-width: 36rem) {
+  .verdict-top { flex-direction: column-reverse; align-items: flex-start; }
+  .verdict-head { flex: none; width: 100%; }
+  .verdict-photos img { width: 10rem; }
+}
 .verdict-kicker { font: 600 1.15rem/1.3 var(--display); }
 .verdict-name { font: 700 min(8.5rem, calc(100cqi / var(--letters) / .66))/1.05 var(--display); text-transform: uppercase; }
 .verdict-gap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1rem; transform-origin: left; }

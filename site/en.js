@@ -5,7 +5,7 @@ window.EN = {
   "navTrophies": "Trophies",
   "navForm": "Form",
   "formTitle": "Form through the season",
-  "formUnit": "A player's score within his role over his last ten matches, 0 to 100, with the model's weights. Over five matches it jumps too much. The line breaks where he missed three matches or more in a row.",
+  "formUnit": "A player's score within his role over his last matches, ten at most, 0 to 100, with the model's weights. The line is dotted while he has fewer than ten: such a score says little yet. It breaks where he missed three matches or more in a row.",
   "formPlayed": "played",
   "formBench": "unused substitute",
   "formAbsent": "not in the squad",

@@ -112,4 +112,4 @@ def test_form_score_is_the_model_score_within_the_role():
     assert len(scores) > 500 and min(values) >= 0 and max(values) <= 100
     played = pd.read_csv(config.RAW / season / "appearances.csv", usecols=["player_id", "minutes"])
     played = played[played["minutes"] > 0].groupby("player_id").size()
-    assert all(len(own) <= played[pid] - analysis.FORM_MATCHES + 1 for pid, own in scores.items())
+    assert all(len(own) == played[pid] for pid, own in scores.items())

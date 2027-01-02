@@ -148,10 +148,10 @@ def stat_scores(season: str, index: pd.Index, options: Options) -> pd.DataFrame:
     return pd.concat(frames).loc[index]
 
 
-# форма: балл по последним матчам. По пяти он скачет так же сильно, как различаются сами игроки
+# форма: балл по последним матчам. По пяти он скачет так же сильно, как различаются сами игроки.
+# Пока матчей меньше, считается по всем сыгранным: поправка на малое время (та же, что у сезонного балла)
+# держит такой балл ближе к середине
 FORM_MATCHES = 10
-FORM_MINUTES = 450     # меньше минут в этих матчах - балл не считается
-FORM_SHRINK = 0.25     # поправка на малое время слабее сезонной, иначе линия прижата к среднему
 
 
 def form_scores(season: str, ids) -> dict[str, dict[str, float]]:
@@ -170,14 +170,11 @@ def form_scores(season: str, ids) -> dict[str, dict[str, float]]:
     for role, own in matches.groupby(matches["player_id"].map(groups)):
         position = role_position(role)
         pool = role_pool(table, groups, role, Options().min_minutes)
-        sums = own.groupby("player_id")[data.SCORING].rolling(FORM_MATCHES).sum().droplevel(0)
-        sums = sums[sums["minutes"] >= FORM_MINUTES]
-        if sums.empty:
-            continue
+        sums = own.groupby("player_id")[data.SCORING].rolling(FORM_MATCHES, min_periods=1).sum().droplevel(0)
         last = own.loc[sums.index]
         blocks = model.rate(
             model.metrics(pool), model.metrics(sums), (pool["minutes"], sums["minutes"]),
-            position, k[position] * FORM_SHRINK,
+            position, k[position],
         )
         weights = {block: model.POSITION_WEIGHTS[position][block] for block in model.STAT_BLOCKS}
         weights["FairPlay"] = sum(weights.values()) / 9
