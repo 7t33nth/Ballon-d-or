@@ -5,7 +5,7 @@ window.EN = {
   "navTrophies": "Trophies",
   "navForm": "Form",
   "formTitle": "Form through the season",
-  "formUnit": "Goals and assists a player's chances were worth (xG + xA) per 90 minutes, averaged over his last five matches. The line breaks where he missed three matches or more in a row.",
+  "formUnit": "A player's score within his role over his last ten matches, 0 to 100, with the model's weights. Over five matches it jumps too much. The line breaks where he missed three matches or more in a row.",
   "formPlayed": "played",
   "formBench": "unused substitute",
   "formAbsent": "not in the squad",

@@ -22,10 +22,11 @@ def team_matches(matches: pd.DataFrame) -> pd.DataFrame:
     return pd.concat(sides, ignore_index=True).sort_values(["date", "match_id"], ignore_index=True)
 
 
-def player_rows(own: pd.DataFrame, schedule: dict[str, pd.DataFrame], bench: set[str]) -> list[list]:
-    """Строки [дата, турнир, соперник, минуты, голы и передачи, xG + xA, оборона] одного игрока.
+def player_rows(own: pd.DataFrame, schedule: dict[str, pd.DataFrame], bench: set[str],
+                scores: dict[str, float]) -> list[list]:
+    """Строки [дата, турнир, соперник, минуты, голы и передачи, xG + xA, балл] одного игрока.
 
-    Оборона - отборы, перехваты и блоки за матч.
+    Балл - форма после этого матча (analysis.form_scores), None, если её ещё не посчитать.
 
     Матчи клуба считаются с первого его выхода за этот клуб (за первый клуб сезона -
     с начала) и до выхода за следующий.
@@ -45,25 +46,25 @@ def player_rows(own: pd.DataFrame, schedule: dict[str, pd.DataFrame], bench: set
                 game = played.loc[match.match_id]
                 result = [int(game["minutes"]), int(game["goals"] + game["assists"]),
                           round(float(game["xg"] + game["xa"]), 2),
-                          int(game["tackles"] + game["interceptions"] + game["blocks"])]
+                          scores.get(match.match_id)]
             else:
-                result = [BENCH if match.match_id in bench else ABSENT, 0, 0, 0]
+                result = [BENCH if match.match_id in bench else ABSENT, 0, 0, None]
             rows.append([match.date, match.competition, match.rival, *result])
     return rows
 
 
-def rows(season: str, ids) -> dict[str, list[list]]:
+def rows(season: str, ids, scores: dict | None = None) -> dict[str, list[list]]:
     folder = config.RAW / season
     appearances = data.read_csv(folder / "appearances.csv", [
-        "match_id", "date", "competition", "player_id", "team_id", "minutes", "goals", "assists", "xg", "xa",
-        "tackles", "interceptions", "blocks"])
+        "match_id", "date", "competition", "player_id", "team_id", "minutes", "goals", "assists", "xg", "xa"])
     matches = data.read_csv(folder / "matches.csv", [
         "match_id", "date", "competition", "home_id", "home", "away_id", "away"])
     bench = data.read_csv(folder / "bench.csv", ["match_id", "player_id"])
     schedule = dict(iter(team_matches(matches).groupby("team_id")))
     benched = bench.groupby("player_id")["match_id"].agg(set).to_dict()
     known = set(ids)
-    return {pid: player_rows(own, schedule, benched.get(pid, set()))
+    scores = scores or {}
+    return {pid: player_rows(own, schedule, benched.get(pid, set()), scores.get(pid, {}))
             for pid, own in appearances.groupby("player_id") if pid in known}
 
 

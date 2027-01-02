@@ -6,14 +6,14 @@ import subprocess
 import pandas as pd
 import pytest
 
-from ballon import config, form
+from ballon import analysis, config, form
 
 SCRIPT = """
 const Form = require(process.argv[1]);
 const [rounds, cut, players] = JSON.parse(require("fs").readFileSync(0, "utf8"));
 process.stdout.write(JSON.stringify(players.map((rows) => {
   const before = rows.filter((row) => row[0] < cut);
-  return { plan: Form.project(before, rounds), absence: Form.absence(before), parts: Form.rolling(before) };
+  return { plan: Form.project(before, rounds), absence: Form.absence(before), parts: Form.trend(before) };
 })));
 """
 
@@ -26,8 +26,8 @@ def run(players, cut="9999", rounds=config.ROUNDS):
     return json.loads(out.stdout)
 
 
-def game(day, minutes, goals=0, chances=0.0, defence=0):
-    return [f"2026-09-{day:02d}", "Premier League", "X", minutes, goals, chances, defence]
+def game(day, minutes, goals=0, chances=0.0, score=None):
+    return [f"2026-09-{day:02d}", "Premier League", "X", minutes, goals, chances, score]
 
 
 def test_rows_tell_bench_from_absence_and_follow_transfer():
@@ -39,12 +39,11 @@ def test_rows_tell_bench_from_absence_and_follow_transfer():
     own = pd.DataFrame({
         "match_id": ["m2", "m3"], "date": ["2026-08-08", "2026-08-15"], "competition": "Serie A",
         "team_id": ["a", "b"], "minutes": [90, 45], "goals": [1, 0], "assists": [1, 0], "xg": [0.5, 0.1], "xa": [0.25, 0],
-        "tackles": [2, 0], "interceptions": [1, 0], "blocks": [1, 1],
     })
     schedule = dict(iter(form.team_matches(matches).groupby("team_id")))
-    rows = form.player_rows(own, schedule, {"m1"})
+    rows = form.player_rows(own, schedule, {"m1"}, {"m3": 61.5})
     assert [(row[0][-2:], row[2], *row[3:]) for row in rows] == [
-        ("01", "C", form.BENCH, 0, 0, 0), ("08", "B", 90, 2, 0.75, 4), ("15", "C", 45, 0, 0.1, 1)]
+        ("01", "C", form.BENCH, 0, 0, None), ("08", "B", 90, 2, 0.75, None), ("15", "C", 45, 0, 0.1, 61.5)]
 
 
 def test_single_miss_is_not_an_absence():
@@ -55,11 +54,10 @@ def test_single_miss_is_not_an_absence():
 
 
 def test_line_breaks_after_three_misses():
-    before = [game(day, 90, 0, 0.5) for day in range(1, 7)]
+    before = [game(1, 90), game(2, 90, 0, 0.5, 40.0), game(3, 90, 0, 0.5, 55.0)]
     gap = [game(day, -2) for day in (10, 11, 12)]
-    [result] = run([[*before, *gap, game(15, 90, 0, 0.5)]])
-    assert [len(part) for part in result["parts"]] == [2, 1]
-    assert result["parts"][0][0]["value"] == pytest.approx(0.5)
+    [result] = run([[*before, *gap, game(15, 90, 0, 0.5, 70.0)]])
+    assert [[p["value"] for p in part] for part in result["parts"]] == [[40, 55], [70]]
 
 
 def test_missed_matches_do_not_lower_the_pace():
@@ -105,21 +103,13 @@ def test_known_return_date_cuts_the_projection():
     assert json.loads(out.stdout)[0]["plan"]["more"] == pytest.approx(0.5 * 16)
 
 
-def test_defence_projection_holds_eight_of_ten():
-    """То же для оборонительных действий защитников."""
-    table = pd.read_csv(config.RAW / "2025-26" / "roles.csv")
-    ids = table.loc[table["defence_starts"] * 2 > table["starts"], "player_id"]
-    players = [[row for row in rows if row[1] in config.ROUNDS] for rows in form.rows("2025-26", ids).values()]
-    script = SCRIPT.replace("Form.project(before, rounds)", 'Form.project(before, rounds, 0, "defence")')
-    for cut in ("2025-11-20", "2026-01-02", "2026-02-15"):
-        out = subprocess.run(["node", "-e", script, str(config.ROOT / "site" / "form.js")],
-                             input=json.dumps([config.ROUNDS, cut, players]), capture_output=True, text=True,
-                             check=True)
-        inside = []
-        for rows, result in zip(players, json.loads(out.stdout), strict=True):
-            plan = result["plan"]
-            if plan and plan["more"] is not None and len({row[1] for row in rows}) == 1:
-                final = sum(row[6] for row in rows)
-                inside.append(plan["done"] + plan["low"] - 0.5 <= final <= plan["done"] + plan["high"] + 0.5)
-        assert len(inside) > 150
-        assert 0.78 <= sum(inside) / len(inside) <= 0.93
+
+def test_form_score_is_the_model_score_within_the_role():
+    season = config.LIVE_SEASON
+    ids = pd.read_csv(config.RAW / season / "appearances.csv", usecols=["player_id"])["player_id"].unique()
+    scores = analysis.form_scores(season, ids)
+    values = [value for own in scores.values() for value in own.values()]
+    assert len(scores) > 500 and min(values) >= 0 and max(values) <= 100
+    played = pd.read_csv(config.RAW / season / "appearances.csv", usecols=["player_id", "minutes"])
+    played = played[played["minutes"] > 0].groupby("player_id").size()
+    assert all(len(own) <= played[pid] - analysis.FORM_MATCHES + 1 for pid, own in scores.items())

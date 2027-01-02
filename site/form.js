@@ -3,27 +3,25 @@
 // График формы и прогноз на остаток чемпионата. Расчёт отделён от рисования:
 // tests/test_form.py проверяет его на прошлом сезоне.
 (function (root) {
-  const WINDOW = 5;        // матчей в скользящем среднем
+  // по скольким матчам считается балл формы (ballon.analysis.FORM_MATCHES)
+  const WINDOW = 10;
   const BREAK = 3;         // столько пропусков подряд рвут линию
   const MIN_MINUTES = 450; // меньше сыграно в чемпионате - прогноза нет
   // Границы «8 из 10» подобраны на сезоне 2025/26. Вниз шире: лидеры чаще сбавляют и
   // пропускают матчи, чем прибавляют.
   const SPREAD = 1.2;
   const SHORTFALL = 0.25;
-  // то же для оборонительных действий защитников: разброс между игроками у них больше
-  const GUARD_SPREAD = 2.4;
-  const GUARD_SHORTFALL = 0.4;
   const BENCH = -1;
   const ABSENT = -2;
 
-  const match = ([date, competition, rival, minutes, goals, chances, defence]) =>
-    ({ date, competition, rival, minutes, goals, chances, defence, played: minutes > 0 });
+  const match = ([date, competition, rival, minutes, goals, chances, score]) =>
+    ({ date, competition, rival, minutes, goals, chances, score, played: minutes > 0 });
+  // голы и передачи прогнозируются только тем, от кого их ждут
+  const SCORERS = ["CF", "W", "AM"];
 
-  // скользящее среднее по сыгранным матчам; отрезки между долгими пропусками
-  // field - что усредняется: моменты (chances) или оборонительные действия (defence)
-  function rolling(rows, field = "chances") {
+  // балл формы после каждого матча; отрезки между долгими пропусками
+  function trend(rows) {
     const parts = [[]];
-    const last = [];
     let missed = 0;
     for (const game of rows.map(match)) {
       if (!game.played) {
@@ -32,11 +30,7 @@
       }
       if (missed >= BREAK && parts[parts.length - 1].length) parts.push([]);
       missed = 0;
-      last.push(game);
-      if (last.length > WINDOW) last.shift();
-      if (last.length < WINDOW) continue;
-      const minutes = last.reduce((sum, g) => sum + g.minutes, 0);
-      parts[parts.length - 1].push({ ...game, value: (90 * last.reduce((sum, g) => sum + g[field], 0)) / minutes });
+      if (game.score !== null && game.score !== undefined) parts[parts.length - 1].push({ ...game, value: game.score });
     }
     return parts.filter((part) => part.length);
   }
@@ -60,26 +54,23 @@
   // Темп берётся по моментам, а не по голам: он точнее предсказывает остаток сезона.
   // Матчи без заявки в темп не входят, иначе прошлая травма занижала бы прогноз.
   // away - какую часть оставшегося времени игрок ещё пропустит, если срок возвращения известен.
-  // field - что прогнозируется: голы и передачи или оборонительные действия (defence)
-  function project(rows, rounds, away = 0, field = "goals") {
-    const pace = field === "defence" ? "defence" : "chances";
-    const [wide, short] = field === "defence" ? [GUARD_SPREAD, GUARD_SHORTFALL] : [SPREAD, SHORTFALL];
+  function project(rows, rounds, away = 0) {
     const league = rows.map(match).filter((g) => g.competition in rounds);
     if (!league.length) return null;
     const competition = league[league.length - 1].competition;
     const games = league.filter((g) => g.competition === competition);
     const minutes = games.reduce((sum, g) => sum + Math.max(g.minutes, 0), 0);
     const left = Math.max(0, rounds[competition] - games.length);
-    const done = league.reduce((sum, g) => sum + g[field], 0);
+    const done = league.reduce((sum, g) => sum + g.goals, 0);
     if (minutes < MIN_MINUTES || !left) return { done, left, more: null };
     const listed = games.filter((g) => g.minutes !== ABSENT).length;
-    const more = (games.reduce((sum, g) => sum + g[pace], 0) / listed) * left * (1 - away);
+    const more = (games.reduce((sum, g) => sum + g.chances, 0) / listed) * left * (1 - away);
     if (!more) return { done, left, more, low: 0, high: 0 }; // до конца сезона не сыграет
-    const spread = wide * Math.sqrt(more + 0.5);
-    return { done, left, more, low: Math.max(0, more - spread - short * more), high: more + spread };
+    const spread = SPREAD * Math.sqrt(more + 0.5);
+    return { done, left, more, low: Math.max(0, more - spread - SHORTFALL * more), high: more + spread };
   }
 
-  root.Form = { rolling, absence, reasonNow, project, match, BENCH, ABSENT };
+  root.Form = { trend, SCORERS, WINDOW, absence, reasonNow, project, match, BENCH, ABSENT };
   if (typeof module !== "undefined") {
     module.exports = root.Form;
     return;
@@ -183,7 +174,7 @@
             : `M${at[i] - arm} ${mid - arm}l${2 * arm} ${2 * arm}m0 ${-2 * arm}l${-2 * arm} ${2 * arm}` }, chart);
         }
         const what = {
-          played: L(`${game.minutes} мин, ${did(game)}`, `${game.minutes} min, ${did(game)}`),
+          played: L(`${game.minutes} мин${did(game)}`, `${game.minutes} min${did(game)}`),
           bench: L("весь матч в запасе", "unused substitute"),
           absent: L("не в заявке", "not in the squad"),
           hurt: L("пропустил из-за травмы", "missed through injury"),
@@ -201,44 +192,27 @@
       ].filter(Boolean).join(", ") }, label);
     }
 
-    // у двух защитников атака почти ничего не говорит: вместо неё объём обороны
-    const roles = KEYS.map((key) => player(byKey[key].name).position);
-    const guards = roles.every((position) => position === "CB" || position === "FB");
-    const field = guards ? "defence" : "chances";
-    const digits = guards ? 1 : 2;
-    const did = (g) => (guards
-      ? L(`отборы, перехваты и блоки ${g.defence}`, `tackles, interceptions and blocks ${g.defence}`)
-      : L(`голы и передачи ${g.goals}`, `goals and assists ${g.goals}`));
+    const roles = KEYS.map((key) => player(byKey[key].name).role);
+    // в подсказке голы и передачи называются, только когда они были
+    const did = (g) => (g.goals ? L(`, голы и передачи ${g.goals}`, `, goals and assists ${g.goals}`) : "");
 
     function drawForm() {
-      const parts = Object.fromEntries(KEYS.map((key) => [key, rolling(rows[key], field)]));
-      const values = KEYS.flatMap((key) => parts[key].flat().map((p) => p.value));
-      const top = Math.max(0, ...values);
-      const step = guards ? (top > 12 ? 4 : top > 6 ? 2 : 1) : (top > 1.5 ? 0.5 : 0.25);
-      const max = guards ? Math.max(1, Math.ceil(top / step)) * step : Math.max(0.5, Math.ceil(top * 4) / 4);
+      const parts = Object.fromEntries(KEYS.map((key) => [key, trend(rows[key])]));
       const now = Object.fromEntries(KEYS.map((key) => [key, (parts[key].flat().pop() || {}).value]));
       const known = KEYS.every((key) => now[key] !== undefined);
       const [a, b] = KEYS.map((key) => now[key]);
       const better = a >= b ? 0 : 1;
       $("form-claim").textContent = !known
-        ? L("Кто-то из двоих сыграл меньше пяти матчей, сравнивать форму рано", "One of the two has played fewer than five matches, too early to compare form")
-        : num(a, digits) === num(b, digits)
-          ? L("В последних пяти матчах оба идут вровень", "Level over their last five matches")
-          : guards
-            ? L(`В последних пяти матчах оборонительной работы больше у ${SHORT[KEYS[better]]}: ${num([a, b][better], 1)} против ${num([a, b][1 - better], 1)}`,
-              `${SHORT[KEYS[better]]} did more defending over the last five matches, ${num([a, b][better], 1)} to ${num([a, b][1 - better], 1)}`)
-            : L(`В своих последних пяти матчах острее ${SHORT[KEYS[better]]}: ${num([a, b][better], 2)} против ${num([a, b][1 - better], 2)}`,
-              `${SHORT[KEYS[better]]} is sharper over the last five matches, ${num([a, b][better], 2)} to ${num([a, b][1 - better], 2)}`);
-      if (guards) {
-        $("form-unit").textContent = L(
-          "Отборы, перехваты и блоки за 90 минут, в среднем за пять последних матчей. Линия рвётся там, где он пропустил три матча подряд и больше.",
-          "Tackles, interceptions and blocks per 90 minutes, averaged over his last five matches. The line breaks where he missed three matches or more in a row.");
-      }
+        ? L("Кто-то из двоих сыграл меньше десяти матчей, сравнивать форму рано", "One of the two has played fewer than ten matches, too early to compare form")
+        : num(a) === num(b)
+          ? L("По последним десяти матчам оба идут вровень", "Level over their last ten matches")
+          : L(`По последним десяти матчам в своей роли ярче ${SHORT[KEYS[better]]}: ${num([a, b][better])} против ${num([a, b][1 - better])}`,
+            `${SHORT[KEYS[better]]} stands out more in his role over the last ten matches, ${num([a, b][better])} to ${num([a, b][1 - better])}`);
 
       const end = day(dates[dates.length - 1]) + 4;
       const area = frame($("form-chart"), {
-        max, step, until: end, extra: 124, digits: guards ? 0 : 2,
-        label: KEYS.map((key) => `${SHORT[key]}: ${now[key] === undefined ? "–" : num(now[key], digits)}`).join(", "),
+        max: 100, step: 20, until: end, extra: 124, digits: 0,
+        label: KEYS.map((key) => `${SHORT[key]}: ${now[key] === undefined ? "–" : num(now[key])}`).join(", "),
       });
       const points = {};
       const strip = [];
@@ -255,21 +229,23 @@
         drawMatches(area, key, PLOT + 72 + side * 50, strip);
       });
       hover(area, points, (p) => L(
-        `${num(p.value, digits)} за 90 минут\n${shortDate(p.date)}, ${tr(p.rival)}: ${p.minutes} мин, ${did(p)}`,
-        `${num(p.value, digits)} per 90\n${shortDate(p.date)}, ${tr(p.rival)}: ${p.minutes} min, ${did(p)}`), strip);
+        `балл ${num(p.value)}\n${shortDate(p.date)}, ${tr(p.rival)}: ${p.minutes} мин${did(p)}`,
+        `score ${num(p.value)}\n${shortDate(p.date)}, ${tr(p.rival)}: ${p.minutes} min${did(p)}`), strip);
 
-      const back = roles.some((position) => position === "CB" || position === "FB");
-      const caveat = guards
-        ? L(" Это только объём: он зависит от соперника и от того, сколько мяч у команды, и качества обороны не показывает.",
-          " This is volume only: it depends on the opponent and on how much of the ball the team has, and says nothing about the quality of defending.")
-        : back ? L(" Для защитников график говорит мало: оборона в него не входит.", " It says little about defenders: defending is not included.") : "";
+      const guard = KEYS.some((key) => ["CB", "FB"].includes(player(byKey[key].name).position));
+      const notes = [
+        guard && L("Позиционную игру защитников модель не видит.", "The model does not see a defender's positional play."),
+        D.meta.live && !roles.every((role) => SCORERS.includes(role)) && L(
+          "Прогноз голов и передач есть только для пар из нападающих, вингеров и атакующих полузащитников.",
+          "Goals and assists are projected only for pairs of forwards, wingers and attacking midfielders."),
+      ].filter(Boolean).map((note) => ` ${note}`).join("");
       $("form-source").textContent = L(
-        `Источник: PitchAPI, матчи клубов в чемпионатах и еврокубках. Причины пропусков собраны вручную по новостям и есть не у всех. Где причины нет, «не в заявке» может значить травму, дисквалификацию или решение тренера.${caveat}`,
-        `Source: PitchAPI, club matches in the leagues and European cups. Reasons for absences are collected by hand from the news and are not known for everyone. Without one, “not in the squad” may mean an injury, a suspension or the coach's choice.${caveat}`);
+        `Источник: PitchAPI, матчи клубов в чемпионатах и еврокубках. Причины пропусков собраны вручную по новостям и есть не у всех. Где причины нет, «не в заявке» может значить травму, дисквалификацию или решение тренера.${notes}`,
+        `Source: PitchAPI, club matches in the leagues and European cups. Reasons for absences are collected by hand from the news and are not known for everyone. Without one, “not in the squad” may mean an injury, a suspension or the coach's choice.${notes}`);
     }
 
     function drawPace() {
-      if (!D.meta.live) return;
+      if (!D.meta.live || !roles.every((role) => SCORERS.includes(role))) return;
       const rounds = D.meta.rounds;
       const today = day(D.meta.lastDate);
       const end = day(D.meta.end);
@@ -278,7 +254,7 @@
         const reason = reasonNow(window.CHUNKS[byKey[key].id]);
         return [key, reason && reason.until ? Math.min(end, Math.max(today, day(reason.until))) : today];
       }));
-      const plan = Object.fromEntries(KEYS.map((key) => [key, project(rows[key], rounds, (back[key] - today) / (end - today), guards ? "defence" : "goals")]));
+      const plan = Object.fromEntries(KEYS.map((key) => [key, project(rows[key], rounds, (back[key] - today) / (end - today))]));
       if (KEYS.some((key) => !plan[key])) return;
       $("pace").hidden = false;
       const full = (key) => plan[key].done + plan[key].more;
@@ -286,21 +262,17 @@
         `${SHORT[key]} ${num(full(key), 0)} (от ${num(plan[key].done + plan[key].low, 0)} до ${num(plan[key].done + plan[key].high, 0)})`,
         `${SHORT[key]} ${num(full(key), 0)} (${num(plan[key].done + plan[key].low, 0)} to ${num(plan[key].done + plan[key].high, 0)})`));
       const ready = KEYS.filter((key) => plan[key].more !== null);
-      const what = guards ? L(" отборов, перехватов и блоков", " for tackles, interceptions and blocks") : "";
       $("pace-claim").textContent = ready.length
-        ? L(`Если темп сохранится, к концу чемпионата${what}: ${ready.map(range).join(", ")}`, `At this pace, by the end of the league season${what}: ${ready.map(range).join(", ")}`)
+        ? L(`Если темп сохранится, к концу чемпионата, голы и передачи: ${ready.map(range).join(", ")}`, `At this pace, by the end of the league season, goals and assists: ${ready.map(range).join(", ")}`)
         : L("Для прогноза пока мало минут в чемпионате", "Not enough league minutes for a projection yet");
-      $("pace-unit").textContent = guards ? L(
-        "Отборы, перехваты и блоки в чемпионате с начала сезона. Пунктир продолжает нынешний темп, пропущенные матчи темп не снижают. В закрашенную область попадали не меньше 8 защитников из 10.",
-        "League tackles, interceptions and blocks since the start of the season. The dashed line continues the current pace; missed matches do not lower it. The shaded area held at least 8 defenders out of 10.")
-        : L(
+      $("pace-unit").textContent = L(
         "Голы и передачи в чемпионате с начала сезона. Пунктир продолжает нынешний темп по созданным моментам, пропущенные матчи темп не снижают. В закрашенную область попадали не меньше 8 игроков из 10.",
         "League goals and assists since the start of the season. The dashed line continues the current pace by chances created; missed matches do not lower it. The shaded area held at least 8 players out of 10.");
       const short = KEYS.filter((key) => plan[key].more === null);
       const out = KEYS.filter((key) => absence(rows[key]));
       $("pace-source").textContent = [
-        L(`Границы подобраны на сезоне 2025/26: прогноз из его середины сравнён с тем, что вышло к концу. ${guards ? "Защитники" : "Лидеры"} чаще не дотягивали до прогноза, поэтому вниз область шире. Пунктир считает, что игрок остаётся в заявке.`,
-          `The range was fitted on 2025/26: projections made mid-season against the final totals. ${guards ? "Defenders" : "Leaders"} fell short more often, so the area is wider below. The dashed line assumes the player stays in the squad.`),
+        L(`Границы подобраны на сезоне 2025/26: прогноз из его середины сравнён с тем, что вышло к концу. Лидеры чаще не дотягивали до прогноза, поэтому вниз область шире. Пунктир считает, что игрок остаётся в заявке.`,
+          `The range was fitted on 2025/26: projections made mid-season against the final totals. Leaders fell short more often, so the area is wider below. The dashed line assumes the player stays in the squad.`),
         ...out.map((key) => (back[key] > today
           ? L(`Пока ${SHORT[key]} не вернётся, его линия не растёт; срок взят из новостей.`, `${SHORT[key]}'s line stays flat until the expected return, which comes from the news.`)
           : L(`${SHORT[key]} сейчас пропускает матчи: если пауза затянется, выйдет меньше.`, `${SHORT[key]} is missing matches now: the longer that lasts, the lower the total.`))),
@@ -309,7 +281,7 @@
       ].filter(Boolean).join(" ");
 
       const top = Math.max(...KEYS.map((key) => plan[key].done + (plan[key].high || 0)), 4);
-      const step = top > 200 ? 50 : top > 100 ? 25 : top > 40 ? 10 : top > 16 ? 5 : top > 8 ? 2 : 1;
+      const step = top > 40 ? 10 : top > 16 ? 5 : top > 8 ? 2 : 1;
       const area = frame($("pace-chart"), {
         max: Math.ceil(top / step) * step, step, until: end, digits: 0, label: $("pace-claim").textContent,
       });
@@ -317,7 +289,7 @@
       for (const key of KEYS) {
         let sum = 0;
         points[key] = rows[key].map(match).filter((g) => g.competition in rounds && g.played)
-          .map((g) => { sum += guards ? g.defence : g.goals; return { ...g, sum, x: area.x(day(g.date)), y: area.y(sum) }; });
+          .map((g) => { sum += g.goals; return { ...g, sum, x: area.x(day(g.date)), y: area.y(sum) }; });
         const { done, more, low, high } = plan[key];
         const now = [area.x(today), area.y(done)];
         const from = [area.x(back[key]), area.y(done)];
@@ -332,8 +304,8 @@
         svg("path", { class: `line ${key}`, d: path([...steps, now]) }, area.chart);
       }
       hover(area, points, (p) => L(
-        `${p.sum} к ${shortDate(p.date)}\n${tr(p.rival)}: ${p.minutes} мин, ${did(p)}`,
-        `${p.sum} by ${shortDate(p.date)}\n${tr(p.rival)}: ${p.minutes} min, ${did(p)}`));
+        `${p.sum} к ${shortDate(p.date)}\n${tr(p.rival)}: ${p.minutes} мин${did(p)}`,
+        `${p.sum} by ${shortDate(p.date)}\n${tr(p.rival)}: ${p.minutes} min${did(p)}`));
     }
 
     drawForm();

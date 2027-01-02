@@ -134,7 +134,7 @@ def export(season: str = config.CURRENT_SEASON) -> dict:
     by_shot = {pid: frame for pid, frame in shots.groupby("player_id")}
     by_cell = {pid: frame for pid, frame in cells.groupby("player_id")}
 
-    by_date = form.rows(season, table.index)
+    by_date = form.rows(season, table.index, analysis.form_scores(season, table.index))
     reasons = form.reasons(season)
     groups = analysis.roles(season)
     players, chunks = [], [{} for _ in range(CHUNKS)]

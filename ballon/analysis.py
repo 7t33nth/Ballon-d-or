@@ -148,6 +148,45 @@ def stat_scores(season: str, index: pd.Index, options: Options) -> pd.DataFrame:
     return pd.concat(frames).loc[index]
 
 
+# форма: балл по последним матчам. По пяти он скачет так же сильно, как различаются сами игроки
+FORM_MATCHES = 10
+FORM_MINUTES = 450     # меньше минут в этих матчах - балл не считается
+FORM_SHRINK = 0.25     # поправка на малое время слабее сезонной, иначе линия прижата к среднему
+
+
+def form_scores(season: str, ids) -> dict[str, dict[str, float]]:
+    """Балл игрока в своей роли по последним матчам: игрок -> матч -> балл.
+
+    Считается как балл сравнения (веса модели, без трофеев), пул - сезонный.
+    """
+    table = _table(season, None)
+    groups = roles(season)
+    k = reliability()
+    dates = data.read_csv(config.RAW / season / "matches.csv", ["match_id", "date"]).set_index("match_id")
+    matches = adjust.appearances(season)
+    matches = matches[matches["player_id"].isin(ids) & (matches["minutes"] > 0)]
+    matches = matches.assign(date=matches["match_id"].map(dates["date"])).sort_values(["date", "match_id"])
+    result: dict[str, dict[str, float]] = {}
+    for role, own in matches.groupby(matches["player_id"].map(groups)):
+        position = role_position(role)
+        pool = role_pool(table, groups, role, Options().min_minutes)
+        sums = own.groupby("player_id")[data.SCORING].rolling(FORM_MATCHES).sum().droplevel(0)
+        sums = sums[sums["minutes"] >= FORM_MINUTES]
+        if sums.empty:
+            continue
+        last = own.loc[sums.index]
+        blocks = model.rate(
+            model.metrics(pool), model.metrics(sums), (pool["minutes"], sums["minutes"]),
+            position, k[position] * FORM_SHRINK,
+        )
+        weights = {block: model.POSITION_WEIGHTS[position][block] for block in model.STAT_BLOCKS}
+        weights["FairPlay"] = sum(weights.values()) / 9
+        score = sum(blocks[block] * value for block, value in weights.items()) / sum(weights.values())
+        for player_id, match_id, value in zip(last["player_id"], last["match_id"], score, strict=True):
+            result.setdefault(player_id, {})[match_id] = round(float(value), 1)
+    return result
+
+
 def evaluate(season: str, options: Options = Options()) -> pd.DataFrame:
     """Блоки 0-100 для всех кандидатов сезона (индекс - имя)."""
     table = _table(season, options.competitions)
