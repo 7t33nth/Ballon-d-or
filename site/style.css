@@ -628,8 +628,8 @@ footer p { max-width: none; }
 .form-chart .kane { --tone: var(--kane); }
 .form-chart .mbappe { --tone: var(--mbappe); }
 .form-chart .line { fill: none; stroke: var(--tone); stroke-width: 2; stroke-linejoin: round; }
-.form-chart .dashed { stroke-dasharray: 6 5; }
-.form-chart .band { fill: var(--tone); opacity: .13; }
+.form-chart .range { stroke: var(--tone); stroke-width: 6; opacity: .35; }
+#form-outlook { font-size: .9rem; max-width: 75ch; }
 .form-chart circle { fill: var(--tone); stroke: var(--bg); stroke-width: 2; }
 .form-chart rect.played { fill: var(--tone); }
 .form-chart .bench { fill: none; stroke: var(--tone); stroke-width: 1.5; }

@@ -105,9 +105,9 @@
     const first = day(dates[0]) - 3;
     const shortDate = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString(LOCALE, { day: "numeric", month: "short" });
 
-    // общий каркас двух графиков: сетка, месяцы, перекрестие с подсказкой
-    function frame(box, { max, step, until, extra = 0, label, digits }) {
-      const x = (d) => LEFT + ((d - first) / (until - first)) * (W - LEFT - RIGHT);
+    // каркас графика: сетка, месяцы; zone - место справа от дат под прогноз на конец сезона
+    function frame(box, { max, step, until, extra = 0, label, digits, zone = 0 }) {
+      const x = (d) => LEFT + ((d - first) / (until - first)) * (W - LEFT - RIGHT - zone);
       const y = (v) => 10 + (1 - v / max) * (PLOT - 10);
       const chart = svg("svg", { viewBox: `0 0 ${W} ${PLOT + 26 + extra}`, role: "img", "aria-label": label }, box);
       for (let v = 0; v <= max + 1e-9; v += step) {
@@ -130,7 +130,7 @@
     const path = (points) => points.map(([px, py], i) => `${i ? "L" : "M"}${px.toFixed(1)} ${py.toFixed(1)}`).join("");
 
     // подсказка по ближайшей дате: что было у каждого из двоих
-    function hover({ chart, x }, points, describe, strip = []) {
+    function hover({ chart, x }, points, describe, strip = [], zone = null) {
       const line = svg("line", { class: "cross", y1: 10, y2: PLOT, visibility: "hidden" }, chart);
       const marks = Object.fromEntries(KEYS.map((key) => [key, svg("circle", { class: key, r: 4.5, visibility: "hidden" }, chart)]));
       const hide = () => [line, ...Object.values(marks)].forEach((node) => node.setAttribute("visibility", "hidden"));
@@ -141,6 +141,10 @@
           const rest = strip.filter((m) => height > m.top - 20 && height <= m.top + 30);
           const one = rest.length && rest.reduce((best, m) => (Math.abs(m.x - at) < Math.abs(best.x - at) ? m : best));
           return one && Math.abs(one.x - at) < 14 ? one.text : null;
+        }
+        if (zone && at > zone.from && height <= PLOT + 34) { // прогноз на конец сезона
+          hide();
+          return zone.text;
         }
         const all = KEYS.flatMap((key) => points[key]);
         if (!all.length || at < LEFT - 8) { hide(); return null; }
@@ -222,18 +226,24 @@
       const full = KEYS.every((key) => parts[key].flat().some((p) => !p.early));
       const over = full ? L("По последним десяти матчам", "Over the last ten matches")
         : L("По сыгранным матчам", "Over the matches played so far");
-      $("form-claim").textContent = !known
+      const claim = !known
         ? L("Кто-то из двоих ещё не играл, сравнивать форму не с чем", "One of the two has not played yet, there is no form to compare")
         : num(a) === num(b)
           ? L(`${over} оба идут вровень`, `${over} they are level`)
           : L(`${over} в своей роли ярче ${SHORT[KEYS[better]]}: ${num([a, b][better])} против ${num([a, b][1 - better])}`,
             `${over}, ${SHORT[KEYS[better]]} stands out more in his role, ${num([a, b][better])} to ${num([a, b][1 - better])}`);
+      const ahead = outlooks();
+      $("form-claim").textContent = ahead && ahead.verdict ? `${claim}. ${ahead.verdict}` : claim;
+      $("form-outlook").hidden = !ahead;
+      if (ahead) $("form-outlook").textContent = ahead.text;
 
       const end = day(dates[dates.length - 1]) + 4;
+      const zone = ahead && ahead.ready.length ? (narrow ? 76 : 128) : 0;
       const area = frame($("form-chart"), {
-        max: 100, step: 20, until: end, extra: 124, digits: 0,
+        max: 100, step: 20, until: end, extra: 124, digits: 0, zone,
         label: KEYS.map((key) => `${SHORT[key]}: ${now[key] === undefined ? "–" : num(now[key])}`).join(", "),
       });
+      if (zone) drawZone(area, ahead, zone);
       const points = {};
       const strip = [];
       svg("text", { class: "who", x: LEFT, y: PLOT + 44, text: narrow
@@ -257,7 +267,8 @@
       });
       hover(area, points, (p) => L(
         `балл ${num(p.value)}\n${shortDate(p.date)}, ${tr(p.rival)}: ${p.minutes} мин${did(p)}`,
-        `score ${num(p.value)}\n${shortDate(p.date)}, ${tr(p.rival)}: ${p.minutes} min${did(p)}`), strip);
+        `score ${num(p.value)}\n${shortDate(p.date)}, ${tr(p.rival)}: ${p.minutes} min${did(p)}`), strip,
+        zone ? { from: W - RIGHT - zone, text: ahead.tip } : null);
 
       const guard = KEYS.some((key) => ["CB", "FB"].includes(player(byKey[key].name).position));
       const notes = [
@@ -282,8 +293,9 @@
       return L(`Голы и передачи в чемпионате при нынешнем темпе: ${text}.`, `League goals and assists at this pace: ${text}.`);
     }
 
-    function drawPace() {
-      if (!D.meta.live) return;
+    // прогноз балла сезона на его конец, только пока сезон идёт
+    function outlooks() {
+      if (!D.meta.live) return null;
       const today = day(D.meta.lastDate);
       const end = day(D.meta.end);
       const elapsed = Math.min(1, Math.max(0, (today - first) / (end - first)));
@@ -293,51 +305,46 @@
         return [key, reason && reason.until ? Math.max(today, day(reason.until)) : today];
       }));
       const plan = Object.fromEntries(KEYS.map((key) => [key, outlook(rows[key], elapsed, back[key] > end)]));
-      $("pace").hidden = false;
       const ready = KEYS.filter((key) => plan[key]);
       const range = (key) => L(
         `${SHORT[key]} ${num(plan[key].score)} (от ${num(plan[key].low, 0)} до ${num(plan[key].high, 0)})`,
         `${SHORT[key]} ${num(plan[key].score)} (${num(plan[key].low, 0)} to ${num(plan[key].high, 0)})`);
-      let claim = L("Для прогноза пока мало матчей", "Not enough matches for a projection yet");
+      let verdict = "";
       if (ready.length === 2) {
         const [top, bottom] = [...KEYS].sort((a, b) => plan[b].score - plan[a].score);
-        claim = plan[top].low > plan[bottom].high
-          ? L(`К концу сезона выше, скорее всего, окажется ${SHORT[top]}`, `${SHORT[top]} will most likely finish the season higher`)
-          : L("Кто закончит сезон выше, пока не ясно: диапазоны пересекаются", "Too early to say who finishes higher: the ranges overlap");
+        verdict = plan[top].low > plan[bottom].high
+          ? L(`Сезон выше, скорее всего, закончит ${SHORT[top]}`, `${SHORT[top]} will most likely finish the season higher`)
+          : L("Кто закончит сезон выше, пока не ясно", "Too early to say who finishes the season higher");
       }
-      $("pace-claim").textContent = ready.length ? `${claim}. ${ready.map(range).join(", ")}` : claim;
-      $("pace-unit").textContent = L(
-        "Балл сезона в своей роли, от 0 до 100: сплошная линия набрана по матчам, пунктир - прогноз на конец сезона, в среднем балл остаётся нынешним. В закрашенную область попадали около 8 игроков из 10.",
-        "Season score within the player's role, 0 to 100: the solid line is built match by match, the dashed one is the end-of-season projection, on average the score stays where it is. The shaded area held about 8 players out of 10.");
-      const out = KEYS.filter((key) => absence(rows[key]));
-      $("pace-source").textContent = [
+      const numbers = ready.map(range).join(", ");
+      const text = [
+        ready.length ? L(
+          `Справа от графика прогноз балла за весь сезон: ${numbers}. Он считается по всем матчам сезона, а линия формы только по десяти последним, поэтому числа разные. В диапазон на 2025/26 попадали около 8 игроков из 10.`,
+          `To the right of the chart is the projected score for the whole season: ${numbers}. It counts every match of the season, the form line only the last ten, so the numbers differ. On 2025/26 the range held about 8 players out of 10.`) : "",
         goalsLine(D.meta.rounds, Object.fromEntries(KEYS.map((key) => [key, Math.min(1, (back[key] - today) / (end - today))]))),
-        L("Границы проверены на сезоне 2025/26: балл из его середины сравнён с итоговым.",
-          "The range was checked on 2025/26: mid-season scores against the final ones."),
-        ...out.map((key) => L(`${SHORT[key]} сейчас пропускает матчи.`, `${SHORT[key]} is missing matches now.`)),
         ready.length < 2 ? L(`Мало матчей для прогноза: ${KEYS.filter((key) => !plan[key]).map((key) => SHORT[key]).join(", ")}.`,
           `Too few matches for a projection: ${KEYS.filter((key) => !plan[key]).map((key) => SHORT[key]).join(", ")}.`) : "",
       ].filter(Boolean).join(" ");
+      const tip = `${L("Прогноз на конец сезона", "Season-end projection")}\n${ready.map(range).join("\n")}`;
+      return { plan, ready, verdict, text, tip };
+    }
 
-      const area = frame($("pace-chart"), { max: 100, step: 20, until: end, digits: 0, label: $("pace-claim").textContent });
-      const points = {};
-      for (const key of ready) {
-        const { score, low, high, games } = plan[key];
-        points[key] = games.map((g) => ({ ...g, x: area.x(day(g.date)), y: area.y(g.total) }));
-        const now = [area.x(today), area.y(score)];
-        const to = area.x(end);
-        svg("path", { class: `band ${key}`, d: `${path([now, [to, area.y(high)], [to, area.y(low)]])}Z` }, area.chart);
-        svg("path", { class: `line dashed ${key}`, d: path([now, [to, area.y(score)]]) }, area.chart);
-        svg("path", { class: `line ${key}`, d: path([...points[key].map((p) => [p.x, p.y]), now]) }, area.chart);
-      }
-      if (ready.length) {
-        hover(area, points, (p) => L(
-          `балл ${num(p.total)}\n${shortDate(p.date)}, ${tr(p.rival)}: ${p.minutes} мин${did(p)}`,
-          `score ${num(p.total)}\n${shortDate(p.date)}, ${tr(p.rival)}: ${p.minutes} min${did(p)}`));
-      }
+    // зона справа: у каждого точка прогноза и вертикальный диапазон, линия формы туда не тянется
+    function drawZone({ chart, y }, { plan }, zone) {
+      const from = W - RIGHT - zone;
+      svg("line", { class: "cross", x1: from + 8, x2: from + 8, y1: 10, y2: PLOT }, chart);
+      svg("text", { x: from + 8 + (zone - 8) / 2, y: PLOT + 20, "text-anchor": "middle",
+        text: narrow ? L("итог", "finish") : L("конец сезона", "season end") }, chart);
+      KEYS.forEach((key, side) => {
+        if (!plan[key]) return;
+        const { score, low, high } = plan[key];
+        const at = from + 8 + ((zone - 8) * (side ? 3 : 1)) / 4;
+        svg("line", { class: `${key} range`, x1: at, x2: at, y1: y(high), y2: y(low) }, chart);
+        svg("circle", { class: key, r: 5, cx: at, cy: y(score) }, chart);
+        svg("text", { class: "who", x: at, y: Math.max(12, y(high) - 7), "text-anchor": "middle", text: num(score, 0) }, chart);
+      });
     }
 
     drawForm();
-    drawPace();
   };
 })(typeof window === "undefined" ? globalThis : window);
