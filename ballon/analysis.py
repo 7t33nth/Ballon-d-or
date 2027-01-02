@@ -179,7 +179,8 @@ def form_scores(season: str, ids, window: int = FORM_MATCHES) -> dict[str, dict[
             position, k[position],
         )
         weights = {block: model.POSITION_WEIGHTS[position][block] for block in model.STAT_BLOCKS}
-        weights["FairPlay"] = sum(weights.values()) * model.COMPARE_FAIRPLAY / (100 - model.COMPARE_FAIRPLAY)
+        share = model.COMPARE_FAIRPLAY[role]
+        weights["FairPlay"] = sum(weights.values()) * share / (100 - share)
         score = sum(blocks[block] * value for block, value in weights.items()) / sum(weights.values())
         for player_id, match_id, value in zip(last["player_id"], last["match_id"], score, strict=True):
             result.setdefault(player_id, {})[match_id] = round(float(value), 1)

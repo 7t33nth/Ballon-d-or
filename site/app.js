@@ -1688,6 +1688,7 @@ function fillText() {
     pairs: all.model.pairs,
     season: D.meta.season,
     statsPast: percent(earlier.stats.correct / earlier.stats.pairs),
+    fair: D.fairplay === undefined ? "" : num(D.fairplay, 0),
   };
   for (const node of document.querySelectorAll("[data-fill]")) node.textContent = values[node.dataset.fill];
 

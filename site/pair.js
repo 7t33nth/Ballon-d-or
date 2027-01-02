@@ -126,13 +126,15 @@
     // у пары из разных позиций веса усредняются, у одной позиции берутся как есть
     const weights = Object.fromEntries(Object.keys(base.weights).map((code) =>
       [code, (POOL.weights[chosen[0].position][code] + POOL.weights[chosen[1].position][code]) / 2]));
+    // доля дисциплины в итоге зависит от роли, у пары из разных ролей она средняя
+    let fairplay;
     if (!trophies) {
       delete weights.Team;
-      // без трофеев доля дисциплины в итоге одна для всех позиций, остальное у игры
-      weights.FairPlay = (base.statBlocks.reduce((sum, code) => sum + weights[code], 0) * POOL.fairplay) / (100 - POOL.fairplay);
+      fairplay = (POOL.fairplay[chosen[0].role] + POOL.fairplay[chosen[1].role]) / 2;
+      weights.FairPlay = (base.statBlocks.reduce((sum, code) => sum + weights[code], 0) * fairplay) / (100 - fairplay);
     }
     const blockList = base.blocks.filter((b) => trophies || b.code !== "Team");
-    const D = { ...base, weights, blocks: blockList };
+    const D = { ...base, weights, fairplay, blocks: blockList };
     const codes = D.blocks.map((b) => b.code);
     const counts = POOL.counts;
 
