@@ -10,6 +10,9 @@
   // пропускают матчи, чем прибавляют.
   const SPREAD = 1.2;
   const SHORTFALL = 0.25;
+  // то же для оборонительных действий защитников: разброс между игроками у них больше
+  const GUARD_SPREAD = 2.4;
+  const GUARD_SHORTFALL = 0.4;
   const BENCH = -1;
   const ABSENT = -2;
 
@@ -57,20 +60,23 @@
   // Темп берётся по моментам, а не по голам: он точнее предсказывает остаток сезона.
   // Матчи без заявки в темп не входят, иначе прошлая травма занижала бы прогноз.
   // away - какую часть оставшегося времени игрок ещё пропустит, если срок возвращения известен.
-  function project(rows, rounds, away = 0) {
+  // field - что прогнозируется: голы и передачи или оборонительные действия (defence)
+  function project(rows, rounds, away = 0, field = "goals") {
+    const pace = field === "defence" ? "defence" : "chances";
+    const [wide, short] = field === "defence" ? [GUARD_SPREAD, GUARD_SHORTFALL] : [SPREAD, SHORTFALL];
     const league = rows.map(match).filter((g) => g.competition in rounds);
     if (!league.length) return null;
     const competition = league[league.length - 1].competition;
     const games = league.filter((g) => g.competition === competition);
     const minutes = games.reduce((sum, g) => sum + Math.max(g.minutes, 0), 0);
     const left = Math.max(0, rounds[competition] - games.length);
-    const done = league.reduce((sum, g) => sum + g.goals, 0);
+    const done = league.reduce((sum, g) => sum + g[field], 0);
     if (minutes < MIN_MINUTES || !left) return { done, left, more: null };
     const listed = games.filter((g) => g.minutes !== ABSENT).length;
-    const more = (games.reduce((sum, g) => sum + g.chances, 0) / listed) * left * (1 - away);
+    const more = (games.reduce((sum, g) => sum + g[pace], 0) / listed) * left * (1 - away);
     if (!more) return { done, left, more, low: 0, high: 0 }; // до конца сезона не сыграет
-    const spread = SPREAD * Math.sqrt(more + 0.5);
-    return { done, left, more, low: Math.max(0, more - spread - SHORTFALL * more), high: more + spread };
+    const spread = wide * Math.sqrt(more + 0.5);
+    return { done, left, more, low: Math.max(0, more - spread - short * more), high: more + spread };
   }
 
   root.Form = { rolling, absence, reasonNow, project, match, BENCH, ABSENT };
@@ -272,7 +278,7 @@
         const reason = reasonNow(window.CHUNKS[byKey[key].id]);
         return [key, reason && reason.until ? Math.min(end, Math.max(today, day(reason.until))) : today];
       }));
-      const plan = Object.fromEntries(KEYS.map((key) => [key, project(rows[key], rounds, (back[key] - today) / (end - today))]));
+      const plan = Object.fromEntries(KEYS.map((key) => [key, project(rows[key], rounds, (back[key] - today) / (end - today), guards ? "defence" : "goals")]));
       if (KEYS.some((key) => !plan[key])) return;
       $("pace").hidden = false;
       const full = (key) => plan[key].done + plan[key].more;
@@ -280,17 +286,21 @@
         `${SHORT[key]} ${num(full(key), 0)} (от ${num(plan[key].done + plan[key].low, 0)} до ${num(plan[key].done + plan[key].high, 0)})`,
         `${SHORT[key]} ${num(full(key), 0)} (${num(plan[key].done + plan[key].low, 0)} to ${num(plan[key].done + plan[key].high, 0)})`));
       const ready = KEYS.filter((key) => plan[key].more !== null);
+      const what = guards ? L(" отборов, перехватов и блоков", " for tackles, interceptions and blocks") : "";
       $("pace-claim").textContent = ready.length
-        ? L(`Если темп сохранится, к концу чемпионата: ${ready.map(range).join(", ")}`, `At this pace, by the end of the league season: ${ready.map(range).join(", ")}`)
+        ? L(`Если темп сохранится, к концу чемпионата${what}: ${ready.map(range).join(", ")}`, `At this pace, by the end of the league season${what}: ${ready.map(range).join(", ")}`)
         : L("Для прогноза пока мало минут в чемпионате", "Not enough league minutes for a projection yet");
-      $("pace-unit").textContent = L(
+      $("pace-unit").textContent = guards ? L(
+        "Отборы, перехваты и блоки в чемпионате с начала сезона. Пунктир продолжает нынешний темп, пропущенные матчи темп не снижают. В закрашенную область попадали не меньше 8 защитников из 10.",
+        "League tackles, interceptions and blocks since the start of the season. The dashed line continues the current pace; missed matches do not lower it. The shaded area held at least 8 defenders out of 10.")
+        : L(
         "Голы и передачи в чемпионате с начала сезона. Пунктир продолжает нынешний темп по созданным моментам, пропущенные матчи темп не снижают. В закрашенную область попадали не меньше 8 игроков из 10.",
         "League goals and assists since the start of the season. The dashed line continues the current pace by chances created; missed matches do not lower it. The shaded area held at least 8 players out of 10.");
       const short = KEYS.filter((key) => plan[key].more === null);
       const out = KEYS.filter((key) => absence(rows[key]));
       $("pace-source").textContent = [
-        L("Границы подобраны на сезоне 2025/26: прогноз из его середины сравнён с тем, что вышло к концу. Лидеры чаще не дотягивали до прогноза, поэтому вниз область шире. Пунктир считает, что игрок остаётся в заявке.",
-          "The range was fitted on 2025/26: projections made mid-season against the final totals. Leaders fell short more often, so the area is wider below. The dashed line assumes the player stays in the squad."),
+        L(`Границы подобраны на сезоне 2025/26: прогноз из его середины сравнён с тем, что вышло к концу. ${guards ? "Защитники" : "Лидеры"} чаще не дотягивали до прогноза, поэтому вниз область шире. Пунктир считает, что игрок остаётся в заявке.`,
+          `The range was fitted on 2025/26: projections made mid-season against the final totals. ${guards ? "Defenders" : "Leaders"} fell short more often, so the area is wider below. The dashed line assumes the player stays in the squad.`),
         ...out.map((key) => (back[key] > today
           ? L(`Пока ${SHORT[key]} не вернётся, его линия не растёт; срок взят из новостей.`, `${SHORT[key]}'s line stays flat until the expected return, which comes from the news.`)
           : L(`${SHORT[key]} сейчас пропускает матчи: если пауза затянется, выйдет меньше.`, `${SHORT[key]} is missing matches now: the longer that lasts, the lower the total.`))),
@@ -299,7 +309,7 @@
       ].filter(Boolean).join(" ");
 
       const top = Math.max(...KEYS.map((key) => plan[key].done + (plan[key].high || 0)), 4);
-      const step = top > 40 ? 10 : top > 16 ? 5 : top > 8 ? 2 : 1;
+      const step = top > 200 ? 50 : top > 100 ? 25 : top > 40 ? 10 : top > 16 ? 5 : top > 8 ? 2 : 1;
       const area = frame($("pace-chart"), {
         max: Math.ceil(top / step) * step, step, until: end, digits: 0, label: $("pace-claim").textContent,
       });
@@ -307,7 +317,7 @@
       for (const key of KEYS) {
         let sum = 0;
         points[key] = rows[key].map(match).filter((g) => g.competition in rounds && g.played)
-          .map((g) => { sum += g.goals; return { ...g, sum, x: area.x(day(g.date)), y: area.y(sum) }; });
+          .map((g) => { sum += guards ? g.defence : g.goals; return { ...g, sum, x: area.x(day(g.date)), y: area.y(sum) }; });
         const { done, more, low, high } = plan[key];
         const now = [area.x(today), area.y(done)];
         const from = [area.x(back[key]), area.y(done)];
@@ -322,8 +332,8 @@
         svg("path", { class: `line ${key}`, d: path([...steps, now]) }, area.chart);
       }
       hover(area, points, (p) => L(
-        `${p.sum} к ${shortDate(p.date)}\n${tr(p.rival)}: ${p.minutes} мин, голы и передачи ${p.goals}`,
-        `${p.sum} by ${shortDate(p.date)}\n${tr(p.rival)}: ${p.minutes} min, goals and assists ${p.goals}`));
+        `${p.sum} к ${shortDate(p.date)}\n${tr(p.rival)}: ${p.minutes} мин, ${did(p)}`,
+        `${p.sum} by ${shortDate(p.date)}\n${tr(p.rival)}: ${p.minutes} min, ${did(p)}`));
     }
 
     drawForm();

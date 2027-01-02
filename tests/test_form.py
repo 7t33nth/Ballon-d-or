@@ -103,3 +103,23 @@ def test_known_return_date_cuts_the_projection():
     out = subprocess.run(["node", "-e", script, str(config.ROOT / "site" / "form.js")],
                          input=json.dumps([config.ROUNDS, "9999", [played]]), capture_output=True, text=True, check=True)
     assert json.loads(out.stdout)[0]["plan"]["more"] == pytest.approx(0.5 * 16)
+
+
+def test_defence_projection_holds_eight_of_ten():
+    """То же для оборонительных действий защитников."""
+    table = pd.read_csv(config.RAW / "2025-26" / "roles.csv")
+    ids = table.loc[table["defence_starts"] * 2 > table["starts"], "player_id"]
+    players = [[row for row in rows if row[1] in config.ROUNDS] for rows in form.rows("2025-26", ids).values()]
+    script = SCRIPT.replace("Form.project(before, rounds)", 'Form.project(before, rounds, 0, "defence")')
+    for cut in ("2025-11-20", "2026-01-02", "2026-02-15"):
+        out = subprocess.run(["node", "-e", script, str(config.ROOT / "site" / "form.js")],
+                             input=json.dumps([config.ROUNDS, cut, players]), capture_output=True, text=True,
+                             check=True)
+        inside = []
+        for rows, result in zip(players, json.loads(out.stdout), strict=True):
+            plan = result["plan"]
+            if plan and plan["more"] is not None and len({row[1] for row in rows}) == 1:
+                final = sum(row[6] for row in rows)
+                inside.append(plan["done"] + plan["low"] - 0.5 <= final <= plan["done"] + plan["high"] + 0.5)
+        assert len(inside) > 150
+        assert 0.78 <= sum(inside) / len(inside) <= 0.93
