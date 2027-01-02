@@ -86,10 +86,12 @@ const WEIGHT_SUM = Object.values(D.weights).reduce((a, b) => a + b, 0);
 const SLIDER_MAX = 50;
 const onSliders = (w) => window.WEIGHTS.fit(w, WEIGHT_SUM, SLIDER_MAX);
 // веса из ссылки; если пара из ссылки не нашлась, они ни к чему
+let oldLink = false; // ссылка из версии, где был блок «Реализация»
 const ASKED_WEIGHTS = (() => {
   let text = new URLSearchParams(window.location.search).get("w");
   if (FRAMED) try { text = sessionStorage.getItem("w") || text; } catch (e) { /* память закрыта */ }
   const found = window.LOST ? null : window.WEIGHTS.decode(text, CODES);
+  oldLink = Boolean(found) && window.WEIGHTS.dropped(text, CODES);
   return found && onSliders(found);
 })();
 let weights = ASKED_WEIGHTS || { ...D.weights };
@@ -931,7 +933,9 @@ function labNote() {
       `${SHORT[TRAILER]} moves ahead if you shift ${movedText()}. These are the closest weights to the model with a different winner.`);
   }
   return ASKED_WEIGHTS && sameWeights(weights, ASKED_WEIGHTS) && !sameWeights(weights, D.weights)
-    ? L("Веса взяты из ссылки. Вернуться к модели можно кнопкой «Как в модели».",
+    ? oldLink ? L("Веса взяты из старой ссылки. Реализацию модель больше не считает, её вес перешёл к голам и передачам.",
+      "These weights came with an older link. The model no longer scores finishing, so its weight went to goals and assists.")
+    : L("Веса взяты из ссылки. Вернуться к модели можно кнопкой «Как в модели».",
       "These weights came with the link. Press “Model weights” to go back to the model.") : "";
 }
 

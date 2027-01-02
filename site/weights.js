@@ -48,10 +48,15 @@
       .join("");
   }
 
+  // в ссылке есть вес блока, которого на этой странице больше нет
+  const dropped = (text, codes) => !codes.includes("Finishing") && /f\d*[1-9]/.test(text || "");
+
   // null, если запись испорчена или в ней нет ни одного блока этой страницы
   function decode(text, codes) {
     if (!/^([a-z]\d{1,3}(\.\d{1,2})?)+$/.test(text || "")) return null;
     const values = Object.fromEntries([...text.matchAll(/([a-z])([\d.]+)/g)].map(([, letter, value]) => [letter, Number(value)]));
+    // реализацию модель больше не считает: её вес из старой ссылки переходит к голам и передачам
+    if (dropped(text, codes)) values.r = (values.r || 0) + values.f;
     const weights = Object.fromEntries(codes.map((code) => [code, values[LETTERS[code]] || 0]));
     return sum(weights) > 0 ? toHundred(weights) : null;
   }
@@ -62,5 +67,5 @@
     return Object.fromEntries(Object.entries(weights).map(([code, value]) => [code, value * scale]));
   }
 
-  Object.assign(root, { WEIGHTS: { LETTERS, best, turn, encode, decode, fit, gapWith } });
+  Object.assign(root, { WEIGHTS: { LETTERS, best, turn, encode, decode, dropped, fit, gapWith } });
 })(typeof window === "undefined" ? module.exports : window);

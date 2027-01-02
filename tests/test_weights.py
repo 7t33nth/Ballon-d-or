@@ -65,6 +65,14 @@ def test_broken_link_is_ignored(text):
     assert call("W.decode(V.t, V.c)", t=text, c=CODES) is None
 
 
+def test_old_link_moves_finishing_to_goals():
+    codes = [code for code in CODES if code != "Finishing"]
+    assert call("W.decode(V.t, V.c)", t="r20f10c10", c=codes)["Result"] == pytest.approx(75)
+    assert call("W.decode(V.t, V.c)", t="f100", c=codes)["Result"] == 100
+    assert call("W.dropped(V.t, V.c)", t="r20f10", c=codes) is True
+    assert call("W.dropped(V.t, V.c)", t="r20c10", c=codes) is False
+
+
 def test_every_block_has_its_letter():
     letters = call("W.LETTERS")
     assert set(model.BLOCKS) <= set(letters)
