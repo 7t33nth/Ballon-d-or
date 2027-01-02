@@ -1690,8 +1690,7 @@ function fillText() {
       `On statistics alone, without trophies and fair play, ${SHORT[leader]} is also ahead, ${score}.`)
     : L(`А по одной статистике впереди был бы ${SHORT[other]}: ${score}. Итог меняют трофеи.`,
       `On statistics alone ${SHORT[other]} would be ahead, ${score}. Trophies turn it round.`);
-  $("claim").textContent = `${L(`${SHORT[leader]} выше на ${num(Math.abs(modelGap))} балла из 100.`,
-    `${SHORT[leader]} is ${num(Math.abs(modelGap))} points ahead out of 100.`)} ${why}`;
+  renderVerdict(leader, why);
 
   if (BALL) {
     const [kaneVotes, mbappeVotes] = [byKey.kane.votePoints, byKey.mbappe.votePoints];
@@ -1711,6 +1710,33 @@ function fillText() {
     return where && `${SHORT[key]} ${L("впереди в", "leads on")} ${where}`;
   }).filter(Boolean);
   $("stats-claim").textContent = ahead.join(L(", ", "; ")) || L("По блокам игроки почти равны", "The two are close in every block");
+}
+
+// вывод модели крупно, цветом победителя: его не должно быть можно пролистать
+function renderVerdict(leader, why) {
+  const box = $("claim");
+  box.textContent = "";
+  const level = Math.abs(modelGap) < 0.05;
+  box.className = `verdict ${level ? "level" : leader}`;
+  el("p", { className: "verdict-kicker", text: level ? L("Модель никого не выбирает", "The model picks neither")
+    : Math.abs(modelGap) < 2 ? L("Модель выбирает, но едва", "The model picks, only just")
+      : L("Модель выбирает", "The model picks") }, box);
+  const name = level ? L("Поровну", "Level") : SHORT[leader];
+  const line = el("p", { className: "verdict-name", text: name }, box);
+  // кегль подбирается по самому длинному слову, чтобы имя не разрывалось посередине
+  line.style.setProperty("--letters", Math.max(...name.split(/[ -]/).map((word) => word.length)));
+  if (!level) {
+    const gap = el("p", { className: "verdict-gap" }, box);
+    el("strong", { text: `+${num(Math.abs(modelGap))}` }, gap);
+    el("span", { text: L("балла из 100", "points out of 100") }, gap);
+  }
+  const scores = el("p", { className: "verdict-scores" }, box);
+  for (const key of level ? KEYS : [leader, KEYS.find((other) => other !== leader)]) {
+    const side = el("span", { text: SHORT[key] }, scores);
+    el("b", { text: num(total(byKey[key])) }, side);
+  }
+  if (why) el("p", { className: "verdict-why", text: why }, box);
+  reveal(box);
 }
 
 // статичный текст написан по-русски прямо в index.html, английский лежит в en.js
