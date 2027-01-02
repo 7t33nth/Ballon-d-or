@@ -245,7 +245,8 @@ def bootstrap(samples: int = 5000, seed: int = 2026, weights: dict = model.WEIGH
 
     first, second = (totals[name] for name in SUBJECTS)
     gap = first - second
-    counts, edges = np.histogram(gap, bins=np.arange(np.floor(gap.min()), np.ceil(gap.max()) + 2, 2))
+    # чётные границы: ноль попадает на границу, и столбик не делится между игроками
+    counts, edges = np.histogram(gap, bins=np.arange(2 * np.floor(gap.min() / 2), np.ceil(gap.max()) + 2, 2))
 
     def interval(values):
         low, median, high = np.percentile(values, [5, 50, 95])

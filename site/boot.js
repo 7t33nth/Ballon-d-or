@@ -33,6 +33,7 @@
     const byName = (name) => window.POOL.players.find((p) => p.name === name);
     // кого-то из пары по умолчанию в новом сезоне может не быть: тогда следующий из запасных
     window.DEFAULT_PAIR = [...window.DEFAULT_PAIR, "Harry Kane", "Kylian Mbappé"].filter(byName).slice(0, 2);
+    window.LOST = ids.some((id) => id && !byId(id));
     if (!ids.every(byId)) ids = window.DEFAULT_PAIR.map((name) => byName(name).id);
     window.CHOSEN = ids;
     start(byId);

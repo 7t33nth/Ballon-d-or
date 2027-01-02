@@ -285,7 +285,8 @@
       };
       const edges = [];
       const end = Math.ceil(gaps[gaps.length - 1]) + 2;
-      for (let edge = Math.floor(gaps[0]); edge < end; edge += 2) edges.push(edge);
+      // чётные границы: ноль попадает на границу, и столбик не делится между игроками
+      for (let edge = 2 * Math.floor(gaps[0] / 2); edge < end; edge += 2) edges.push(edge);
       const bins = new Array(edges.length - 1).fill(0);
       for (const gap of gaps) bins[Math.min(bins.length - 1, Math.floor((gap - edges[0]) / 2))] += 1;
       return {

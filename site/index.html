@@ -47,6 +47,8 @@
           и почему.</p>
         <div class="season-switch" id="season-switch" data-only="compare" role="group" aria-label="Сезон" data-i18n-label="seasonLabel" hidden></div>
         <p class="season-note" id="season-note" data-only="compare" hidden></p>
+        <p class="season-note" id="lost-note" data-only="compare" data-i18n="lostNote" hidden>Кого-то из этой пары нет в данных выбранного сезона,
+          поэтому открыта пара по умолчанию.</p>
         <h1 data-only="ball" data-i18n="ballTitle">Кейн или Мбаппе</h1>
         <p data-only="ball" class="lede" data-i18n="ballLede">«Золотой мяч» 2026 достался Кейну: <span id="votes"></span>. Я посчитал обоих своей
           моделью по критериям France Football, с трофеями, и проверил, согласна ли она.</p>
@@ -64,6 +66,7 @@
         <p class="source" data-i18n="scaleSource">Черта с засечками показывает, где отрыв оказывался в 9 сезонах из 10, если
           заново набрать сезон из настоящих матчей. <a href="#luck">Подробнее о случайности</a></p>
       </figure>
+      <button type="button" class="more" id="share-model" data-i18n="shareModel">Поделиться сравнением</button>
     </div>
   </div>
 
@@ -187,6 +190,7 @@
             <span data-i18n="luckUnit">100 квадратов это 100 пересобранных сезонов, цвет показывает, кто выиграл.</span>
           </figcaption>
           <div class="squares" id="luck-squares"></div>
+          <div class="hist-ends" id="luck-ends"></div>
         </figure>
         <figure class="chart">
           <figcaption>
@@ -215,13 +219,17 @@
       </div>
       <div class="console">
         <div class="presets wide" id="presets" role="group" aria-label="Готовые наборы весов" data-i18n-label="presetsLabel"></div>
+        <p class="lab-note" id="lab-note" aria-live="polite"></p>
         <div class="mix" id="mix" aria-hidden="true"></div>
         <p class="mix-legend">
           <span><span data-i18n="mixStats">Статистика</span> <strong id="mix-o-stats"></strong></span>
           <span data-only="ball"><span data-i18n="mixTeam">Трофеи</span> <strong id="mix-o-team"></strong></span>
           <span><span data-i18n="mixFair">Фейр-плей</span> <strong id="mix-o-fair"></strong></span>
         </p>
+        <p class="lab-note" id="slider-help" data-i18n="sliderColors">Цвет ползунка показывает, кто сильнее в этом блоке, под процентом стоят баллы обоих за
+          него, от 0 до 100. Засечка это вес в модели, пунктир показывает, насколько вы от него отошли.</p>
         <div class="sliders" id="sliders"></div>
+        <button type="button" class="more" id="share-own" data-i18n="shareOwn">Поделиться с этими весами</button>
       </div>
 
       <figure data-only="ball" class="chart">
@@ -387,10 +395,31 @@
   </div>
 </dialog>
 
+<dialog class="sheet share" id="share" aria-labelledby="share-title">
+  <div class="sheet-head">
+    <h2 id="share-title" data-i18n="shareTitle">Поделиться</h2>
+    <button type="button" class="close" id="share-close" data-i18n="close">Закрыть</button>
+  </div>
+  <div class="sheet-body">
+    <div class="share-link">
+      <input type="text" id="share-url" readonly aria-label="Ссылка на сравнение" data-i18n-label="shareUrl">
+      <button type="button" class="more solid" id="share-copy"></button>
+    </div>
+    <p id="share-note"></p>
+    <img id="share-image" width="1080" height="1350">
+    <div class="share-actions">
+      <a class="more" id="share-save" data-i18n="shareSave">Скачать картинку</a>
+      <button type="button" class="more" id="share-send" data-i18n="shareSend" hidden>Отправить</button>
+    </div>
+  </div>
+</dialog>
+
 <div class="tip" id="tip" role="tooltip" hidden></div>
 <noscript><p class="noscript">Без JavaScript цифры и графики не отрисуются. <span lang="en">Figures and charts need JavaScript.</span></p></noscript>
 <script src="data.js"></script>
 <script src="pair.js"></script>
+<script src="weights.js"></script>
+<script src="share.js"></script>
 <script src="en.js"></script>
 <script src="boot.js"></script>
 </body>

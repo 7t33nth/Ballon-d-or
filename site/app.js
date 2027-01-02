@@ -79,7 +79,20 @@ const blockHint = Object.fromEntries(D.blocks.map((b) => [b.code, tr(b.hint)]));
 const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const EASE = "cubic-bezier(.22, 1, .36, 1)";
 
-let weights = { ...D.weights };
+// в предпросмотре страница открыта в рамке: адрес там не меняется, переходы и загрузки закрыты
+const FRAMED = window.self !== window.top;
+const CODES = D.blocks.map((b) => b.code);
+const WEIGHT_SUM = Object.values(D.weights).reduce((a, b) => a + b, 0);
+const SLIDER_MAX = 50;
+const onSliders = (w) => window.WEIGHTS.fit(w, WEIGHT_SUM, SLIDER_MAX);
+// веса из ссылки; если пара из ссылки не нашлась, они ни к чему
+const ASKED_WEIGHTS = (() => {
+  let text = new URLSearchParams(window.location.search).get("w");
+  if (FRAMED) try { text = sessionStorage.getItem("w") || text; } catch (e) { /* память закрыта */ }
+  const found = window.LOST ? null : window.WEIGHTS.decode(text, CODES);
+  return found && onSliders(found);
+})();
+let weights = ASKED_WEIGHTS || { ...D.weights };
 const POSITION = {
   CF: L("центрфорвард", "centre-forward"), W: L("вингер", "winger"), M: L("полузащитник", "midfielder"),
   FB: L("крайний защитник", "full-back"), CB: L("центральный защитник", "centre-back"),
@@ -217,9 +230,7 @@ const PRESETS = [
   ...(BALL ? [
     [L("Без трофеев", "No trophies"), major(80, 0, 20)],
     [L("Критерии поровну", "Equal criteria"), major(100 / 3, 100 / 3, 100 / 3)],
-  ] : [
-    [L("Игра и дисциплина поровну", "Play and discipline equal"), major(50, 0, 50)],
-  ]),
+  ] : []),
 ];
 
 const sameWeights = (a, b) => {
@@ -367,12 +378,16 @@ function renderPlayers() {
 // страница открывается заново с новой парой, так ссылкой на сравнение можно поделиться
 function goTo(ids) {
   if (window.self !== window.top) {
-    try { sessionStorage.setItem("pair", JSON.stringify(ids)); } catch (e) { /* память закрыта */ }
+    try {
+      sessionStorage.setItem("pair", JSON.stringify(ids));
+      sessionStorage.removeItem("w");
+    } catch (e) { /* память закрыта */ }
     window.location.reload();
     return;
   }
   const url = new URL(window.location.href);
   url.hash = "";
+  url.searchParams.delete("w"); // веса подбирались для прежней пары
   if (ids.join() === DEFAULT_IDS.join()) {
     url.searchParams.delete("a");
     url.searchParams.delete("b");
@@ -438,7 +453,10 @@ function setupPageLinks() {
   for (const link of document.querySelectorAll("[data-go]")) {
     link.addEventListener("click", (event) => {
       event.preventDefault();
-      try { sessionStorage.setItem("page", link.dataset.go); } catch (e) { return; }
+      try {
+        sessionStorage.setItem("page", link.dataset.go);
+        sessionStorage.removeItem("w");
+      } catch (e) { return; }
       window.location.reload();
     });
   }
@@ -706,6 +724,23 @@ function weightStrip(box, w) {
   }
 }
 
+const quoted = (codes) => codes.map((code) => L(`«${blockTitle[code]}»`, `“${blockTitle[code]}”`)).join(L(" и ", " and "));
+
+// сколько веса переложить, чтобы победитель сменился
+function movedAmount() {
+  const exact = D.flip.reduce((sum, move) => sum + move.amount, 0);
+  const amount = Math.round(exact);
+  if (!amount) return L("меньше одного пункта", "less than one point");
+  return L(`${amount} ${plural(amount, "пункт", "пункта", "пунктов")}`, `${amount} ${amount === 1 ? "point" : "points"}`);
+}
+
+function movedText() {
+  const from = quoted(D.flip.map((move) => move.from));
+  const to = quoted([D.flip[0].to]);
+  return L(`${movedAmount()} веса из ${D.flip.length > 1 ? "блоков" : "блока"} ${from} в блок ${to}`,
+    `${movedAmount()} of weight from ${from} to ${to}`);
+}
+
 function renderFacts() {
   const box = $("facts");
   const card = (title) => {
@@ -742,10 +777,9 @@ function renderFacts() {
 
   const flip = D.flip || [];
   if (!flip.length) return;
-  const amount = Math.round(flip.reduce((sum, move) => sum + move.amount, 0));
   const trailer = SHORT[modelGap >= 0 ? "mbappe" : "kane"];
-  const third = card(L(`${trailer} выходит вперёд, если переложить ${amount} ${plural(amount, "пункт", "пункта", "пунктов")} веса`,
-    `Moving ${amount} points of weight puts ${trailer} ahead`));
+  const third = card(L(`${trailer} выходит вперёд, если переложить ${movedAmount()} веса`,
+    `Moving ${movedAmount()} of weight puts ${trailer} ahead`));
   const from = flip.map((move) => `«${blockTitle[move.from]}»`).join(L(" и ", " and "));
   el("p", { className: "unit", text: L(`${flip.length > 1 ? "Из блоков" : "Из блока"} ${from} в «${blockTitle[flip[0].to]}».`,
     `From ${from} to «${blockTitle[flip[0].to]}».`) }, third);
@@ -758,6 +792,9 @@ function renderFacts() {
   weightStrip(third, D.weights);
   el("p", { className: "source", text: L(`Веса, с которых впереди ${trailer}`, `Weights that put ${trailer} ahead`) }, third);
   weightStrip(third, moved);
+  if (!TURN) return;
+  const apply = el("button", { type: "button", className: "more", text: L("Выставить такие веса", "Set these weights") }, third);
+  apply.addEventListener("click", showTurn);
 }
 
 const SCENARIO_GROUPS = [
@@ -830,6 +867,9 @@ function renderLuck() {
   $("luck-claim").textContent = L(`${SHORT.mbappe} выше в ${wins} из 100 пересобранных сезонов`,
     `${SHORT.mbappe} would win ${wins} ${wins === 1 ? "season" : "seasons"} in 100`);
   squares($("luck-squares"), 100, wins);
+  for (const [key, amount] of [["kane", 100 - wins], ["mbappe", wins]]) {
+    el("span", { className: `key ${key}`, text: `${SHORT[key]}: ${amount}` }, $("luck-ends"));
+  }
   const { edges, counts } = D.noise.histogram;
   const max = Math.max(...counts);
   // перевес Кейна слева, как подписано под осью
@@ -856,26 +896,96 @@ function renderLuck() {
 
 // --- свои веса -------------------------------------------------------------
 
+// ближайшие к модели веса, при которых победитель меняется
+const BLOCK_GAPS = Object.fromEntries(CODES.map((code) => [code, byKey.kane.blocks[code] - byKey.mbappe.blocks[code]]));
+const TRAILER = modelGap >= 0 ? "mbappe" : "kane";
+const TURN = window.WEIGHTS.turn(BLOCK_GAPS, D.weights, D.flip);
+
+// из карточки «переложить N пунктов»: сначала веса модели, потом на глазах сдвиг
+function showTurn() {
+  weights = { ...D.weights };
+  syncSliders();
+  update();
+  let moved = false;
+  const move = () => {
+    if (moved) return;
+    moved = true;
+    weights = onSliders(TURN);
+    slideSliders();
+    update();
+  };
+  window.addEventListener("scrollend", move, { once: true });
+  setTimeout(move, still ? 0 : 1500); // scrollend есть не во всех браузерах
+  $("slider-help").scrollIntoView({ behavior: still ? "instant" : "smooth" });
+}
+
+function labNote() {
+  if (!TURN) {
+    return window.WEIGHTS.best(BLOCK_GAPS, TRAILER === "kane" ? 1 : -1) ? ""
+      : L(`${SHORT[TRAILER]} ни в одном блоке заметно не сильнее, поэтому победитель не меняется ни при каких весах.`,
+        `${SHORT[TRAILER]} is not clearly stronger in any block, so no weights change the winner.`);
+  }
+  if (sameWeights(weights, TURN)) {
+    return L(`${SHORT[TRAILER]} выходит вперёд, если переложить ${movedText()}. Это самые близкие к модели веса с другим победителем.`,
+      `${SHORT[TRAILER]} moves ahead if you shift ${movedText()}. These are the closest weights to the model with a different winner.`);
+  }
+  return ASKED_WEIGHTS && sameWeights(weights, ASKED_WEIGHTS) && !sameWeights(weights, D.weights)
+    ? L("Веса взяты из ссылки. Вернуться к модели можно кнопкой «Как в модели».",
+      "These weights came with the link. Press “Model weights” to go back to the model.") : "";
+}
+
+// адрес всегда описывает то, что на экране; Safari не любит частую смену, поэтому с задержкой
+let addressTimer = 0;
+
+function rememberWeights() {
+  clearTimeout(addressTimer);
+  addressTimer = setTimeout(() => {
+    const text = sameWeights(weights, D.weights) ? "" : window.WEIGHTS.encode(weights);
+    if (FRAMED) {
+      try { sessionStorage.setItem("w", text); } catch (e) { /* память закрыта */ }
+      return;
+    }
+    const url = new URL(window.location.href);
+    if (text === (url.searchParams.get("w") || "")) return;
+    if (text) url.searchParams.set("w", text);
+    else url.searchParams.delete("w");
+    window.history.replaceState(window.history.state, "", url);
+  }, 300);
+}
+
 function buildControls() {
   for (const [title, preset] of PRESETS) {
     const button = el("button", { type: "button", text: title }, $("presets"));
     button.addEventListener("click", () => { weights = { ...preset }; slideSliders(); update(); });
   }
+  const turn = el("button", { type: "button", disabled: !TURN, text: L("Где меняется победитель", "Where the winner changes") }, $("presets"));
+  turn.addEventListener("click", () => { weights = onSliders(TURN); slideSliders(); update(); });
   for (const block of D.blocks) {
     el("span", { id: `mix-${block.code}`, className: `m-${block.code}` }, $("mix"));
-    const box = el("div", { className: `slider m-${block.code} ${group(block.code)}` }, $("sliders"));
+    // цвет ползунка - кому выгоден блок
+    const gap = BLOCK_GAPS[block.code];
+    const side = Math.abs(gap) < 0.05 ? "" : winnerOf(gap);
+    const both = KEYS.map((key) => byKey[key].blocks[block.code]).sort((a, b) => b - a);
+    const close = num(both[0], 0) === num(both[1], 0); // иначе вышло бы «73 против 73»
+    const [high, low] = both.map((value) => num(value, close ? 1 : 0));
+    const box = el("div", { className: `slider m-${block.code} ${group(block.code)} ${side}` }, $("sliders"));
     const name = el("div", { className: "slider-name" }, box);
     el("label", { htmlFor: `w-${block.code}`, text: blockTitle[block.code] }, name);
     el("small", { id: `h-${block.code}`, text: blockHint[block.code] }, name);
-    // шкала до 50: ни в одном наборе блок не весит больше, и различия видно лучше
-    const input = el("input", { type: "range", id: `w-${block.code}`, min: 0, max: 50, step: 1 }, box);
+    // шкала до 50, чтобы различия было видно; сто процентов выходят, когда остальные на нуле
+    const scale = el("div", { className: "slider-scale", style: { "--model": D.weights[block.code] / SLIDER_MAX } }, box);
+    el("span", { className: "slider-shift" }, scale);
+    el("span", { className: "slider-model" }, scale);
+    const input = el("input", { type: "range", id: `w-${block.code}`, min: 0, max: SLIDER_MAX, step: "any" }, scale);
     input.setAttribute("aria-describedby", `h-${block.code}`);
-    el("span", { id: `o-${block.code}`, className: "slider-share" }, box);
+    const result = el("div", { className: "slider-result" }, box);
+    el("span", { id: `o-${block.code}`, className: "slider-share" }, result);
+    el("small", { className: "slider-gain", text: side ? `${SHORT[side]} ${high} ${L("против", "to")} ${low}` : L("поровну", "level") }, result);
     // взялись за ползунок, пока они едут: все сразу встают на новые места
     for (const type of ["pointerdown", "keydown"]) input.addEventListener(type, syncSliders);
     input.addEventListener("input", () => {
-      // двигая один ползунок, человек видит остальные на прежних местах
-      weights = Object.fromEntries(D.blocks.map((b) => [b.code, Number($(`w-${b.code}`).value)]));
+      // остальные остаются как были, без округления
+      weights = { ...weights, [block.code]: Number(input.value) };
       if (Object.values(weights).every((v) => v === 0)) {
         weights[block.code] = 1;
         input.value = 1;
@@ -888,7 +998,14 @@ function buildControls() {
 
 function setSlider(input, value) {
   input.value = value;
-  input.style.setProperty("--fill", `${(100 * input.value) / input.max}%`);
+  paintSlider(input);
+}
+
+// пунктир на шкале тянется от веса модели до ползунка
+function paintSlider(input) {
+  const at = input.value / input.max;
+  input.style.setProperty("--fill", `${100 * at}%`);
+  input.parentNode.style.setProperty("--at", at);
 }
 
 let slide = 0;
@@ -896,9 +1013,7 @@ let slide = 0;
 function syncSliders() {
   cancelAnimationFrame(slide);
   for (const block of D.blocks) {
-    const input = $(`w-${block.code}`);
-    input.step = 1;
-    setSlider(input, Math.round(weights[block.code]));
+    setSlider($(`w-${block.code}`), weights[block.code]);
   }
 }
 
@@ -911,8 +1026,7 @@ function slideSliders() {
   cancelAnimationFrame(slide);
   const moves = D.blocks.map((block) => {
     const input = $(`w-${block.code}`);
-    input.step = "any"; // с шагом 1 ползунок двигался бы рывками
-    return [input, Number(input.value), Math.round(weights[block.code])];
+    return [input, Number(input.value), weights[block.code]];
   });
   const start = performance.now();
   const step = (now) => {
@@ -935,7 +1049,7 @@ function update() {
     parts[group(block.code)] += s[block.code];
     $(`o-${block.code}`).textContent = own;
     const input = $(`w-${block.code}`);
-    input.style.setProperty("--fill", `${(100 * input.value) / input.max}%`);
+    paintSlider(input);
     input.setAttribute("aria-valuetext", own);
     $(`mix-${block.code}`).style.width = `${s[block.code]}%`;
   }
@@ -943,8 +1057,11 @@ function update() {
     if (!BALL && name === "team") continue;
     $(`mix-o-${name}`).textContent = percent(value / 100);
   }
+  const sets = [...PRESETS.map(([, preset]) => preset), TURN];
   [...$("presets").children].forEach((button, i) =>
-    button.setAttribute("aria-pressed", String(sameWeights(weights, PRESETS[i][1]))));
+    button.setAttribute("aria-pressed", String(Boolean(sets[i]) && sameWeights(weights, sets[i]))));
+  $("lab-note").textContent = labNote();
+  rememberWeights();
   const totals = KEYS.map((key) => total(byKey[key], weights));
   KEYS.forEach((key, i) => count($(`live-${key}`), totals[i]));
   const sum = totals[0] + totals[1] || 1;
@@ -1596,7 +1713,7 @@ function renderSeasons() {
   const box = $("season-switch");
   box.hidden = false;
   for (const season of [window.DATA.live, window.DATA.meta.season]) {
-    const title = season === window.DATA.live ? `${season} · ${L("идёт", "in progress")}` : season;
+    const title = season === window.DATA.live ? `${season} · ${L("текущий сезон", "current season")}` : season;
     const button = el("button", { type: "button", text: title }, box);
     button.setAttribute("aria-pressed", String(season === D.meta.season));
     button.addEventListener("click", () => {
@@ -1659,6 +1776,113 @@ function setupTools() {
   label();
 }
 
+// --- поделиться ------------------------------------------------------------
+
+const SITE_URL = "https://7t33nth.github.io/Sofist/";
+
+// в ссылке всё названо явно: пара по умолчанию и текущий сезон со временем сменятся
+function shareUrl(w) {
+  const page = FRAMED ? SITE_URL + (BALL ? "kane-mbappe.html" : "") : window.location.origin + window.location.pathname;
+  const url = new URL(page);
+  if (!BALL) {
+    url.searchParams.set("a", PAIR[0]);
+    url.searchParams.set("b", PAIR[1]);
+    url.searchParams.set("season", D.meta.season);
+  }
+  if (!sameWeights(w, D.weights)) {
+    url.searchParams.set("w", window.WEIGHTS.encode(w));
+    url.hash = "lab"; // сверху страницы счёт модели, а прислали свой
+  }
+  return url.href;
+}
+
+function shareCard(w) {
+  const s = share(w);
+  const totals = KEYS.map((key) => total(byKey[key], w));
+  // разница тех чисел, что видны на картинке
+  const gap = (Math.round(10 * totals[0]) - Math.round(10 * totals[1])) / 10;
+  const own = !sameWeights(w, D.weights);
+  const score = (key) => `${SHORT[key]} ${num(total(byKey[key]))}`;
+  return {
+    season: D.meta.live
+      ? L(`Сезон ${D.meta.season}, матчи по ${date(D.meta.lastDate)}`, `${D.meta.season} season, matches up to ${date(D.meta.lastDate)}`)
+      : L(`Сезон ${D.meta.season}`, `${D.meta.season} season`),
+    sides: KEYS.map((key, i) => ({
+      name: SHORT[key],
+      about: `${tr(profile(key).club)}, ${POSITION[player(byKey[key].name).position]}`,
+      value: totals[i], score: num(totals[i]),
+    })),
+    outOf: L("из 100", "out of 100"),
+    verdict: Math.abs(gap) < 0.05 ? L("Поровну", "Level")
+      : L(`${SHORT[winnerOf(gap)]} впереди на ${num(Math.abs(gap))} балла`, `${SHORT[winnerOf(gap)]} leads by ${num(Math.abs(gap))} points`),
+    mode: own ? L(`Свои веса. С весами модели: ${score("kane")}, ${score("mbappe")}`, `Own weights. With model weights: ${score("kane")}, ${score("mbappe")}`)
+      : L("С весами модели", "With model weights"),
+    rows: D.blocks.map((b) => {
+      const values = KEYS.map((key) => byKey[key].blocks[b.code]);
+      return {
+        title: blockTitle[b.code], off: s[b.code] < 0.05, values, labels: values.map((v) => num(v, 0)),
+        weight: L(`вес ${percent(s[b.code] / 100)}`, `weight ${percent(s[b.code] / 100)}`),
+      };
+    }),
+    address: (FRAMED ? SITE_URL : window.location.origin + window.location.pathname)
+      .replace(/^https?:\/\//, "").replace(/(index|kane-mbappe)\.html$/, "").replace(/\/$/, ""),
+  };
+}
+
+let shareImage = null;
+
+async function openShare(w) {
+  const own = !sameWeights(w, D.weights);
+  const copy = $("share-copy");
+  $("share-url").value = shareUrl(w);
+  copy.textContent = L("Скопировать ссылку", "Copy link");
+  $("share-note").textContent = [
+    own ? L("Откроется эта же пара с вашими весами.", "Opens the same pair with your weights.")
+      : L("Откроется эта же пара с весами модели.", "Opens the same pair with the model weights."),
+    D.meta.live && L("Сезон идёт, поэтому баллы по ссылке будут обновляться, а на картинке останутся сегодняшними.",
+      "The season is still on, so scores behind the link will update while the image keeps today’s."),
+  ].filter(Boolean).join(" ");
+  const image = $("share-image");
+  const card = shareCard(w);
+  image.alt = `${card.sides.map((side) => `${side.name} ${side.score}`).join(", ")}. ${card.verdict}`;
+  image.style.visibility = "hidden";
+  $("share-send").hidden = true;
+  $("share").showModal();
+  const canvas = await window.drawCard(card);
+  const blob = await new Promise((resolve) => { canvas.toBlob(resolve, "image/png"); });
+  if (image.src) URL.revokeObjectURL(image.src);
+  const name = `sofist-${KEYS.map((key) => fold(lastName(byKey[key].name)).replace(/[^a-z]+/g, "-")).join("-")}.png`;
+  image.src = URL.createObjectURL(blob);
+  image.style.visibility = "";
+  $("share-save").href = image.src;
+  $("share-save").download = name;
+  shareImage = new File([blob], name, { type: "image/png" });
+  $("share-send").hidden = FRAMED || !(navigator.canShare && navigator.canShare({ files: [shareImage] }));
+}
+
+function setupShare() {
+  const dialog = $("share");
+  const input = $("share-url");
+  $("share-model").addEventListener("click", () => openShare(D.weights));
+  $("share-own").addEventListener("click", () => openShare(weights));
+  $("share-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+  input.addEventListener("focus", () => input.select());
+  $("share-copy").addEventListener("click", async () => {
+    let done = true;
+    try {
+      await navigator.clipboard.writeText(input.value);
+    } catch (e) {
+      input.select(); // буфер закрыт: старый способ, а если и он не сработал, ссылка уже выделена
+      done = document.execCommand("copy");
+    }
+    $("share-copy").textContent = done ? L("Скопировано", "Copied") : L("Скопируйте вручную", "Copy it by hand");
+  });
+  $("share-send").addEventListener("click", () => {
+    navigator.share({ files: [shareImage], text: $("share-image").alt, url: input.value }).catch(() => { /* передумали */ });
+  });
+}
+
 translatePage();
 setupTools();
 setupPageLinks();
@@ -1677,8 +1901,10 @@ renderScenarios();
 renderGrid();
 renderLuck();
 buildControls();
+setupShare();
 if (BALL) buildNominees();
 update();
+if (!BALL) $("lost-note").hidden = !window.LOST;
 if (BALL) renderPast();
 renderFormula();
 if (!BALL) window.renderForm();
@@ -1692,3 +1918,5 @@ setupSources();
 setupSpy();
 document.querySelectorAll(".presets").forEach(slidingMark);
 document.querySelectorAll("details").forEach(smoothDetails);
+// пока страница рисовалась, раздел уехал вниз, поэтому к весам из ссылки прокручиваем ещё раз
+if (ASKED_WEIGHTS && window.location.hash === "#lab") $("lab").scrollIntoView({ behavior: "instant" });
