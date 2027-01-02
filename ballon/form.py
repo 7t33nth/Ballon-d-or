@@ -1,7 +1,8 @@
 """Матчи игрока по порядку для графика формы: сыгранные, на скамейке и без заявки.
 
-Почему игрока не было в заявке, источник не сообщает: это может быть и травма,
-и дисквалификация, и решение тренера. Поэтому пропуск так и называется пропуском.
+Почему игрока не было в заявке, источник матчей не сообщает: это может быть и травма,
+и дисквалификация, и решение тренера. Причины берутся из data/manual/absences.csv, где
+у каждой есть ссылка на новость; где её нет, пропуск так и называется пропуском.
 """
 import pandas as pd
 
@@ -60,3 +61,16 @@ def rows(season: str, ids) -> dict[str, list[list]]:
     known = set(ids)
     return {pid: player_rows(own, schedule, benched.get(pid, set()))
             for pid, own in appearances.groupby("player_id") if pid in known}
+
+
+def reasons(season: str) -> dict[str, list[dict]]:
+    """Причины пропусков по имени игрока.
+
+    Запись привязана к последнему матчу перед пропуском, поэтому сама перестаёт
+    действовать, как только игрок вернулся на поле.
+    """
+    table = data.read_csv(config.MANUAL / "absences.csv", [
+        "season", "player", "last_played", "kind", "reason", "reason_en", "source"])
+    table = table[table["season"] == season].astype(object).where(lambda t: t.notna(), None)
+    return {name: own.drop(columns=["season", "player"]).to_dict("records")
+            for name, own in table.groupby("player")}

@@ -9,6 +9,7 @@ window.EN = {
   "formPlayed": "played",
   "formBench": "unused substitute",
   "formAbsent": "not in the squad",
+  "formHurt": "injured",
   "navVerdict": "Model verdict",
   "navLuck": "Luck",
   "navLab": "Own weights",

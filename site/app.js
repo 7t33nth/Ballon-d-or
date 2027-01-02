@@ -299,6 +299,27 @@ function credit(card, photo) {
   if (own) line.append(L(", кадр обрезан.", ", cropped."));
 }
 
+// игрок сейчас пропускает матчи: причина, если она известна, и с какого дня
+function absenceNote(own, body) {
+  const gone = window.Form.absence(own.form);
+  if (!gone) return;
+  const reason = window.Form.reasonNow(own);
+  const matches = L(`${gone.count} ${plural(gone.count, "матч", "матча", "матчей")} подряд`, `${gone.count} matches in a row`);
+  const since = gone.last ? L(`, последний раз играл ${date(gone.last)}`, `, last played on ${date(gone.last)}`) : "";
+  const note = el("p", { className: "absence" }, body);
+  if (!reason) {
+    note.textContent = `${L("Не в заявке", "Not in the squad for")} ${matches}${since}`;
+    return;
+  }
+  const kind = reason.kind === "ban" ? L("Дисквалификация", "Suspended") : L("Травма", "Injured");
+  el("strong", { text: `${kind}: ${L(reason.reason, reason.reason_en)}` }, note);
+  const back = !reason.until ? "" : reason.until > D.meta.end
+    ? L(" До конца сезона, скорее всего, не сыграет.", " Unlikely to play again this season.")
+    : L(` Вернётся примерно ${date(reason.until)}.`, ` Expected back around ${date(reason.until)}.`);
+  note.append(` ${L("Пропустил", "Missed")} ${matches}${since}`.replace(/\.?$/, `.${back} `));
+  el("a", { href: reason.source, target: "_blank", rel: "noopener", text: L("Источник", "Source") }, note);
+}
+
 function renderPlayers() {
   KEYS.forEach((key, side) => {
     const own = byKey[key];
@@ -326,12 +347,7 @@ function renderPlayers() {
         `${own.totals.matches} ${plural(own.totals.matches, "матч", "матча", "матчей")}, ${num(own.totals.minutes, 0)} минут`,
         `${own.totals.matches} matches, ${num(own.totals.minutes, 0)} minutes`)],
     ].filter(Boolean));
-    const gone = !BALL && D.meta.live && window.Form.absence(window.CHUNKS[own.id].form);
-    if (gone) {
-      const since = gone.last ? L(`, последний раз играл ${date(gone.last)}`, `, last played on ${date(gone.last)}`) : "";
-      el("p", { className: "absence", text: L(`Не в заявке ${gone.count} ${plural(gone.count, "матч", "матча", "матчей")} подряд${since}`,
-        `Not in the squad for ${gone.count} matches in a row${since}`) }, body);
-    }
+    if (!BALL && D.meta.live) absenceNote(window.CHUNKS[own.id], body);
     if (!BALL) {
       const change = el("button", { type: "button", className: "change", text: L("Выбрать другого", "Choose another") }, body);
       change.addEventListener("click", () => openPicker(side));

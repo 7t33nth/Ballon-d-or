@@ -84,3 +84,21 @@ def test_projection_range_holds_eight_of_ten():
                 inside.append(plan["done"] + plan["low"] - 0.5 <= final <= plan["done"] + plan["high"] + 0.5)
         assert len(inside) > 150
         assert 0.75 <= sum(inside) / len(inside) <= 0.93
+
+
+def test_known_reasons_match_real_absences():
+    """Запись должна совпадать с настоящим пропуском: игрок есть, и в этот день он играл."""
+    table = pd.read_csv(config.MANUAL / "absences.csv")
+    assert set(table["kind"]) <= {"injury", "ban"} and table["source"].str.startswith("https://").all()
+    for season, own in table.groupby("season"):
+        played = pd.read_csv(config.RAW / season / "appearances.csv", usecols=["player", "date"])
+        known = set(zip(played["player"], played["date"], strict=True))
+        assert [row for row in zip(own["player"], own["last_played"], strict=True) if row not in known] == []
+
+
+def test_known_return_date_cuts_the_projection():
+    script = SCRIPT.replace("Form.project(before, rounds)", "Form.project(before, rounds, 0.5)")
+    played = [game(day, 90, 0, 0.5) for day in range(1, 7)]
+    out = subprocess.run(["node", "-e", script, str(config.ROOT / "site" / "form.js")],
+                         input=json.dumps([config.ROUNDS, "9999", [played]]), capture_output=True, text=True, check=True)
+    assert json.loads(out.stdout)[0]["plan"]["more"] == pytest.approx(0.5 * 16)

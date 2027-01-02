@@ -137,6 +137,7 @@ def export(season: str = config.CURRENT_SEASON) -> dict:
     by_cell = {pid: frame for pid, frame in cells.groupby("player_id")}
 
     by_date = form.rows(season, table.index)
+    reasons = form.reasons(season)
 
     players, chunks = [], [{} for _ in range(CHUNKS)]
     order = table.sort_values("minutes", ascending=False).index
@@ -160,6 +161,7 @@ def export(season: str = config.CURRENT_SEASON) -> dict:
         chunks[number % CHUNKS][player_id] = {
             "matches": by_match[player_id],
             "form": by_date[player_id],
+            "reasons": reasons.get(table.at[player_id, "player"], []),
             "shots": [
                 [round(s.x, 1), round(s.y, 1), round(s.xg, 2), int(s.goal), int(s.situation == "Penalty"),
                  s.body]

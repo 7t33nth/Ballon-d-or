@@ -566,9 +566,12 @@ footer p { max-width: none; }
 .form-chart rect.played { fill: var(--tone); }
 .form-chart rect.bench { fill: color-mix(in srgb, var(--tone) 35%, var(--bg)); }
 .form-chart rect.absent { fill: none; stroke: var(--other); stroke-width: 1; }
+.form-chart rect.hurt { fill: var(--ink); }
 .form-key { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: .5rem 0 0; font-size: .85rem; color: var(--muted); }
 .form-key span::before { content: ""; display: inline-block; width: .35rem; height: .8rem; margin-right: .45rem; vertical-align: -.1rem; background: var(--muted); }
 .form-key .bench::before { background: color-mix(in srgb, var(--muted) 35%, var(--bg)); }
+.form-key .hurt::before { background: var(--ink); }
 .form-key .absent::before { background: none; border: 1px solid var(--other); }
-.absence { margin: .6rem 0 0; padding-left: .6rem; border-left: 3px solid var(--tone, var(--kane)); font-size: .9rem; font-weight: 600; color: var(--ink); }
+.absence { margin: .6rem 0 0; padding-left: .6rem; border-left: 3px solid var(--tone, var(--kane)); font-size: .9rem; color: var(--ink); }
+.absence strong { display: block; }
 .player.mbappe .absence { border-left-color: var(--mbappe); }
