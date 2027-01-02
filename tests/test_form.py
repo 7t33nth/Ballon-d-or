@@ -26,8 +26,8 @@ def run(players, cut="9999", rounds=config.ROUNDS):
     return json.loads(out.stdout)
 
 
-def game(day, minutes, goals=0, chances=0.0):
-    return [f"2026-09-{day:02d}", "Premier League", "X", minutes, goals, chances]
+def game(day, minutes, goals=0, chances=0.0, defence=0):
+    return [f"2026-09-{day:02d}", "Premier League", "X", minutes, goals, chances, defence]
 
 
 def test_rows_tell_bench_from_absence_and_follow_transfer():
@@ -39,11 +39,12 @@ def test_rows_tell_bench_from_absence_and_follow_transfer():
     own = pd.DataFrame({
         "match_id": ["m2", "m3"], "date": ["2026-08-08", "2026-08-15"], "competition": "Serie A",
         "team_id": ["a", "b"], "minutes": [90, 45], "goals": [1, 0], "assists": [1, 0], "xg": [0.5, 0.1], "xa": [0.25, 0],
+        "tackles": [2, 0], "interceptions": [1, 0], "blocks": [1, 1],
     })
     schedule = dict(iter(form.team_matches(matches).groupby("team_id")))
     rows = form.player_rows(own, schedule, {"m1"})
     assert [(row[0][-2:], row[2], *row[3:]) for row in rows] == [
-        ("01", "C", form.BENCH, 0, 0), ("08", "B", 90, 2, 0.75), ("15", "C", 45, 0, 0.1)]
+        ("01", "C", form.BENCH, 0, 0, 0), ("08", "B", 90, 2, 0.75, 4), ("15", "C", 45, 0, 0.1, 1)]
 
 
 def test_single_miss_is_not_an_absence():

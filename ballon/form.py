@@ -23,7 +23,9 @@ def team_matches(matches: pd.DataFrame) -> pd.DataFrame:
 
 
 def player_rows(own: pd.DataFrame, schedule: dict[str, pd.DataFrame], bench: set[str]) -> list[list]:
-    """Строки [дата, турнир, соперник, минуты, голы и передачи, xG + xA] одного игрока.
+    """Строки [дата, турнир, соперник, минуты, голы и передачи, xG + xA, оборона] одного игрока.
+
+    Оборона - отборы, перехваты и блоки за матч.
 
     Матчи клуба считаются с первого его выхода за этот клуб (за первый клуб сезона -
     с начала) и до выхода за следующий.
@@ -42,9 +44,10 @@ def player_rows(own: pd.DataFrame, schedule: dict[str, pd.DataFrame], bench: set
             if match.match_id in played.index:
                 game = played.loc[match.match_id]
                 result = [int(game["minutes"]), int(game["goals"] + game["assists"]),
-                          round(float(game["xg"] + game["xa"]), 2)]
+                          round(float(game["xg"] + game["xa"]), 2),
+                          int(game["tackles"] + game["interceptions"] + game["blocks"])]
             else:
-                result = [BENCH if match.match_id in bench else ABSENT, 0, 0]
+                result = [BENCH if match.match_id in bench else ABSENT, 0, 0, 0]
             rows.append([match.date, match.competition, match.rival, *result])
     return rows
 
@@ -52,7 +55,8 @@ def player_rows(own: pd.DataFrame, schedule: dict[str, pd.DataFrame], bench: set
 def rows(season: str, ids) -> dict[str, list[list]]:
     folder = config.RAW / season
     appearances = data.read_csv(folder / "appearances.csv", [
-        "match_id", "date", "competition", "player_id", "team_id", "minutes", "goals", "assists", "xg", "xa"])
+        "match_id", "date", "competition", "player_id", "team_id", "minutes", "goals", "assists", "xg", "xa",
+        "tackles", "interceptions", "blocks"])
     matches = data.read_csv(folder / "matches.csv", [
         "match_id", "date", "competition", "home_id", "home", "away_id", "away"])
     bench = data.read_csv(folder / "bench.csv", ["match_id", "player_id"])
