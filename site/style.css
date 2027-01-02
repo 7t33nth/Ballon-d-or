@@ -413,6 +413,7 @@ details[open]:not(.closing) > summary::before { content: "−"; }
 .formula small { color: var(--muted); font-size: .76rem; }
 .swarm svg { display: block; width: 100%; height: auto; overflow: visible; }
 .swarm h4 { margin: 1rem 0 0; font-size: .95rem; font-weight: 600; }
+.swarm-more { margin: .25rem 0 0; font-size: .85rem; color: var(--muted); }
 .swarm circle { fill: var(--other); }
 .swarm circle.mark { fill: var(--accent); }
 .swarm line { stroke: var(--ink); }

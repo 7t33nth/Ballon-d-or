@@ -1312,18 +1312,18 @@ function swarm(position, keys, max) {
     stacks.set(bin, level + 1);
     return [bin * 7, level];
   });
-  // в высоком столбце (сотни защитников без голов) точки ложатся плотнее, чтобы имена
-  // не уезжали далеко вверх от остальных точек
-  const TALL = 112;
-  const step = (bin) => Math.min(7, TALL / stacks.get(bin));
-  const ys = dots.map(([cx, level]) => level * step(cx / 7));
-  const height = Math.max(...[...stacks.keys()].map((bin) => stacks.get(bin) * step(bin))) + 30 * keys.length;
+  // столбец не выше ROWS точек (у защитников без голов их больше сотни): остальные названы
+  // числом под графиком, иначе имена уезжают далеко вверх от точек
+  const ROWS = 16;
+  const tallest = Math.min(ROWS, Math.max(...stacks.values()));
+  const hidden = [...stacks.values()].reduce((sum, count) => sum + Math.max(0, count - ROWS), 0);
+  const height = tallest * 7 + 30 * keys.length + (hidden ? 12 : 0);
   const box = svg("svg", {
     viewBox: `0 0 600 ${height + 30}`, role: "img",
     "aria-label": L(`Голы и передачи на матч у ${everyone.length} игроков. `, `Goals and assists per match for ${everyone.length} players. `)
       + keys.map((key) => `${SHORT[key]}: ${num(byKey[key].rates.npga_p90, 2)}`).join(", "),
   }, $("swarm"));
-  dots.forEach(([cx], i) => svg("circle", { cx, cy: height - 4 - ys[i], r: 3 }, box));
+  for (const [cx, level] of dots) if (level < ROWS) svg("circle", { cx, cy: height - 4 - level * 7, r: 3 }, box);
   const mark = svg("circle", { class: "mark", r: 5, visibility: "hidden" }, box);
   svg("line", { x1: 0, x2: 600, y1: height + 2, y2: height + 2 }, box);
   for (let tick = 0; tick <= max; tick += 0.25) {
@@ -1352,17 +1352,23 @@ function swarm(position, keys, max) {
     }
     let best = -1;
     let near = 12;
-    dots.forEach(([cx], i) => {
-      const distance = Math.hypot(at.x - cx, at.y - (height - 4 - ys[i]));
+    dots.forEach(([cx, level], i) => {
+      if (level >= ROWS) return;
+      const distance = Math.hypot(at.x - cx, at.y - (height - 4 - level * 7));
       if (distance < near) [best, near] = [i, distance];
     });
     mark.setAttribute("visibility", best < 0 ? "hidden" : "visible");
     if (best < 0) return null;
     mark.setAttribute("cx", dots[best][0]);
-    mark.setAttribute("cy", height - 4 - ys[best]);
+    mark.setAttribute("cy", height - 4 - dots[best][1] * 7);
     return `${names[best]}: ${num(values[best], 2)}`;
   });
   box.addEventListener("pointerleave", () => mark.setAttribute("visibility", "hidden"));
+  if (hidden) {
+    el("p", { className: "swarm-more", text: L(
+      `Самые высокие столбцы обрезаны: в них не показано ещё ${hidden} ${plural(hidden, "игрок", "игрока", "игроков")}.`,
+      `Not everyone fits: ${hidden} dots are left out of the tallest columns.`) }, $("swarm"));
+  }
 }
 
 function renderSteps() {
