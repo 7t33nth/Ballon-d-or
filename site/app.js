@@ -1732,14 +1732,18 @@ function renderVerdict(leader, why) {
     el("strong", { text: `+${num(Math.abs(modelGap))}` }, gap);
     el("span", { text: L("балла из 100", "points out of 100") }, gap);
   }
-  // фото победителя, при равенстве обоих; подпись об авторе уже есть у карточки игрока
-  const faces = (level ? KEYS : [leader]).map((key) => photoOf(byKey[key])).filter(Boolean);
-  if (faces.length) {
-    const frame = el("div", { className: "verdict-photos" }, top);
-    for (const photo of faces) {
-      const img = el("img", { src: photo.src, alt: photo.alt, width: 400, height: 500 }, frame);
-      img.addEventListener("error", () => img.remove());
+  // фото победителя, при равенстве обоих; подпись об авторе уже есть у карточки игрока.
+  // Снимка нет или он не загрузился - инициалы, как в карточке
+  const frame = el("div", { className: "verdict-photos" }, top);
+  for (const key of level ? KEYS : [leader]) {
+    const card = byKey[key];
+    const photo = photoOf(card);
+    if (!photo) {
+      frame.append(monogram(card.name));
+      continue;
     }
+    const img = el("img", { src: photo.src, alt: photo.alt, width: 400, height: 500 }, frame);
+    img.addEventListener("error", () => img.replaceWith(monogram(card.name)));
   }
   const scores = el("p", { className: "verdict-scores" }, box);
   for (const key of level ? KEYS : [leader, KEYS.find((other) => other !== leader)]) {
