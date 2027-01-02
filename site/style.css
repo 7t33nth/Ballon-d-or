@@ -475,7 +475,7 @@ footer p { max-width: none; }
 .goals-only .shot.miss { opacity: .08; }
 
 .noscript { padding: 1rem; }
-.tip { position: fixed; z-index: 30; pointer-events: none; max-width: 16rem; margin: 0; background: var(--band); color: #fff; border: 1px solid #6b559f; padding: .35rem .6rem; font-size: .82rem; line-height: 1.35; }
+.tip { white-space: pre-line; position: fixed; z-index: 30; pointer-events: none; max-width: 16rem; margin: 0; background: var(--band); color: #fff; border: 1px solid #6b559f; padding: .35rem .6rem; font-size: .82rem; line-height: 1.35; }
 
 @media (max-width: 58rem) {
   .players { grid-template-columns: 1fr; }
@@ -550,3 +550,25 @@ footer p { max-width: none; }
 .season-switch button { padding: .45rem .9rem; background: transparent; border: 0; color: #dcd3f5; font-weight: 600; }
 .season-switch button[aria-pressed="true"] { background: #dcd3f5; color: #1c1035; }
 .season-note { max-width: 60ch; margin: .6rem 0 0; font-size: .9rem; color: #dcd3f5; }
+
+/* форма по ходу сезона и прогноз */
+.form-chart svg { display: block; width: 100%; height: auto; margin-top: .75rem; touch-action: pan-y; }
+.form-chart text { fill: var(--muted); font: 400 12px var(--text); }
+.form-chart .grid { stroke: var(--line); }
+.form-chart .base { stroke: var(--muted); }
+.form-chart .cross { stroke: var(--other); }
+.form-chart .kane { --tone: var(--kane); }
+.form-chart .mbappe { --tone: var(--mbappe); }
+.form-chart .line { fill: none; stroke: var(--tone); stroke-width: 2; stroke-linejoin: round; }
+.form-chart .dashed { stroke-dasharray: 6 5; }
+.form-chart .band { fill: var(--tone); opacity: .13; }
+.form-chart circle { fill: var(--tone); stroke: var(--bg); stroke-width: 2; }
+.form-chart rect.played { fill: var(--tone); }
+.form-chart rect.bench { fill: color-mix(in srgb, var(--tone) 35%, var(--bg)); }
+.form-chart rect.absent { fill: none; stroke: var(--other); stroke-width: 1; }
+.form-key { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: .5rem 0 0; font-size: .85rem; color: var(--muted); }
+.form-key span::before { content: ""; display: inline-block; width: .35rem; height: .8rem; margin-right: .45rem; vertical-align: -.1rem; background: var(--muted); }
+.form-key .bench::before { background: color-mix(in srgb, var(--muted) 35%, var(--bg)); }
+.form-key .absent::before { background: none; border: 1px solid var(--other); }
+.absence { margin: .6rem 0 0; padding-left: .6rem; border-left: 3px solid var(--tone, var(--kane)); font-size: .9rem; font-weight: 600; color: var(--ink); }
+.player.mbappe .absence { border-left-color: var(--mbappe); }

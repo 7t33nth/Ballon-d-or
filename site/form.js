@@ -1,0 +1,241 @@
+"use strict";
+
+// График формы и прогноз на остаток чемпионата. Расчёт отделён от рисования:
+// tests/test_form.py проверяет его на прошлом сезоне.
+(function (root) {
+  const WINDOW = 5;        // матчей в скользящем среднем
+  const BREAK = 3;         // столько пропусков подряд рвут линию
+  const MIN_MINUTES = 450; // меньше сыграно в чемпионате - прогноза нет
+  // Границы «8 из 10» подобраны на сезоне 2025/26. Вниз шире: лидеры чаще сбавляют и
+  // пропускают матчи, чем прибавляют.
+  const SPREAD = 1.2;
+  const SHORTFALL = 0.25;
+  const BENCH = -1;
+  const ABSENT = -2;
+
+  const match = ([date, competition, rival, minutes, goals, chances]) =>
+    ({ date, competition, rival, minutes, goals, chances, played: minutes > 0 });
+
+  // скользящее среднее по сыгранным матчам; отрезки между долгими пропусками
+  function rolling(rows) {
+    const parts = [[]];
+    const last = [];
+    let missed = 0;
+    for (const game of rows.map(match)) {
+      if (!game.played) {
+        missed += game.minutes === ABSENT ? 1 : 0;
+        continue;
+      }
+      if (missed >= BREAK && parts[parts.length - 1].length) parts.push([]);
+      missed = 0;
+      last.push(game);
+      if (last.length > WINDOW) last.shift();
+      if (last.length < WINDOW) continue;
+      const minutes = last.reduce((sum, g) => sum + g.minutes, 0);
+      parts[parts.length - 1].push({ ...game, value: (90 * last.reduce((sum, g) => sum + g.chances, 0)) / minutes });
+    }
+    return parts.filter((part) => part.length);
+  }
+
+  // сколько последних матчей клуба подряд игрока нет в заявке; одиночный пропуск ничего не значит
+  function absence(rows) {
+    const games = rows.map(match);
+    let count = 0;
+    while (count < games.length && games[games.length - 1 - count].minutes === ABSENT) count += 1;
+    if (count < 2) return null;
+    const last = games.filter((g) => g.played).pop();
+    return { count, last: last ? last.date : null };
+  }
+
+  // Темп берётся по моментам, а не по голам: он точнее предсказывает остаток сезона.
+  // Матчи без заявки в темп не входят, иначе прошлая травма занижала бы прогноз.
+  function project(rows, rounds) {
+    const league = rows.map(match).filter((g) => g.competition in rounds);
+    if (!league.length) return null;
+    const competition = league[league.length - 1].competition;
+    const games = league.filter((g) => g.competition === competition);
+    const minutes = games.reduce((sum, g) => sum + Math.max(g.minutes, 0), 0);
+    const left = Math.max(0, rounds[competition] - games.length);
+    const done = league.reduce((sum, g) => sum + g.goals, 0);
+    if (minutes < MIN_MINUTES || !left) return { done, left, more: null };
+    const listed = games.filter((g) => g.minutes !== ABSENT).length;
+    const more = (games.reduce((sum, g) => sum + g.chances, 0) / listed) * left;
+    const spread = SPREAD * Math.sqrt(more + 0.5);
+    return { done, left, more, low: Math.max(0, more - spread - SHORTFALL * more), high: more + spread };
+  }
+
+  root.Form = { rolling, absence, project, match, BENCH, ABSENT };
+  if (typeof module !== "undefined") {
+    module.exports = root.Form;
+    return;
+  }
+
+  root.renderForm = function () {
+    const narrow = window.matchMedia("(max-width: 40rem)").matches;
+    const W = narrow ? 360 : 900;
+    const LEFT = 34;
+    const RIGHT = narrow ? 12 : 16;
+    const PLOT = narrow ? 210 : 260;
+    const rows = Object.fromEntries(KEYS.map((key) => [key, window.CHUNKS[byKey[key].id].form]));
+    const day = (iso) => Date.parse(`${iso}T00:00:00Z`) / 864e5;
+    const dates = KEYS.flatMap((key) => rows[key].map((row) => row[0])).sort();
+    const first = day(dates[0]) - 3;
+    const shortDate = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString(LOCALE, { day: "numeric", month: "short" });
+
+    // общий каркас двух графиков: сетка, месяцы, перекрестие с подсказкой
+    function frame(box, { max, step, until, extra = 0, label, digits }) {
+      const x = (d) => LEFT + ((d - first) / (until - first)) * (W - LEFT - RIGHT);
+      const y = (v) => 10 + (1 - v / max) * (PLOT - 10);
+      const chart = svg("svg", { viewBox: `0 0 ${W} ${PLOT + 26 + extra}`, role: "img", "aria-label": label }, box);
+      for (let v = 0; v <= max + 1e-9; v += step) {
+        svg("line", { class: v ? "grid" : "base", x1: LEFT, x2: W - RIGHT, y1: y(v), y2: y(v) }, chart);
+        svg("text", { x: LEFT - 7, y: y(v) + 4, "text-anchor": "end", text: num(v, digits) }, chart);
+      }
+      const month = new Date(first * 864e5);
+      month.setUTCDate(1);
+      let odd = 0;
+      for (;;) {
+        month.setUTCMonth(month.getUTCMonth() + 1);
+        const at = month.getTime() / 864e5;
+        if (at > until - 6) break;
+        odd += 1;
+        if (narrow && odd % 2 === 0) continue;
+        svg("text", { x: x(at), y: PLOT + 20, text: month.toLocaleDateString(LOCALE, { month: "short", timeZone: "UTC" }) }, chart);
+      }
+      return { chart, x, y };
+    }
+    const path = (points) => points.map(([px, py], i) => `${i ? "L" : "M"}${px.toFixed(1)} ${py.toFixed(1)}`).join("");
+
+    // подсказка по ближайшей дате: что было у каждого из двоих
+    function hover({ chart, x }, points, describe) {
+      const line = svg("line", { class: "cross", y1: 10, y2: PLOT, visibility: "hidden" }, chart);
+      const marks = Object.fromEntries(KEYS.map((key) => [key, svg("circle", { class: key, r: 4.5, visibility: "hidden" }, chart)]));
+      const hide = () => [line, ...Object.values(marks)].forEach((node) => node.setAttribute("visibility", "hidden"));
+      addTip(chart, (event) => {
+        const at = new DOMPoint(event.clientX, event.clientY).matrixTransform(chart.getScreenCTM().inverse()).x;
+        const all = KEYS.flatMap((key) => points[key]);
+        if (!all.length || at < LEFT - 8) { hide(); return null; }
+        const near = all.reduce((best, p) => (Math.abs(p.x - at) < Math.abs(best.x - at) ? p : best));
+        if (Math.abs(near.x - at) > 40) { hide(); return null; }
+        line.setAttribute("x1", near.x);
+        line.setAttribute("x2", near.x);
+        line.setAttribute("visibility", "visible");
+        return KEYS.map((key) => {
+          // у второго игрока берётся его последний матч к этому дню
+          const own = points[key].filter((p) => p.x <= near.x + 0.01).pop();
+          marks[key].setAttribute("visibility", own ? "visible" : "hidden");
+          if (!own) return null;
+          marks[key].setAttribute("cx", own.x);
+          marks[key].setAttribute("cy", own.y);
+          return `${SHORT[key]}: ${describe(own)}`;
+        }).filter(Boolean).join("\n");
+      });
+      chart.addEventListener("pointerleave", hide);
+    }
+
+    function drawForm() {
+      const parts = Object.fromEntries(KEYS.map((key) => [key, rolling(rows[key])]));
+      const values = KEYS.flatMap((key) => parts[key].flat().map((p) => p.value));
+      const max = Math.max(0.5, Math.ceil(Math.max(0, ...values) * 4) / 4);
+      const now = Object.fromEntries(KEYS.map((key) => [key, (parts[key].flat().pop() || {}).value]));
+      const known = KEYS.every((key) => now[key] !== undefined);
+      const [a, b] = KEYS.map((key) => now[key]);
+      const better = a >= b ? 0 : 1;
+      $("form-claim").textContent = !known
+        ? L("Кто-то из двоих сыграл меньше пяти матчей, сравнивать форму рано", "One of the two has played fewer than five matches, too early to compare form")
+        : num(a, 2) === num(b, 2)
+          ? L("В последних пяти матчах оба идут вровень", "Level over their last five matches")
+          : L(`В своих последних пяти матчах острее ${SHORT[KEYS[better]]}: ${num([a, b][better], 2)} против ${num([a, b][1 - better], 2)}`,
+            `${SHORT[KEYS[better]]} is sharper over the last five matches, ${num([a, b][better], 2)} to ${num([a, b][1 - better], 2)}`);
+
+      const end = day(dates[dates.length - 1]) + 4;
+      const area = frame($("form-chart"), {
+        max, step: max > 1.5 ? 0.5 : 0.25, until: end, extra: 46, digits: 2,
+        label: KEYS.map((key) => `${SHORT[key]}: ${now[key] === undefined ? "–" : num(now[key], 2)}`).join(", "),
+      });
+      const points = {};
+      KEYS.forEach((key, side) => {
+        points[key] = parts[key].flat().map((p) => ({ ...p, x: area.x(day(p.date)), y: area.y(p.value) }));
+        for (const part of parts[key]) {
+          svg("path", { class: `line ${key}`, d: path(part.map((p) => [area.x(day(p.date)), area.y(p.value)])) }, area.chart);
+          // отрезок из одного матча линией не виден
+          if (part.length === 1) svg("circle", { class: key, r: 3, cx: area.x(day(part[0].date)), cy: area.y(part[0].value) }, area.chart);
+        }
+        // полоса матчей клуба: играл, сидел в запасе, не попал в заявку
+        const top = PLOT + 36 + side * 20;
+        for (const game of rows[key].map(match)) {
+          const state = game.played ? "played" : game.minutes === BENCH ? "bench" : "absent";
+          svg("rect", { class: `${key} ${state}`, x: area.x(day(game.date)) - 2, y: top, width: 4, height: 13 }, area.chart);
+        }
+      });
+      hover(area, points, (p) => L(
+        `${num(p.value, 2)} за 90 минут\n${shortDate(p.date)}, ${tr(p.rival)}: ${p.minutes} мин, голы и передачи ${p.goals}`,
+        `${num(p.value, 2)} per 90\n${shortDate(p.date)}, ${tr(p.rival)}: ${p.minutes} min, goals and assists ${p.goals}`));
+
+      const back = KEYS.some((key) => ["CB", "FB"].includes(player(byKey[key].name).position));
+      $("form-source").textContent = L(
+        `Источник: PitchAPI, матчи клубов в чемпионатах и еврокубках. Почему игрока не было в заявке, источник не сообщает: это может быть травма, дисквалификация или решение тренера.${back ? " Для защитников график говорит мало: оборона в него не входит." : ""}`,
+        `Source: PitchAPI, club matches in the leagues and European cups. The source does not say why a player was left out: it may be an injury, a suspension or the coach's choice.${back ? " It says little about defenders: defending is not included." : ""}`);
+    }
+
+    function drawPace() {
+      if (!D.meta.live) return;
+      const rounds = D.meta.rounds;
+      const plan = Object.fromEntries(KEYS.map((key) => [key, project(rows[key], rounds)]));
+      if (KEYS.some((key) => !plan[key])) return;
+      $("pace").hidden = false;
+      const full = (key) => plan[key].done + plan[key].more;
+      const range = (key) => L(
+        `${SHORT[key]} ${num(full(key), 0)} (от ${num(plan[key].done + plan[key].low, 0)} до ${num(plan[key].done + plan[key].high, 0)})`,
+        `${SHORT[key]} ${num(full(key), 0)} (${num(plan[key].done + plan[key].low, 0)} to ${num(plan[key].done + plan[key].high, 0)})`);
+      const ready = KEYS.filter((key) => plan[key].more !== null);
+      $("pace-claim").textContent = ready.length
+        ? L(`Если темп сохранится, к концу чемпионата: ${ready.map(range).join(", ")}`, `At this pace, by the end of the league season: ${ready.map(range).join(", ")}`)
+        : L("Для прогноза пока мало минут в чемпионате", "Not enough league minutes for a projection yet");
+      $("pace-unit").textContent = L(
+        "Голы и передачи в чемпионате с начала сезона. Пунктир продолжает нынешний темп по созданным моментам, пропущенные матчи темп не снижают. В закрашенную область попадали не меньше 8 игроков из 10.",
+        "League goals and assists since the start of the season. The dashed line continues the current pace by chances created; missed matches do not lower it. The shaded area held at least 8 players out of 10.");
+      const short = KEYS.filter((key) => plan[key].more === null);
+      const out = KEYS.filter((key) => absence(rows[key]));
+      $("pace-source").textContent = [
+        L("Границы подобраны на сезоне 2025/26: прогноз из его середины сравнён с тем, что вышло к концу. Лидеры чаще не дотягивали до прогноза, поэтому вниз область шире. Пунктир считает, что игрок остаётся в заявке.",
+          "The range was fitted on 2025/26: projections made mid-season against the final totals. Leaders fell short more often, so the area is wider below. The dashed line assumes the player stays in the squad."),
+        out.length ? L(`Сейчас пропускает матчи: ${out.map((key) => SHORT[key]).join(", ")}. Если пауза затянется, выйдет меньше.`,
+          `Currently missing matches: ${out.map((key) => SHORT[key]).join(", ")}. The longer that lasts, the lower the total.`) : "",
+        short.length && ready.length ? L(`Мало минут для прогноза: ${short.map((key) => SHORT[key]).join(", ")}.`,
+          `Too few minutes for a projection: ${short.map((key) => SHORT[key]).join(", ")}.`) : "",
+      ].filter(Boolean).join(" ");
+
+      const top = Math.max(...KEYS.map((key) => plan[key].done + (plan[key].high || 0)), 4);
+      const step = top > 40 ? 10 : top > 16 ? 5 : top > 8 ? 2 : 1;
+      const end = day(D.meta.end);
+      const area = frame($("pace-chart"), {
+        max: Math.ceil(top / step) * step, step, until: end, digits: 0, label: $("pace-claim").textContent,
+      });
+      const today = day(D.meta.lastDate);
+      const points = {};
+      for (const key of KEYS) {
+        let sum = 0;
+        points[key] = rows[key].map(match).filter((g) => g.competition in rounds && g.played)
+          .map((g) => { sum += g.goals; return { ...g, sum, x: area.x(day(g.date)), y: area.y(sum) }; });
+        const { done, more, low, high } = plan[key];
+        const from = [area.x(today), area.y(done)];
+        if (more !== null) {
+          const to = area.x(end);
+          svg("path", { class: `band ${key}`, d: `${path([from, [to, area.y(done + high)], [to, area.y(done + low)]])}Z` }, area.chart);
+          svg("path", { class: `line dashed ${key}`, d: path([from, [to, area.y(done + more)]]) }, area.chart);
+        }
+        // счёт растёт ступеньками: гол не размазан между матчами
+        const steps = [[area.x(first), area.y(0)]];
+        for (const p of points[key]) steps.push([p.x, steps[steps.length - 1][1]], [p.x, p.y]);
+        svg("path", { class: `line ${key}`, d: path([...steps, from]) }, area.chart);
+      }
+      hover(area, points, (p) => L(
+        `${p.sum} к ${shortDate(p.date)}\n${tr(p.rival)}: ${p.minutes} мин, голы и передачи ${p.goals}`,
+        `${p.sum} by ${shortDate(p.date)}\n${tr(p.rival)}: ${p.minutes} min, goals and assists ${p.goals}`));
+    }
+
+    drawForm();
+    drawPace();
+  };
+})(typeof window === "undefined" ? globalThis : window);

@@ -8,7 +8,7 @@ from dataclasses import asdict
 
 import pandas as pd
 
-from . import adjust, analysis, config, data, honours, model
+from . import adjust, analysis, config, data, form, honours, model
 
 # развилки расчёта, которые меняют игровые блоки; трофейные считаются из очков
 CHUNKS = 64    # матчи игроков лежат в стольких файлах, страница берёт только нужные
@@ -136,6 +136,8 @@ def export(season: str = config.CURRENT_SEASON) -> dict:
     by_shot = {pid: frame for pid, frame in shots.groupby("player_id")}
     by_cell = {pid: frame for pid, frame in cells.groupby("player_id")}
 
+    by_date = form.rows(season, table.index)
+
     players, chunks = [], [{} for _ in range(CHUNKS)]
     order = table.sort_values("minutes", ascending=False).index
     for number, player_id in enumerate(order):
@@ -157,6 +159,7 @@ def export(season: str = config.CURRENT_SEASON) -> dict:
         })
         chunks[number % CHUNKS][player_id] = {
             "matches": by_match[player_id],
+            "form": by_date[player_id],
             "shots": [
                 [round(s.x, 1), round(s.y, 1), round(s.xg, 2), int(s.goal), int(s.situation == "Penalty"),
                  s.body]

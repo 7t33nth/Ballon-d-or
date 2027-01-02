@@ -44,6 +44,7 @@
       .catch(() => {
         document.body.prepend("Не удалось загрузить данные игроков. Обновите страницу.");
       })
+      .then(() => load("form.js"))
       .then(() => load("app.js"));
   }
 })();

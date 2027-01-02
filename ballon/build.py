@@ -267,6 +267,8 @@ def season_meta(season: str) -> dict:
         "lastDate": matches["date"].max(),
         "poolMinutes": int(round(config.POOL_MIN_MINUTES * aggregate.season_share(matches), -1)),
         "live": True,
+        "rounds": config.ROUNDS,
+        "end": config.SEASON_END,
     }
 
 

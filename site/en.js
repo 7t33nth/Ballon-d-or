@@ -3,6 +3,12 @@ window.EN = {
  "page": {
   "navStats": "Stats",
   "navTrophies": "Trophies",
+  "navForm": "Form",
+  "formTitle": "Form through the season",
+  "formUnit": "Goals and assists a player's chances were worth (xG + xA) per 90 minutes, averaged over his last five matches. The line breaks where he missed three matches or more in a row.",
+  "formPlayed": "played",
+  "formBench": "unused substitute",
+  "formAbsent": "not in the squad",
   "navVerdict": "Model verdict",
   "navLuck": "Luck",
   "navLab": "Own weights",

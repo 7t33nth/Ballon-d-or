@@ -19,6 +19,7 @@
     <a class="brand" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 28h8v24h-8zM52 28h8v24h-8zM12 44h40v8h-40zM16 20h8v20h-8zM28 8h8v32h-8zM40 16h8v24h-8zM8 52h8v8h-8zM48 52h8v8h-8z"/></svg>Sofist</a>
     <nav aria-label="Разделы" data-i18n-label="navLabel" id="nav">
       <a href="#stats" data-i18n="navStats">Статистика</a>
+      <a href="#form" data-only="compare" data-i18n="navForm">Форма</a>
       <a href="#trophies" data-i18n="navTrophies">Трофеи</a>
       <a href="#verdict" data-i18n="navVerdict">Вывод модели</a>
       <a href="#luck" data-i18n="navLuck">Случайность</a>
@@ -86,6 +87,31 @@
         <p class="source" data-i18n="srcModel">Источник: PitchAPI, расчёт модели.</p>
       </figure>
       <button type="button" class="more" data-open="numbers" data-i18n="allNumbers">Все цифры сезона</button>
+    </div>
+  </section>
+
+  <section id="form" data-only="compare" aria-labelledby="form-title">
+    <div class="wrap">
+      <h2 id="form-title" data-i18n="formTitle">Форма по ходу сезона</h2>
+      <figure class="chart">
+        <figcaption>
+          <strong id="form-claim"></strong>
+          <span data-i18n="formUnit">Сколько голов и передач игрок заслужил моментами (xG + xA) за 90 минут, в среднем за пять последних матчей. Линия рвётся там, где он пропустил три матча подряд и больше.</span>
+        </figcaption>
+        <div class="legend"><span class="key kane" data-name="kane"></span><span class="key mbappe" data-name="mbappe"></span></div>
+        <div class="form-chart" id="form-chart"></div>
+        <p class="form-key"><span class="played" data-i18n="formPlayed">играл</span><span class="bench" data-i18n="formBench">весь матч в запасе</span><span class="absent" data-i18n="formAbsent">не в заявке</span></p>
+        <p class="source" id="form-source"></p>
+      </figure>
+      <figure class="chart" id="pace" hidden>
+        <figcaption>
+          <strong id="pace-claim"></strong>
+          <span id="pace-unit"></span>
+        </figcaption>
+        <div class="legend"><span class="key kane" data-name="kane"></span><span class="key mbappe" data-name="mbappe"></span></div>
+        <div class="form-chart" id="pace-chart"></div>
+        <p class="source" id="pace-source"></p>
+      </figure>
     </div>
   </section>
 

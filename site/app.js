@@ -326,6 +326,12 @@ function renderPlayers() {
         `${own.totals.matches} ${plural(own.totals.matches, "матч", "матча", "матчей")}, ${num(own.totals.minutes, 0)} минут`,
         `${own.totals.matches} matches, ${num(own.totals.minutes, 0)} minutes`)],
     ].filter(Boolean));
+    const gone = !BALL && D.meta.live && window.Form.absence(window.CHUNKS[own.id].form);
+    if (gone) {
+      const since = gone.last ? L(`, последний раз играл ${date(gone.last)}`, `, last played on ${date(gone.last)}`) : "";
+      el("p", { className: "absence", text: L(`Не в заявке ${gone.count} ${plural(gone.count, "матч", "матча", "матчей")} подряд${since}`,
+        `Not in the squad for ${gone.count} matches in a row${since}`) }, body);
+    }
     if (!BALL) {
       const change = el("button", { type: "button", className: "change", text: L("Выбрать другого", "Choose another") }, body);
       change.addEventListener("click", () => openPicker(side));
@@ -1659,6 +1665,7 @@ if (BALL) buildNominees();
 update();
 if (BALL) renderPast();
 renderFormula();
+if (!BALL) window.renderForm();
 renderSwarm();
 renderSteps();
 renderProfiles();

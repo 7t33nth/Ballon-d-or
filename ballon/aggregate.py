@@ -341,8 +341,25 @@ def write_possession(api: PitchAPI, appearances: pd.DataFrame, out) -> None:
     pd.DataFrame(defence).to_csv(out / "defence.csv", index=False)
 
 
+def in_squad(data: dict) -> set[str]:
+    """Все, кто был в протоколе: старт и запасные, даже если запасной не вышел."""
+    return {player["player_id"] for side in ("home", "away")
+            for group in ("starters", "subs") for player in (data.get(side) or {}).get(group) or []}
+
+
+def write_bench(api: PitchAPI, appearances: pd.DataFrame, out) -> None:
+    """Кто просидел матч в запасе: так пропуск отличается от скамейки."""
+    known = set(appearances["player_id"])
+    rows = []
+    for match_id, group in appearances.groupby("match_id", sort=True):
+        listed = in_squad(api.get(f"matches/{match_id}/lineups")) & known
+        rows += [(match_id, pid) for pid in sorted(listed - set(group["player_id"]))]
+    pd.DataFrame(rows, columns=["match_id", "player_id"]).to_csv(out / "bench.csv", index=False)
+
+
 def write_details(api: PitchAPI, appearances: pd.DataFrame, out) -> None:
     write_possession(api, appearances, out)
+    write_bench(api, appearances, out)
     shots, heatmaps = player_details(api, appearances)
     shots.to_csv(out / "shots.csv", index=False)
     heatmaps.to_csv(out / "heatmaps.csv", index=False)
